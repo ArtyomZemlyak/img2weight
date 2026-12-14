@@ -20,7 +20,7 @@ export function testPanel(nets,images,labels,choose){
     box.replaceChildren(el('p','muted',caption+' · '+fmt(ids.length)));
     const group=el('div','errors');box.append(group);
     for(const i of ids.slice(0,12)){
-      const b=button('',()=>{dialog.close();location.hash='lab';choose(i)},'thumb');
+      const b=button('',()=>{if(dialog.open)dialog.close();choose(i)},'thumb');
       const c=el('canvas');pixels(c,sample(images,i),28,1,true);
       b.append(c,el('span','','№ '+(i+1)));box.title='Открыть пример';group.append(b);
     }

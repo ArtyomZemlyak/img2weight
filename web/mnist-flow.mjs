@@ -69,7 +69,9 @@ export function networkMaps(net,win,source,bankValues){
     const group=source.bank==null?0:(source.bank<8?source.bank:source.bank-5);
     const combined=m.kind===10&&m.rows>=80&&m.group==='Первые опыты';
     const offset=combined&&source.raw.includes('styles')?40:large?group*40:0;
-    const size=large||combined?40:m.rows;
+    // Only an individual generator image limits this view to one block of 40.
+    // A reimported JSON contains the whole network, with no bank index.
+    const size=combined||(large&&source.bank!=null)?40:m.rows;
     const candidates=Array.from({length:size},(_,i)=>offset+i);
     // Each group of 80 transformed maps retains the two original sets of 40.
     if(combined&&m.rows>80){
@@ -78,9 +80,8 @@ export function networkMaps(net,win,source,bankValues){
       }
     }
     const best=candidates.filter(i=>i%10===win).reduce((a,b)=>h[b]>h[a]?b:a);
-    const indexes=candidates.length<=40?candidates:[best];
-    indexes.unshift(...indexes.splice(indexes.indexOf(best),1));
-    for(const i of indexes){
+    candidates.unshift(...candidates.splice(candidates.indexOf(best),1));
+    for(const i of candidates){
       const label=m.kind===8?'Канал '+(i+1):'Класс '+i%10+(m.rows>10?' · карта '+(i+1):'');
       layers.push(row(i,(source.bank!=null&&!large?'Итог · ':'')+label));
       if(large)layers.push(map('ReLU · канал '+(i+1),net.maps.subarray(i*25,i*25+25),5));

@@ -4,9 +4,11 @@ import {$,el,button,pixels,bars,icons} from './view.mjs';
 import {inspector} from './inspector.mjs';
 
 import {networkRibbon,builderRibbon,getBank,keepImport} from './mnist-flow.mjs';
+import {provenance} from './provenance.mjs';
 import {fromImage} from './image.mjs';
 icons();
-let module,models,images,labels,bank,activePage,idx=0,custom=false,slot=0,version=0;
+let module,models,images,labels,bank,activePage,idx=0,custom=false,slot=0;
+const version=[0,0];
 const x=new Float32Array(784), nets=[], base=[],history=[], edits=new Map();
 const inspect=inspector(changed=>{
   if(changed){
@@ -54,9 +56,9 @@ function render(){
   bars($('scores'),scores,winner);
 }
 async function setNetwork(m,i=0){
-  const token=++version;
+  const token=++version[i];
   const original=await weights(m);
-  if(token!==version)return;
+  if(token!==version[i])return;
   const net=new Network(module,m,edits.get(m.id)||original);
   base[i]=original;nets[i]=net;
   if(!i){inspect.setup(net,original);networkRibbon($('flow'),net,x,origin,original);}
@@ -85,6 +87,7 @@ function selectModel(i){
 $('choose').onclick=()=>selectModel(0);$('query').oninput=catalog;
 $('details').onclick=()=>{
   const m=nets[0].spec;
+  const plan=provenance(m);
   const desc={
     'Один ответ':`${m.source} получила задание на две сети. Веса и смещения взяты из единственного ответа без обучения, подбора и доступа к тестовым примерам.`,
     'С валидацией':'16 карт выровнены и усреднены с разными ширинами и наклонами. Геометрия выбрана по размеченной части train из 24 вариантов. На отдельных 30 000 примерах точность 79,27%.',
@@ -92,7 +95,7 @@ $('details').onclick=()=>{
     'Объединение CNN':'240 фильтров из трёх генераций ImageGen и трёх Nano Banana. Сравнение способов объединения выполнялось на одних и тех же фильтрах.',
     'Первые опыты':'Веса получены из яркости изображений ImageGen и нормированы. В augmented использованы 75 преобразований каждой карты. Варианты исследовались на одном тесте.',
     'Изображения':'Цвет кодирует знак и величину коэффициента. Красный канал увеличивает значение, синий уменьшает. В вариантах 3×3 выходной слой получен отдельной генерацией.',
-    'Пиксельные веса':'Первое значение блока задаёт смещение. Верхний левый пиксель входа исключён. Входы 8×8 и 14×14 получены усреднением по площади.',
+    'Пиксельные веса':plan.rule+' Верхний левый пиксель входа исключён. Входы 8×8 и 14×14 получены усреднением по площади.',
     'Свои модели':'Эта модель доступна в текущей вкладке. Сохраните её в JSON перед перезагрузкой.'
   };
   const notes=$('notes');
@@ -100,13 +103,13 @@ $('details').onclick=()=>{
   if(m.views===9)notes.append(el('p','','Для каждой цифры взят максимум по девяти входам. В инспекторе показан вариант, давший победившую оценку.'));
   notes.append(el('p','','Оценки — выходы сети до softmax. Побеждает наибольшее число. Цвет веса зависит от его знака. Для изменения выберите карту, укажите ячейку на увеличении и подтвердите новое число.'));
   if(m.dirty)notes.append(el('p','','Исходная точность больше не относится к этой копии. Запустите проверку заново.'));
-  let docs=[];
-  if(m.group==='Один ответ')docs=[m.ref+'-prompt',m.ref+'-answer'];
-  else if(m.ref==='readout')docs=['readout-prompt','readout-reply'];
-  else if(m.ref)docs=[(m.ref.startsWith('prompt')?'direct-':m.ref==='small'?'series-':'layers-')+m.ref];
-  else if(m.source.includes('+')) docs=['series-repeat','series-styles','average-p4','average-p5','average-p6','average-p7','average-p8'];
-  for(const id of docs){
-    const a=el('a','',id+'.txt ↗');a.href='data/'+id+'.txt';a.target='_blank';a.rel='noopener';notes.append(a);
+  const docs=new Map();
+  for(const s of plan.sources){
+    if(s.prompt)docs.set(s.prompt,'Задание · '+s.prompt);
+    if(s.raw&&s.type==='text')docs.set(s.raw,'Ответ · '+s.name);
+  }
+  for(const [path,title] of docs){
+    const a=el('a','',title+' ↗');a.href='sources/'+path;a.target='_blank';a.rel='noopener';notes.append(a);
   }
   $('about').showModal();
 };

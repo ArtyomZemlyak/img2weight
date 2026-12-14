@@ -4,7 +4,7 @@ import {gunzipSync} from 'node:zlib';
 import {Network,sample,argmax} from '../web/engine.mjs';
 import {networkMaps,tile} from '../web/mnist-flow.mjs';
 import {provenance,inference} from '../web/provenance.mjs';
-import {average} from '../web/models.mjs';
+import {average,parseJSON,exportJSON} from '../web/models.mjs';
 import {Pets,compute,score} from '../web/pets/net.mjs';
 import {petMaps} from '../web/pets/flow.mjs';
 import './sources.mjs';
@@ -36,6 +36,17 @@ for(const m of [...catalog,built]){
   const net=new Network(module,m,values);
   const win=argmax(net.predict(x,true));
   assert(!inference(m).includes('undefined'));
+  if(m.rows===240){
+    const imported=parseJSON(exportJSON(m,values))[0];
+    const copy=new Network(module,imported,imported.values);
+    assert.deepEqual(copy.predict(x,true),net.predict(x,true));
+    const layers=networkMaps(copy,win,{type:'text'},null);
+    const filters=layers.filter(layer=>layer.n===28);
+    assert.equal(filters.length,240,m.id);
+    assert.equal(layers.filter(layer=>layer.n===5).length,240,m.id);
+    const last=filters.find(layer=>layer.name.endsWith(' 240'));
+    assert.deepEqual(last.data,values.subarray(239*784,240*784));
+  }
   const {sources}=provenance(m);
   for(const src of sources){
     const maps=networkMaps(net,win,src,bank);

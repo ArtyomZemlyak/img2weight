@@ -103,7 +103,7 @@ export function inspector(onChange){
     if(x>=0&&y>=0&&x<n&&y<n){cell=y*n+x;inspect();}
   }
   zoom.title='Нажмите, чтобы закрепить ячейку. Повторное нажатие снимет фиксацию.';
-  zoom.onpointerdown=e=>{const prev=cell;select(e);zoom.classList.toggle('locked',prev!==cell||!zoom.classList.contains('locked'));};
+  zoom.onpointerdown=e=>{auto=false;const prev=cell;select(e);zoom.classList.toggle('locked',prev!==cell||!zoom.classList.contains('locked'));};
   zoom.onpointermove=e=>{if(document.activeElement!==coef&&!zoom.classList.contains('locked'))select(e)};
   pick.onchange=()=>{changeLayer();onChange(false)};
   variant.onchange=()=>{group=+variant.value;reset();onChange(false)};
@@ -113,6 +113,8 @@ export function inspector(onChange){
     const a=items[selected];
     const j=param.value==='b'?a.bias:a.start+cell-a.skip;
     if(a.bias<0 || coef.disabled)return;
+    // Editing a coefficient can change the prediction. Keep the same neuron selected.
+    auto=false;
     net.weights[j]=Number(coef.value);coef.blur();
     m.dirty=net.weights.some((v,i)=>original[i]!==v);
     onChange(true);
