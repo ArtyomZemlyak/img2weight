@@ -12,3 +12,6 @@ start.cmd text eol=crlf
 mnist-weights/blind/protocol.md -text
 mnist-weights/blind/settings.json -text
 mnist-weights/blind/verify.py -text
+mnist-weights/astra-63/protocol.md -text
+mnist-weights/astra-63/verify.py -text
+mnist-weights/astra-63/run_once.py -text

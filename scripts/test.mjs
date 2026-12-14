@@ -22,8 +22,8 @@ for(const m of JSON.parse(read('data/catalog.json'))){
     pred[i]=argmax(scores);
     correct+=Number(pred[i]===labels[i]);
   }
-  if(m.id.startsWith('blind-')){
-    const prior=read('../mnist-weights/blind/'+m.id.slice(6)+'-predictions.npy');
+  if(m.group==='Один ответ'){
+    const prior=read('../mnist-weights/'+m.ref+'/'+m.id.slice(m.ref.length+1)+'-predictions.npy');
     for(let i=0;i<n;i++) assert.equal(pred[i],Number(prior.readBigInt64LE(prior.length-80000+i*8)));
   }
   console.log(m.id,correct,n, m.correct);

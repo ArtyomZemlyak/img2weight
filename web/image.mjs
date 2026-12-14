@@ -11,7 +11,8 @@ export function fromRaster(q,width,height,format,offset,title){
   if(blind){
     const w=linear?157:67,h=linear?50:30;
     if(width!==w||height!==h)throw Error('Для этого формата нужен PNG '+w+' × '+h);
-    return imported(title,spec,Array.from(q,(v,i)=>v/(linear?(i<7840?50:4):(i<40?200:i<2000?50:10))));
+    const kernelScale=format==='blind-astra-cnn'?40:200;
+    return imported(title,spec,Array.from(q,(v,i)=>v/(linear?(i<7840?50:4):(i<40?kernelScale:i<2000?50:10))));
   }
   if(packed && (width!==157||height!==rows*5))throw Error('Для этого формата нужен PNG 157 × '+rows*5);
   if(!packed && (width<140||height<rows/5*28))throw Error('Слишком маленькая карта для выбранной сетки');

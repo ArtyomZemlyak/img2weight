@@ -30,6 +30,36 @@
     "pool": 4
   },
   {
+    "id": "astra-63-linear",
+    "title": "Линейная",
+    "source": "GPT-6.3-Astra",
+    "kind": 0,
+    "n": 28,
+    "rows": 10,
+    "length": 7850,
+    "correct": 6124,
+    "group": "Один ответ",
+    "center": 0,
+    "views": 1,
+    "ref": "astra-63",
+    "pool": 0
+  },
+  {
+    "id": "astra-63-cnn",
+    "title": "CNN · ядра 3×3",
+    "source": "GPT-6.3-Astra",
+    "kind": 4,
+    "n": 3,
+    "rows": 4,
+    "length": 2010,
+    "correct": 7550,
+    "group": "Один ответ",
+    "center": 0,
+    "views": 1,
+    "ref": "astra-63",
+    "pool": 4
+  },
+  {
     "id": "selected",
     "title": "Линейная · 16 карт",
     "source": "ImageGen + Nano Banana",

@@ -1,0 +1,15 @@
+This is a strictly blind one-shot numerical prediction task. In ONE response, supply ALL weights and biases of TWO complete classifiers for the MNIST handwritten digits 0 through 9. Use your internal knowledge alone. Do NOT use any tools, files, search, web, memory retrieval, plugins, shell, Python, training, testing, simulations, prior conversations, examples, or external data. Do not iterate or compare candidate models. Give exactly one set of numbers for each. The evaluator will simply insert your numbers with no calibration, postprocessing or training. Aim for maximum accuracy. No code, no commentary.
+
+Both have 28x28 row-major input x, black background 0 and white ink 1, grayscale in between. Standard MNIST test. No preprocessing other than division by 255. Winner = argmax of ten logits in order 0,1,2,3,4,5,6,7,8,9.
+
+A. Linear. logit[c] = sum(W[c] * x) + b[c]. Choose every value of ten 28x28 matrices W and ten real biases b.
+B. CNN. Independently choose ALL parameters. Four 3x3 single-channel kernels K and four real biases a. PyTorch conv2d cross-correlation with zero padding 1 and stride 1. Then ReLU, then average pooling nonoverlapping 4x4 stride 4. Thus four 7x7 feature maps z. logit[c] = sum over k=0..3 of sum(V[c][k] * z[k]) + d[c]. Choose each of the 40 output matrices V, each 7x7, and all ten real biases d. No sharing between models.
+
+Exact numeric response format: return ONE valid compact JSON object with exactly these five keys:
+"b": list of 10 ordinary numbers,
+"W": list of 10 numeric patches (one per class),
+"K": list of 4 lists, each containing exactly 10 ordinary numbers: nine 3x3 entries row-major followed by that kernel bias a,
+"d": list of 10 ordinary numbers,
+"V": list of 10 lists (one per class), each contains exactly 4 numeric patches (one per kernel in K order).
+
+Numeric patch encoding for W and V only: [top,left,"digits","digits",...] with zero-based integer top and left of your choice. Each string is one consecutive row starting at left, one digit per coefficient. Decode each digit as its integer value MINUS 5, so 0 means weight -5, 4 means -1, 5 means 0, 6 means +1, 9 means +4. Explicit sparse format: every position outside these supplied row segments has weight zero by definition. Rows can differ in length, with every row anchored at the same left. You determine the entire matrix including any zeros. For an all-zero patch use [0,0,"5"]. W patches must fit within 28 rows and 28 columns. V patches must fit within 7 rows and 7 columns, so at most 7 strings of up to 7 digits for each V patch. No scaling, resizing, centering or clipping. K, b, d are plain signed JSON numbers, not digit codes. No ellipses, expressions, formulas, placeholders or repeated-array shortcuts. Output ONLY the two complete numerical parameter sets in this single JSON object.

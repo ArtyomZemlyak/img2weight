@@ -105,15 +105,16 @@
   <input id="query" type="search" placeholder="Поиск по сети, генератору или методу" aria-label="Поиск модели"><div id="list"></div></dialog>
 <dialog id="about"><div class="row"><h2>Об эксперименте</h2><span class="spacer"></span><button data-close data-icon="close" aria-label="Закрыть"></button></div><div id="notes"></div></dialog>
 <dialog id="importer"><div class="row"><h2>Импорт весов</h2><span class="spacer"></span><button data-close data-icon="close" aria-label="Закрыть"></button></div>
-  <p>Загрузите цветную карту, JSON из Weight Lab или полный ответ на <a href="data/blind-prompt.txt" target="_blank" rel="noopener">задание Antigravity</a>. Можно вставить текст или выбрать файл. Модели хранятся до перезагрузки страницы.</p>
+  <p>Загрузите цветную карту, JSON из Weight Lab или полный ответ на <a href="data/blind-prompt.txt" target="_blank" rel="noopener">задание на две сети</a>. Можно вставить текст или выбрать файл. Модели хранятся до перезагрузки страницы.</p>
   <select id="format" aria-label="Формат весов">
     <option value="json">Числа · JSON / TXT</option>
     <option value="atlas-linear">Генерация · сетка 5 × 2 · линейная</option>
     <option value="atlas-cnn">Генерация · сетка 5 × 8 · CNN</option>
     <option value="packed-linear">Параметры · PNG 157 × 50 · b перед W</option>
     <option value="packed-cnn">Параметры · PNG 157 × 200 · CNN</option>
-    <option value="blind-linear">Antigravity · PNG 157 × 50 · b после W</option>
+    <option value="blind-linear">Линейная · PNG 157 × 50 · b после W</option>
     <option value="blind-cnn">Antigravity · PNG 67 × 30 · CNN</option>
+    <option value="blind-astra-cnn">GPT-6.3-Astra · PNG 67 × 30 · CNN</option>
   </select>
   <select id="offset" aria-label="Центрирование входа" hidden><option value="0">Вход x</option><option value=".35">Вход x − 0,35</option></select>
   <p id="fileTip" hidden></p>

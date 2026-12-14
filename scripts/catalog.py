@@ -25,10 +25,15 @@ def pack(key, title, source, kind, n, rows, arrays, correct, group, center=0, vi
                         length=len(data),correct=correct,group=group,center=center,
                         views=views,ref=ref,pool=pool))
 
-for name,title,kind,n,rows in [('linear','Линейная',0,28,10),('cnn','CNN · ядра 3×3',4,3,4)]:
-    z=np.load(A/f'blind/{name}.npz')
-    pack('blind-'+name,title,'Antigravity',kind,n,rows,list(z.values()),
-         jsonfile('blind/results.json')[name]['correct'],'Один ответ',ref='blind',pool=4 if kind==4 else 0)
+blind_runs = [('blind', 'Antigravity'), ('astra-63', 'GPT-6.3-Astra')]
+for ref, source in blind_runs:
+    report = jsonfile(f'{ref}/results.json')
+    for name,title,kind,n,rows in [('linear','Линейная',0,28,10),('cnn','CNN · ядра 3×3',4,3,4)]:
+        if 'invalid' in report[name]:
+            continue
+        with np.load(A/ref/f'{name}.npz') as z:
+            pack(f'{ref}-{name}',title,source,kind,n,rows,list(z.values()),
+                 report[name]['correct'],'Один ответ',ref=ref,pool=4 if kind==4 else 0)
 
 def png(path):
     return signed(read_rgb(A/path)).reshape(-1,785)/255
@@ -78,7 +83,8 @@ with np.load(A/'imagegen.npz') as z:
         w=z[key].reshape(-1,784)
         pack('first-'+key,'Maxout · '+key,'ImageGen',10,28,len(w),[w,np.zeros(len(w))],
              jsonfile('imagegen.json')['metrics'][key]['correct'],'Первые опыты')
-for f in ['blind/prompt.txt','blind/answer.txt','readout/prompt.txt','readout/reply.txt',
+for f in [*[f'{ref}/{file}.txt' for ref,_ in blind_runs for file in ('prompt','answer')],
+          'readout/prompt.txt','readout/reply.txt',
           'series/small.txt','series/repeat.txt','series/styles.txt',
           *[str(p.relative_to(A).as_posix()) for folder in ['layers','direct','average']
             for p in (A/folder).glob('*.txt')]]:

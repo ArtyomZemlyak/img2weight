@@ -8,14 +8,18 @@ const unzip=(name,T=Float32Array)=>{
   const b=gunzipSync(read(name+'.gz'));
   return new T(b.buffer,b.byteOffset,b.byteLength/T.BYTES_PER_ELEMENT);
 };
-const models=parseJSON(read('blind-answer.txt').toString('utf8'));
-models.forEach((model,i)=>{
-  const expected=unzip(['blind-linear','blind-cnn'][i]);
-  assert.deepEqual(model.values,expected);
-  assert.deepEqual(parseJSON(exportJSON(model,model.values))[0].values,expected);
-  const png=Int16Array.from(expected,(v,j)=>Math.round(v*(i?(j<40?200:j<2000?50:10):(j<7840?50:4))));
-  assert.deepEqual(fromRaster(png,i?67:157,i?30:50,i?'blind-cnn':'blind-linear',0,'test').values,expected);
-});
+for(const [ref,scale,format] of [['blind',200,'blind-cnn'],['astra-63',40,'blind-astra-cnn']]){
+  const models=parseJSON(read(ref+'-answer.txt').toString('utf8'));
+  assert.equal(models.length,2);
+  models.forEach((model,i)=>{
+    const expected=unzip(ref+(i?'-cnn':'-linear'));
+    assert.deepEqual(model.values,expected);
+    assert.deepEqual(parseJSON(exportJSON(model,model.values))[0].values,expected);
+    const png=Int16Array.from(expected,(v,j)=>Math.round(v*(i?(j<40?scale:j<2000?50:10):(j<7840?50:4))));
+    assert(png.every(v=>Math.abs(v)<=255));
+    assert.deepEqual(fromRaster(png,i?67:157,i?30:50,i?format:'blind-linear',0,'test').values,expected);
+  });
+}
 assert.throws(()=>parseJSON('{"b":[]}'));
 const bank=unzip('bank',Int16Array);
 assert.deepEqual(average(bank,[0,1,2,8,9,10],false).values,unzip('all-linear'));
@@ -31,4 +35,4 @@ for(let ch=0;ch<40;ch++){
 }
 assert.deepEqual(fromRaster(q,157,200,'packed-cnn',.35,'test').values,unzip('imagegen-center'));
 assert.deepEqual(fromRaster(atlas,280,224,'atlas-cnn',.35,'test').values,unzip('imagegen-center'));
-console.log('OK: both blind models, round trips, packed and tiled rasters, 6- and 16-way means.');
+console.log('OK: four blind models, round trips, packed and tiled rasters, 6- and 16-way means.');
