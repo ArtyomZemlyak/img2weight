@@ -1,10 +1,26 @@
+import {point} from './native.mjs';
 import {imported,roundEven} from './models.mjs';
 
 // Each source cell contributes its overlap area. The first cell in each
 // tile has two half-width regions for b and W[0,0], respectively.
-export function fromRaster(q,width,height,format,offset,title){
+export function fromRaster(q,width,height,format,offset,title,pixels,mime='image/png'){
   const packed=format.startsWith('packed'), blind=format.startsWith('blind');
   const linear=format.endsWith('linear');
+  if(format.startsWith('native')){
+    const cols=linear?157:67,rows=linear?50:30;
+    if(width<cols||height<rows)throw Error('Нужно хотя бы '+cols+' × '+rows+' пикселей');
+    const native={width,height,cols,rows,format:mime==='image/png'?'PNG':'JPEG',
+      strict:mime==='image/png'&&width===cols&&height===rows};
+    const values=new Float32Array(cols*rows),rgb=pixels?new Uint8Array(3*values.length):null;
+    for(let i=0;i<values.length;i++){
+      const [x,y]=point(native,i),pos=y*width+x;
+      const c=Math.floor(i/785),k=i%785;
+      values[linear?(k===0?7840+c:c*784+k-1):i]=q[pos]/255;
+      if(rgb)rgb.set(pixels.subarray(4*pos,4*pos+3),3*i);
+    }
+    const shape=linear?{kind:0,n:28,rows:10,pool:0}:{kind:4,n:3,rows:4,pool:4};
+    return imported(title,{...shape,center:0,views:1,native,rgb},values);
+  }
   const rows=linear?10:blind?4:40;
   const spec={n:blind&&!linear?3:28,rows,kind:linear?0:blind?4:5,pool:blind&&!linear?4:0,
               center:blind?0:offset,views:1};
@@ -41,7 +57,7 @@ export function fromRaster(q,width,height,format,offset,title){
 
 export async function fromImage(file,format,offset){
   if(!file || !['image/png','image/jpeg'].includes(file.type))throw Error('Выберите PNG или JPEG');
-  if(!format.startsWith('atlas') && file.type!=='image/png')throw Error('Для упакованных весов нужен PNG без потерь');
+  if(!format.startsWith('atlas') && !format.startsWith('native') && file.type!=='image/png')throw Error('Для упакованных весов нужен PNG без потерь');
   const img=await createImageBitmap(file,{colorSpaceConversion:'none'});
   try {
     const {width:w,height:h}=img;
@@ -51,6 +67,6 @@ export async function fromImage(file,format,offset){
     const pixels=ctx.getImageData(0,0,w,h).data;
     const q=new Int16Array(w*h);
     for(let i=0;i<q.length;i++)q[i]=pixels[4*i]-pixels[4*i+2];
-    return fromRaster(q,w,h,format,offset,file.name.slice(0,65));
+    return fromRaster(q,w,h,format,offset,file.name.slice(0,65),pixels,file.type);
   } finally {img.close();}
 }

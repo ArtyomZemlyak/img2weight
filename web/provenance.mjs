@@ -1,3 +1,4 @@
+import {nativeRule} from './native.mjs';
 // Paths in archive are relative to mnist-weights. Only these files are staged.
 const text=(name,raw,prompt)=>({name,raw,prompt,type:'text'});
 const image=(name,raw,prompt)=>({name,raw,prompt,type:'image'});
@@ -20,6 +21,11 @@ export function bankSource(i){
 export function provenance(m){
   if(m.original)return m.original;
   const {id,ref,source}=m;
+  if(m.native){
+    const {file}=m.native;
+    const arch=m.kind===4?'cnn':'linear';
+    return {sources:[image(source,'native/'+file,'native/'+arch+'.txt')],rule:nativeRule(m.native)};
+  }
   if(m.group==='Один ответ'){
     return {sources:[text(source,ref+'/answer.txt',ref+'/prompt.txt')],rule:digitCode,packed:[ref+'/'+(m.kind===4?'cnn':'linear')+'.png']};
   }

@@ -20,6 +20,25 @@ for(const [ref,scale,format] of [['blind',200,'blind-cnn'],['astra-63',40,'blind
     assert.deepEqual(fromRaster(png,i?67:157,i?30:50,i?format:'blind-linear',0,'test').values,expected);
   });
 }
+for(const m of JSON.parse(read('catalog.json')).filter(m=>m.native)){
+  const {cols,rows,width,height,format}=m.native;
+  const rgb=unzip(m.id+'-rgb',Uint8Array),expected=unzip(m.id);
+  const mode=m.kind===4?'native-cnn':'native-linear';
+  for(const [w,h] of [[cols,rows],[width,height]]){
+    const raster=new Int16Array(w*h).fill(256);
+    for(let i=0;i<cols*rows;i++){
+      const x=Math.floor((2*(i%cols)+1)*w/(2*cols));
+      const y=Math.floor((2*Math.floor(i/cols)+1)*h/(2*rows));
+      assert.equal(raster[y*w+x],256);
+      raster[y*w+x]=rgb[3*i]-rgb[3*i+2];
+    }
+    const model=fromRaster(raster,w,h,mode,.35,'test',null,w===cols?'image/png':'image/'+format.toLowerCase());
+    assert.equal(model.native.strict,w===cols);
+    assert.equal(model.center,0);
+    assert.deepEqual(model.values,expected);
+  }
+  assert.throws(()=>fromRaster([],cols-1,rows,mode,0,'short'));
+}
 assert.throws(()=>parseJSON('{"b":[]}'));
 const bank=unzip('bank',Int16Array);
 assert.deepEqual(average(bank,[0,1,2,8,9,10],false).values,unzip('all-linear'));

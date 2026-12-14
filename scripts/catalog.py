@@ -35,6 +35,18 @@ for ref, source in blind_runs:
             pack(f'{ref}-{name}',title,source,kind,n,rows,list(z.values()),
                  report[name]['correct'],'Один ответ',ref=ref,pool=4 if kind==4 else 0)
 
+for key, result in jsonfile('native/results.json').items():
+    provider, arch = key.split('-')
+    source = {'imagegen': 'ImageGen', 'nano': 'Nano Banana'}[provider]
+    cnn = arch == 'cnn'
+    shape = (4,3,4) if cnn else (0,28,10)
+    flat = np.load(A/'native'/f'{key}-weights.npy')
+    rgb = np.load(A/'native'/f'{key}-rgb.npy')
+    (DATA/f'native-{key}-rgb.gz').write_bytes(gzip.compress(rgb.tobytes(),mtime=0))
+    pack('native-'+key, ('CNN' if cnn else 'Линейная')+' · 1 пиксель', source, *shape,
+         [flat], result['correct'], 'Прямое чтение', ref='native', pool=4 if cnn else 0)
+    catalog[-1]['native'] = {k:result[k] for k in ('file','format','width','height','cols','rows','strict')}
+
 def png(path):
     return signed(read_rgb(A/path)).reshape(-1,785)/255
 

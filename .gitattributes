@@ -18,6 +18,9 @@ web/data/*.txt -text
 web/sources/**/*.txt -text
 web/sources/*.txt -text
 start.cmd text eol=crlf
+mnist-weights/native/protocol.md -text whitespace=cr-at-eol
+mnist-weights/native/*.txt whitespace=cr-at-eol
+web/sources/native/*.txt whitespace=cr-at-eol
 mnist-weights/blind/protocol.md -text
 mnist-weights/blind/settings.json -text
 mnist-weights/blind/verify.py -text

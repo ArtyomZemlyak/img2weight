@@ -89,6 +89,7 @@ $('details').onclick=()=>{
   const m=nets[0].spec;
   const plan=provenance(m);
   const desc={
+    'Прямое чтение':plan.rule,
     'Один ответ':`${m.source} получила задание на две сети. Веса и смещения взяты из единственного ответа без обучения, подбора и доступа к тестовым примерам.`,
     'С валидацией':'16 карт выровнены и усреднены с разными ширинами и наклонами. Геометрия выбрана по размеченной части train из 24 вариантов. На отдельных 30 000 примерах точность 79,27%.',
     'Усреднение':'Слой построен из карт двух генераторов. Для исходного среднего каждая цифра представлена четырьмя фильтрами на генерацию. Варианты с обработкой проверялись после первых замеров.',
@@ -151,11 +152,11 @@ $('import').onclick=$('own').onclick=()=>{$('badImport').textContent='';$('impor
 $('format').onchange=()=>{
   const mode=$('format').value,json=mode==='json';
   $('file').value='';$('badImport').textContent='';
-  $('file').accept=json?'.json,.txt':mode.startsWith('atlas')?'.png,.jpg,.jpeg':'.png';
-  $('offset').hidden=json||mode.startsWith('blind');
+  $('file').accept=json?'.json,.txt':(mode.startsWith('atlas')||mode.startsWith('native'))?'.png,.jpg,.jpeg':'.png';
+  $('offset').hidden=json||mode.startsWith('blind')||mode.startsWith('native');
   $('offset').value=mode.endsWith('cnn')?'0.35':'0';
   $('raw').hidden=!json;$('fileTip').hidden=json;
-  $('fileTip').textContent=mode.startsWith('atlas')?'PNG или JPEG без полей. Порядок классов 0–9. Первый пиксель каждой карты разделён между b и W.':'Используйте исходный PNG нужного размера без масштабирования.';
+  $('fileTip').textContent=mode.startsWith('native')?'Каждый вес или смещение равен (R − B) / 255. Для большого файла читаем пиксель в центре каждой ячейки. JPEG может отличаться от архивного декодирования.':mode.startsWith('atlas')?'PNG или JPEG без полей. Порядок классов 0–9. Первый пиксель каждой карты разделён между b и W.':'Используйте исходный PNG нужного размера без масштабирования.';
 };
 $('file').onchange=async()=>{
   if($('format').value!=='json')return;

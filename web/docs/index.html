@@ -52,6 +52,22 @@
     </table>
     <p class="muted">Тестовую выборку использовали многократно. Результаты относятся к конкретным генерациям. Условия опытов различаются.</p>
   </section>
+  <section id="native">
+    <h2>Один пиксель на параметр</h2>
+    <p>Попросили каждый генератор за один раз задать все веса и смещения. Линейному слою нужен PNG 157 × 50, свёрточной сети — PNG 67 × 30. <strong>Ни один из четырёх файлов не прошёл проверку формата.</strong></p>
+    <p>В таблице показан отдельный тест на 10 000 цифр MNIST. Из центра каждой ячейки берём ровно один пиксель. И вес, и смещение равны (R − B) / 255. Никакого усреднения, обучения или подбора.</p>
+    <table>
+      <thead><tr><th>Открыть сеть</th><th>Оригинал</th><th>Точность</th></tr></thead>
+      <tbody>
+        <tr><td><a href="../?model=native-imagegen-linear">ImageGen · линейная</a></td><td><a href="../sources/native/imagegen-linear.png">PNG 2203 × 714</a></td><td>7,83%</td></tr>
+        <tr><td><a href="../?model=native-nano-linear">Nano Banana · линейная</a></td><td><a href="../sources/native/nano-linear.jpg">JPEG 1344 × 756</a></td><td>18,97%</td></tr>
+        <tr><td><a href="../?model=native-imagegen-cnn">ImageGen · CNN</a></td><td><a href="../sources/native/imagegen-cnn.png">PNG 1874 × 839</a></td><td>10,29%</td></tr>
+        <tr><td><a href="../?model=native-nano-cnn">Nano Banana · CNN</a></td><td><a href="../sources/native/nano-cnn.jpg">JPEG 1344 × 756</a></td><td>10,10%</td></tr>
+      </tbody>
+    </table>
+    <p>Откройте сеть и нажмите «Показать этапы». Выберите вес, чтобы увидеть координаты пикселя и RGB. Отсчёт начинается с (0, 0) в левом верхнем углу. Для своей картинки выберите при импорте режим «Один пиксель». Декодирование JPEG в браузере может отличаться от архивного.</p>
+    <p><a href="../sources/native/linear.txt">Задание для линейной сети</a> · <a href="../sources/native/cnn.txt">Задание для CNN</a> · <a href="https://github.com/ArtyomZemlyak/img2weight/tree/main/mnist-weights/native">Протокол и код</a></p>
+  </section>
   <section>
     <h2>Что ещё попробовать</h2>
     <p><a href="../#compare">Сравнение двух сетей →</a> Дайте моделям один рисунок. После совместной проверки откройте «Разные ответы» и найдите пример, где одна сеть ошиблась.</p>

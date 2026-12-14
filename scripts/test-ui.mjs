@@ -50,6 +50,7 @@ async function view(selector,count,kind='text'){
     Object.defineProperty(v,'naturalWidth',{value:1024});
     Object.defineProperty(v,'naturalHeight',{value:1024});
     v.onload();
+    if(q('#flow')?.dataset.model?.startsWith('native-'))assert(q('.flow-linked').textContent.includes('RGB'));
     const marker=q('.flow-viewer rect');
     assert(marker);
     if(!q('.flow-linked').hidden)assert(+marker.getAttribute('width')>0);
@@ -113,7 +114,7 @@ if(pets){
   assert.equal(q('#focusName').textContent,focus);
   q('#restore').click();
   assert.equal(q('#winner').textContent,winner);
-  for(const [id,n,kind] of [['selected',16,'image'],['nano-local',2,'image'],['readout9',7,'text'],['first-both',2,'image']]){
+  for(const [id,n,kind] of [['native-nano-linear',1,'image'],['native-imagegen-cnn',1,'image'],['selected',16,'image'],['nano-local',2,'image'],['readout9',7,'text'],['first-both',2,'image']]){
     q('#choose').click();
     const search=q('#query');search.value=id;search.dispatchEvent(new window.Event('input'));
     const matches=all('#list button');assert(matches.length,id);

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Weight Lab — MNIST · img2weight</title>
-  <meta name="description" content="Рисуйте цифры и сравнивайте 45 сетей MNIST. Исходные ответы генераторов, карты весов и прогнозы в браузере.">
+  <meta name="description" content="Рисуйте цифры и сравнивайте 49 сетей MNIST. Исходные ответы генераторов, карты весов и прогнозы в браузере.">
   <link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="pipeline.css">
 </head>
 <body>
@@ -112,6 +112,8 @@
   <p>Загрузите цветную карту, JSON из Weight Lab или полный ответ на <a href="data/blind-prompt.txt" target="_blank" rel="noopener">задание на две сети</a>. Можно вставить текст или выбрать файл. Модели хранятся до перезагрузки страницы.</p>
   <select id="format" aria-label="Формат весов">
     <option value="json">Числа · JSON / TXT</option>
+    <option value="native-linear">Один пиксель · линейная · 157 × 50</option>
+    <option value="native-cnn">Один пиксель · CNN · 67 × 30</option>
     <option value="atlas-linear">Генерация · сетка 5 × 2 · линейная</option>
     <option value="atlas-cnn">Генерация · сетка 5 × 8 · CNN</option>
     <option value="packed-linear">Параметры · PNG 157 × 50 · b перед W</option>

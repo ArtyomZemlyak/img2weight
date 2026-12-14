@@ -1,3 +1,4 @@
+import {point,nativeRule} from './native.mjs';
 import {argmax,unpack} from './engine.mjs';
 import {fmt,head,length1,hidden,hasHead} from './models.mjs';
 import {el,pixels} from './view.mjs';
@@ -32,13 +33,32 @@ function sourceMaps(raw,i,win){
   return maps;
 }
 
-export function networkMaps(net,win,source,bankValues){
+// One stored RGB triplet per address, including biases. JPEG decoding can vary by browser.
+function nativeLink(item,m,start,bias,rgb){
+  const {width,height}=m.native;
+  const describe=index=>{
+    const [x,y]=point(m.native,index), [r,g,b]=rgb.subarray(3*index,3*index+3);
+    return 'Пиксель ('+x+', '+y+') · RGB ('+[r,g,b].join(', ')+') · ('+r+' − '+b+') / 255';
+  };
+  if(rgb){
+    item.describe=cell=>describe(start+cell);
+    item.biasInfo=describe(bias);
+  }
+  item.area=cell=>{
+    const [x,y]=point(m.native,start+cell);
+    return [x/width,y/height,1/width,1/height];
+  };
+  return item;
+}
+
+export function networkMaps(net,win,source,bankValues,rgb){
   const {spec:m,weights:w,h}=net, layers=[];
   const rowLength=length1(m);
   const local=m.kind===4, large=m.kind>=5&&m.kind<=9;
   function row(i,label){
     const item=map(label,w.subarray(i*rowLength,(i+1)*rowLength),m.n,w[rowLength*m.rows+i],m.n*m.n-rowLength);
     if(source.type!=='image'||m.dirty)return item;
+    if(m.native)return nativeLink(item,m,local?9*i:785*i+1,local?36+i:785*i,rgb);
     if(large&&source.bank!=null)return linked(item,tile(i%40,28,40,true));
     if((m.group==='Изображения'||source.format?.startsWith('atlas'))&&!local)return linked(item,tile(i,m.n,m.rows,true));
     if(m.group==='Пиксельные веса'&&m.kind!==3)return linked(item,tile(i,m.n,m.rows));
@@ -54,6 +74,7 @@ export function networkMaps(net,win,source,bankValues){
     for(let i=0;i<4;i++){
       const n=28/m.pool,offset=i*n*n,v=head(m)+win*hidden(m)+offset;
       const output=map('Выход '+win+' · канал '+(i+1),w.subarray(v,v+n*n),n,w[head(m)+10*hidden(m)+win]);
+      if(!m.dirty&&m.native)nativeLink(output,m,v,2000+win,rgb);
       if(!m.dirty&&source.raw?.includes('out-source'))output.area=tile(i*10+win,14,40);
       layers.push(row(i,'Ядро '+(i+1)+' · 3 × 3'),
         map('ReLU · канал '+(i+1),net.maps.subarray(784*i,784*(i+1)),28),
@@ -109,7 +130,8 @@ export function networkRibbon(host,net,x,origin,base){
     const note=changes?'Показан исходный ответ. В текущей сети изменено параметров — '+changes+'. Карты и итог учитывают правки.':'';
     pipeline({title:m.source+' · '+m.title,plan,trace:async s=>({
       note,method:inference(m),input,inputName:origin(),output,
-      maps:networkMaps(net,win,s,s.bank!=null&&m.kind===0?await getBank():null)
+      maps:networkMaps(net,win,s,s.bank!=null&&m.kind===0?await getBank():null,
+        m.native&&!m.dirty?(m.rgb??new Uint8Array(await unpack('data/'+m.id+'-rgb.gz'))):null)
     })});
   });
 }
@@ -129,7 +151,7 @@ export function keepImport(list,format,file,raw){
   const url=URL.createObjectURL(json?new Blob([raw],{type:'text/plain;charset=utf-8'}):file);
   const name=json?'Ваш JSON':file.name;
   for(const m of list){
-    const rule=json?(list.length===2?'Цифры в W и V декодируются вычитанием 5. Остальные параметры берутся напрямую.':
+    const rule=m.native?nativeRule(m.native):json?(list.length===2?'Цифры в W и V декодируются вычитанием 5. Остальные параметры берутся напрямую.':
       'Параметры взяты из массива weights в порядке слоёв.'):
       (format.startsWith('atlas')?'Сетка разбита на блоки по 28 × 28, R − B усредняется по площади ячейки. Первый пиксель разделён между b и W.':
       format.startsWith('packed')?'Для каждого нейрона первое число — b, следующие 784 — W. Значение равно (R − B) / 255.':

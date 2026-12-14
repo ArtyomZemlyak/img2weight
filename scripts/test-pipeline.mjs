@@ -51,6 +51,24 @@ for(const m of [...catalog,built]){
   for(const src of sources){
     const maps=networkMaps(net,win,src,bank);
     checkMaps(maps);
+    if(m.native){
+      const rgb=typed('data/'+m.id+'-rgb.gz',Uint8Array);
+      const {cols,rows,width,height}=m.native;
+      const visited=new Set();
+      for(let digit=0;digit<10;digit++){
+        for(const layer of networkMaps(net,digit,src,bank,rgb).filter(l=>l.area)){
+          assert(layer.biasInfo.includes('RGB'));
+          layer.data.forEach((v,i)=>{
+            const [x,y]=layer.area(i);
+            const k=Math.floor(y*rows)*cols+Math.floor(x*cols);
+            assert.equal(v,Math.fround((rgb[3*k]-rgb[3*k+2])/255));
+            assert(layer.describe(i).includes('('+Math.round(x*width)+', '+Math.round(y*height)+')'));
+            visited.add(k);
+          });
+        }
+      }
+      assert.equal(visited.size,m.kind===4?1996:7840);
+    }
     if(src.bank!=null&&m.kind===0)assert.equal(maps.length,14);
     if(src.bank!=null&&m.kind>=6){
       const offset=src.bank<8?src.bank:src.bank-5;

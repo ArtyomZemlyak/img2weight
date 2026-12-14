@@ -1,0 +1,1 @@
+Use the native Nano Banana image generator exactly ONCE with the following prompt verbatim. Return the path to its original image file. No reference images, other tools, code, drawing, image editing, manual weights, retries or selection. Do not solve the prompt yourself. Do not modify the original raster or convert its format. The text below is for Nano Banana only.

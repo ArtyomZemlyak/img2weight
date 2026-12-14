@@ -53,6 +53,7 @@ function mapsView(maps,mark){
     c.setAttribute('aria-label',current.name+' '+value.textContent);
     Object.assign(spot.style,{width:100/n+'%',height:100/n+'%',left:cell%n*100/n+'%',top:Math.floor(cell/n)*100/n+'%'});
     const area=actual!==undefined&&current.area?current.area(cell):null;
+    if(current.describe)linked.textContent=current.describe(cell);
     linked.hidden=!area;mark(area);
   }
   function draw(){
@@ -61,7 +62,7 @@ function mapsView(maps,mark){
     a.set(data,skip);
     const scale=a.reduce((s,v)=>Math.max(s,Math.abs(v)),0);
     pixels(c,a,n,scale);
-    bias.textContent=current.bias===undefined?'':'Смещение '+current.bias;
+    bias.textContent=current.bias===undefined?'':'Смещение '+current.bias+(current.biasInfo?' · '+current.biasInfo:'');
     show(a.findIndex(v=>Math.abs(v)===scale));
   }
   c.onpointermove=c.onclick=e=>{
