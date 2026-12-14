@@ -31,6 +31,7 @@ canvas{display:block;image-rendering:pixelated;max-width:100%}
 .row,.top,.toolbar,.actions,nav,.brand,footer,.result{display:flex;align-items:center;gap:10px}
 .spacer{flex:1}
 .wrap{width:min(1300px,94%);margin:auto}
+.help-link{padding:7px 4px;white-space:nowrap}
 header{background:white;border-bottom:1px solid var(--line)}
 .top{height:68px;gap:24px}
 .brand{font-size:21px;letter-spacing:-.85px;font-weight:700;color:var(--ink);white-space:nowrap}
@@ -169,6 +170,9 @@ progress{width:100%;accent-color:var(--accent)}
   nav{margin-left:0;gap:15px}
   .score{gap:5px}
 }
+@media(max-width:1010px){
+  .top .runtime{display:none}
+}
 @media(max-width:940px){
   .wrap{width:94%}
   .panels{grid-template-columns:1fr 1.25fr}
@@ -176,22 +180,24 @@ progress{width:100%;accent-color:var(--accent)}
   .weightsPanel #tiles{grid-template-columns:repeat(10,minmax(0,1fr))}
   .weightsPanel #tiles.four{grid-template-columns:repeat(4,1fr);max-width:550px}
   .heading #layer{max-width:55%}
-  .runtime{display:none}
   .toolbar{flex-wrap:wrap}
   #strip{grid-template-columns:repeat(8,1fr)}
   .bankRow{grid-template-columns:repeat(4,1fr)}
 }
-@media(min-width:691px) and (max-width:860px){
+@media(min-width:766px) and (max-width:860px){
   .top{gap:9px}
   .top nav{gap:10px}
   .top nav a{font-size:12px}
   .top .brand{font-size:18px}
 }
-@media(max-width:690px){
+@media(max-width:765px){
+  .top .help-link{margin-right:12px}
   .top{height:auto;flex-wrap:wrap;gap:0;padding-top:13px}
   .brand{font-size:19px}
   nav{order:4;justify-content:space-between;width:100%;margin:5px 0 0;height:44px;gap:0}
   nav a{font-size:clamp(10px,2.8vw,13px)}
+}
+@media(max-width:690px){
   .panels,#pair{grid-template-columns:1fr}
   .weightsPanel{grid-row:3}
   .weightsPanel #tiles{grid-template-columns:repeat(5,minmax(0,1fr))}

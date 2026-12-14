@@ -246,7 +246,10 @@ import {testPanel} from './test-panel.mjs';
 async function start(){
   const [compiled,data,list]=await Promise.all([moduleFile(),dataset(),get('data/catalog.json').then(r=>r.json())]);
   module=compiled;images=data.images;labels=data.labels;models=list;
-  await setNetwork(models[0]);await setNetwork(models[1],1);
+  const requested=new URLSearchParams(location.search).get('model');
+  const first=models.find(m=>m.id===requested)??models[0];
+  await setNetwork(first);
+  await setNetwork(first===models[1]?models[0]:models[1],1);
   testPanel(nets,images,labels,chooseIndex);
   sample(images,idx,x);strip();route();
   $('runtime').textContent='Rust / WASM';$('loading').hidden=true;$('app').hidden=false;

@@ -1,5 +1,12 @@
 # Weight Lab · MNIST и CIFAR-10
 
+[Открыть лабораторию](https://artyomzemlyak.github.io/img2weight/) · [Кошки и собаки](https://artyomzemlyak.github.io/img2weight/pets/) · [Гид](https://artyomzemlyak.github.io/img2weight/docs/)
+
+Приложение на GitHub Pages работает без установки. Например, можно
+[открыть CNN ImageGen](https://artyomzemlyak.github.io/img2weight/?model=imagegen-center)
+и нажать «Показать этапы», чтобы увидеть исходную карту и веса.
+
+
 Какую точность даст сеть, если попросить генератор выдать все числа за один раз?
 Что меняется при усреднении нескольких генераций? В Weight Lab можно рисовать
 цифры, редактировать связи и запускать те же эксперименты прямо в браузере.
@@ -128,6 +135,15 @@ node scripts/test-ui.mjs --pets
 тестах используются заглушки. Проверка не оценивает внешний вид страницы.
 Вычисления WASM проверяются отдельно командами ниже.
 
+## Публикация сайта
+
+[GitHub Actions](.github/workflows/pages.yml) проверяет данные и ссылки
+при изменениях в `web/` на ветке `main` и публикует только эту папку
+на GitHub Pages. Вручную запустить публикацию можно через
+[Publish Weight Lab](https://github.com/ArtyomZemlyak/img2weight/actions/workflows/pages.yml).
+Чтобы поделиться конкретной сетью, добавьте к адресу лаборатории
+`?model=` и идентификатор из [каталога](web/data/catalog.json).
+
 ## Сборка и тестирование
 
 ~~~sh
@@ -137,6 +153,7 @@ cargo test --locked
 node scripts/test-import.mjs
 node scripts/test-pets.mjs
 node scripts/test-pipeline.mjs
+node scripts/test-pages.mjs
 node scripts/test.mjs
 node scripts/test.mjs --full
 ~~~

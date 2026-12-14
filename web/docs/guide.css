@@ -1,0 +1,27 @@
+.guide{width:min(900px,92%);font-size:16px;line-height:1.6;margin:36px auto 72px}
+.guide .intro{display:grid;grid-template-columns:1fr 200px;align-items:center;gap:40px;padding:0 12px 12px}
+.guide h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.04em;line-height:1.1;margin:10px 0 18px}
+.guide .intro p{font-size:18px;color:#494b64;max-width:48ch}
+.guide .launch{display:inline-block;background:var(--accent);color:white;padding:11px 16px;border-radius:10px;font-size:15px}
+.guide figure{margin:0;text-align:center}
+.guide img{display:block;width:100%;height:235px;object-fit:contain;background:#080912;border-radius:14px}
+.guide figcaption{font-size:12px;color:var(--muted);margin-top:7px}
+.guide section{background:white;border:1px solid var(--line);border-radius:16px;padding:24px 30px;margin:18px 0}
+.guide h2{font-size:23px}
+.guide ol{padding-left:22px;margin-bottom:0}
+.guide li{margin-top:12px;padding-left:6px}
+.guide li::marker{font-weight:bold;color:var(--accent)}
+.guide table{width:100%;border-collapse:collapse;font-size:15px}
+.guide th,.guide td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left}
+.guide th:last-child,.guide td:last-child{text-align:right;font-weight:650}
+.guide th{font-size:13px;color:var(--muted)}
+.guide section>:last-child{margin-bottom:0}
+@media(max-width:680px){
+  .guide{margin-top:24px;font-size:15px}
+  .guide .intro{grid-template-columns:1fr;padding:0;gap:20px}
+  .guide img{height:185px}
+  .guide section{padding:16px}
+  .guide table{font-size:13px;overflow-wrap:anywhere}
+  .guide th,.guide td{padding:8px 3px}
+  .guide td:last-child{white-space:nowrap}
+}
