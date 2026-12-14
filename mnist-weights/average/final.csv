@@ -1,0 +1,11 @@
+method,test_correct_10000,holdout_correct_30000
+imagegen,8080,23731
+nano,7702,22491
+first6,8084,23646
+direct,8030,23550
+selected,8089,23781
+selected-float,8091,23778
+signed-plain-float,7993,23244
+signed-plain,7999,23263
+both8,5702,16208
+aligned-trim,7462,21515

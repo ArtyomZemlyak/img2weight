@@ -1,0 +1,26 @@
+{
+  "imagegen-center": {
+    "input": "imagegen-center.png",
+    "sha256": "d6bbfbf7cfe9be4773749e2992b6922e41dc01198b24b78c871dafdc25fd9b0f"
+  },
+  "imagegen-repeat": {
+    "input": "imagegen-repeat-source.png",
+    "sha256": "f82633c06859fdca0a1e40245fe2991b558e5d4bf0b38fe5155549cef539004f"
+  },
+  "imagegen-styles": {
+    "input": "imagegen-styles-source.png",
+    "sha256": "62c008d7ab61aaf9894dc2650aadf2679958ef1c28e0dcf021e96b739eecc689"
+  },
+  "nano-center": {
+    "input": "nano-center.png",
+    "sha256": "38c87429a46dcbdd5211314e7b078092bd5d5cb8feef6e8167a8fad8691ef546"
+  },
+  "nano-repeat": {
+    "input": "nano-repeat-source.jpg",
+    "sha256": "b42cd187f41d53c89517a095ae8266490e399142e488bad9e1cd1b09f55b5912"
+  },
+  "nano-styles": {
+    "input": "nano-styles-source.jpg",
+    "sha256": "e83ef15e0b935cf4c5633903658d27653c54f99e6d73a14f802c2cf0c28a1c81"
+  }
+}

@@ -1,0 +1,11 @@
+layer,test_correct,extra_correct,fresh_correct
+raw-trim,7216,6993,7319
+aligned-trim,7462,7182,7532
+signed-plain,7999,7806,8055
+signed-mild,7855,7686,7917
+signed-medium,7834,7667,7882
+signed-strong,7814,7674,7877
+positive-plain,7959,7760,8028
+positive-mild,7861,7748,7945
+positive-medium,7712,7611,7778
+positive-strong,7740,7629,7804

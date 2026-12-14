@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weight Lab — MNIST</title>
+  <link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="brand" href="#lab"><img src="logo.svg" width="31" height="31" alt="">Weight Lab</a>
+  <nav><a href="#lab">Лаборатория</a><a href="#compare">Сравнение</a><a href="#builder">Конструктор</a></nav>
+  <div class="spacer"></div><span class="runtime" id="runtime">Загрузка…</span>
+  <button id="import" data-icon="upload">Импорт</button>
+</div></header>
+<main class="wrap">
+<div role="alert" id="error" hidden></div>
+<div id="loading">Загружаем тестовую выборку и движок…</div>
+<div id="app" hidden>
+<section id="lab">
+  <div class="toolbar">
+    <div><div class="eyebrow" id="group"></div><button id="choose" aria-label="Выбрать модель"><span id="name"></span><i data-icon="down"></i></button>
+    <div class="muted" id="arch"></div></div>
+    <div class="actions">
+      <div class="metric"><label>MNIST test</label><strong id="baseline"></strong></div>
+      <button id="details" aria-label="Об эксперименте" title="Об эксперименте" data-icon="info"></button>
+      <button id="export" data-icon="download" aria-label="Скачать веса" title="Скачать веса в JSON"></button>
+      <button id="test" class="primary" data-icon="play">Проверить сеть</button>
+    </div>
+  </div>
+  <div class="panels">
+    <article class="inputPanel">
+      <div class="row heading"><h2>Вход</h2><span class="small mono">28 × 28</span><div class="spacer"></div>
+        <button id="grid" data-icon="grid" title="Сетка" aria-label="Сетка" aria-pressed="true"></button>
+      </div>
+      <div id="surface"><canvas width="28" height="28" id="input" aria-label="Поле для рисования цифры"></canvas></div>
+      <div class="row tools"><button id="draw" data-icon="pen" aria-label="Кисть" aria-pressed="true" title="Кисть"></button>
+        <button id="erase" data-icon="eraser" aria-label="Ластик" aria-pressed="false" title="Ластик"></button>
+        <button id="undo" data-icon="undo" title="Отменить штрих" aria-label="Отменить штрих"></button>
+        <div class="spacer"></div><button id="clear" data-icon="trash">Очистить</button>
+      </div>
+      <label class="row small brush">Толщина<input type="range" min="1" max="6" step=".25" value="2.5" id="width"><output id="diameter">2,5 px</output></label>
+      <div class="row sampleMeta"><span id="origin"></span><span class="spacer"></span><span id="truth"></span></div>
+    </article>
+    <article class="weightsPanel">
+      <div class="row heading"><h2 id="mapsTitle">Карты весов</h2><div class="spacer"></div>
+        <select id="layer" aria-label="Слой"></select><select id="variant" aria-label="Номер группы"></select>
+      </div>
+      <div id="tiles"></div>
+      <div class="row scale small"><span id="neg"></span><div id="ramp"></div><span id="pos"></span><div class="spacer"></div><span id="shape"></span></div>
+      <div id="inspect">
+        <canvas id="zoom" width="28" height="28" aria-label="Увеличенная карта выбранного нейрона"></canvas>
+        <div class="inspectBody"><div class="row"><h3 id="focusName"></h3><span class="spacer"></span>
+          <button id="restore" data-icon="undo" title="Вернуть исходные веса" aria-label="Вернуть исходные веса" hidden></button></div>
+          <div class="muted small" id="coord"></div>
+          <div class="row edit"><select id="param" aria-label="Параметр"><option value="w">Вес</option><option value="b">Смещение</option></select>
+            <input id="coef" type="number" step="any" min="-1000000" max="1000000" aria-label="Значение параметра">
+            <button id="apply" data-icon="check" aria-label="Применить" title="Применить"></button></div>
+          <div class="small" id="contribution"></div>
+        </div>
+      </div>
+    </article>
+    <article class="outputPanel">
+      <div class="row heading"><h2>Ответ сети</h2><span class="spacer"></span><span id="verdict"></span></div>
+      <div class="result"><strong id="winner"></strong><div><h3 id="winnerTitle"></h3><span id="runner" class="small muted"></span></div></div>
+      <div class="row small muted chartHead"><span>Класс</span><span class="spacer"></span><span>Оценка</span></div>
+      <div id="scores" aria-label="Оценки классов"></div>
+    </article>
+  </div>
+  <article class="samples">
+    <div class="row"><h2>Примеры MNIST</h2><label class="small muted" for="index">№</label>
+      <input id="index" type="number" min="1" max="10000" aria-label="Номер примера">
+      <span class="small muted">из 10 000</span><div class="spacer"></div>
+      <button id="shuffle" data-icon="shuffle">Случайный</button>
+      <button id="prev" data-icon="left" aria-label="Предыдущий"></button><button id="next" data-icon="right" aria-label="Следующий"></button>
+    </div>
+    <div id="strip"></div>
+  </article>
+</section>
+<section id="compare" hidden>
+  <div class="toolbar"><div><div class="eyebrow">Один вход · две сети</div><h1>Сравнение</h1></div>
+    <button id="compareTest" class="primary" data-icon="play">Проверить обе сети</button>
+  </div>
+  <article class="row compareInput"><canvas id="shared" width="28" height="28"></canvas><div><h3 id="sharedName"></h3><p class="muted">Оценки показаны в шкале каждой сети.</p></div><div class="spacer"></div><button id="another" data-icon="shuffle">Другой пример</button><a href="#lab">К рисунку</a></article>
+  <div id="pair"></div>
+  <div id="differences" hidden></div>
+</section>
+<section id="builder" hidden>
+  <div class="toolbar"><div><div class="eyebrow">ImageGen + Nano Banana</div><h1>Усреднение весов</h1></div><button class="primary" id="build" data-icon="plus">Собрать слой</button></div>
+  <article class="builder">
+    <h2>Выберите генерации</h2><p class="muted">Каждая карта даёт четыре набора весов на цифру. Итоговый слой содержит 784 входа и 10 выходов.</p>
+    <div class="row presets"><button id="six">Первые 6</button><button id="all">Все 16</button><button id="none">Снять выбор</button>
+    <span class="spacer"></span><span id="chosen"></span></div>
+    <div id="bank"></div>
+    <label class="row"><input type="checkbox" id="trim">Отсечь по 12,5% крайних значений в каждой координате</label>
+    <p class="muted">Используется среднее исходных карт с округлением до 1/255 и центрированием входа на 0,35. Вариант с выравниванием и валидацией доступен в каталоге.</p>
+  </article>
+  <article><h2>Своя генерация</h2><p>Передайте генератору задание, затем загрузите его численный ответ через «Импорт». Все вычисления останутся в браузере.</p>
+    <div class="row"><a href="data/blind-prompt.txt" target="_blank" rel="noopener">Задание на две сети ↗</a><a href="data/blind-answer.txt" target="_blank" rel="noopener">Пример ответа ↗</a><a href="data/layers-linear.txt" target="_blank" rel="noopener">Промпт 5 × 2 ↗</a><a href="data/layers-center.txt" target="_blank" rel="noopener">Промпт 5 × 8 ↗</a><button id="own">Импортировать</button></div>
+  </article>
+</section>
+<footer>MNIST <span>10 000 тестовых изображений</span><span class="spacer"></span><span>Вычисления на устройстве</span></footer>
+</div>
+</main>
+<dialog id="catalog"><div class="row"><h2>Выбор модели</h2><span class="spacer"></span><button data-close data-icon="close" aria-label="Закрыть"></button></div>
+  <input id="query" type="search" placeholder="Поиск по сети, генератору или методу" aria-label="Поиск модели"><div id="list"></div></dialog>
+<dialog id="about"><div class="row"><h2>Об эксперименте</h2><span class="spacer"></span><button data-close data-icon="close" aria-label="Закрыть"></button></div><div id="notes"></div></dialog>
+<dialog id="importer"><div class="row"><h2>Импорт весов</h2><span class="spacer"></span><button data-close data-icon="close" aria-label="Закрыть"></button></div>
+  <p>Загрузите цветную карту, JSON из Weight Lab или полный ответ на <a href="data/blind-prompt.txt" target="_blank" rel="noopener">задание Antigravity</a>. Можно вставить текст или выбрать файл. Модели хранятся до перезагрузки страницы.</p>
+  <select id="format" aria-label="Формат весов">
+    <option value="json">Числа · JSON / TXT</option>
+    <option value="atlas-linear">Генерация · сетка 5 × 2 · линейная</option>
+    <option value="atlas-cnn">Генерация · сетка 5 × 8 · CNN</option>
+    <option value="packed-linear">Параметры · PNG 157 × 50 · b перед W</option>
+    <option value="packed-cnn">Параметры · PNG 157 × 200 · CNN</option>
+    <option value="blind-linear">Antigravity · PNG 157 × 50 · b после W</option>
+    <option value="blind-cnn">Antigravity · PNG 67 × 30 · CNN</option>
+  </select>
+  <select id="offset" aria-label="Центрирование входа" hidden><option value="0">Вход x</option><option value=".35">Вход x − 0,35</option></select>
+  <p id="fileTip" hidden></p>
+  <input type="file" id="file" accept=".json,.txt"><textarea id="raw" placeholder="Вставьте JSON с весами" aria-label="JSON с весами"></textarea>
+  <p id="badImport" role="alert"></p><button class="primary" id="accept">Добавить в каталог</button>
+</dialog>
+<dialog id="report"><div class="row"><h2>Проверка на MNIST</h2><span class="spacer"></span><button data-close data-icon="close" aria-label="Закрыть"></button></div>
+  <p id="tested"></p><div class="row" id="limits"><select id="limit" aria-label="Количество примеров"><option value="10000">Все 10 000</option><option value="1000">Первые 1 000</option><option value="100">Первые 100</option></select><button class="primary" id="start" data-icon="play">Запустить</button></div>
+  <div id="progress"></div><div id="reports"></div></dialog>
+<script type="module" src="app.mjs"></script>
+</body></html>

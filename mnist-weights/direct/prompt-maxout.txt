@@ -1,0 +1,10 @@
+Generate a data texture encoding actual numerical MNIST neural network weights AND biases that you choose from scratch to maximize classification accuracy, without any training. Produce ONLY a portrait RGB raster with width to height 5:8. The 140x224 logical pixels are 31360 scalar parameters. Arrange exactly 5 columns by 8 rows of adjacent 28 by 28 tiles. No borders, gaps or labels. Each logical pixel stores exactly one signed parameter: red channel intensity is positive up to +1, blue channel intensity is negative down to -1, pure black is zero. No green. Use many intensity levels. In EACH tile the top-left corner pixel stores the additive bias b, and each other pixel stores one signed weight W corresponding to that exact pixel of the 28x28 MNIST input, which has bright ink in [0,1] centered by mass inside a 20x20 area on black. Each neuron scores b+sum(W*x). There is NO normalization of weights, so infer balanced values so all classes compete fairly. Each class gets the maximum score of its four neurons. The eight rows MUST have class order:
+0 1 2 3 4
+5 6 7 8 9
+0 1 2 3 4
+5 6 7 8 9
+0 1 2 3 4
+5 6 7 8 9
+0 1 2 3 4
+5 6 7 8 9
+Infer optimal positive and negative weight distributions from your knowledge of real handwritten digits. Choose distinct weights covering different handwriting styles and slants in each of the four sets. Flat, sharp pixel data. Black background everywhere weights are zero. No typography or captions, axes, perspective or decorations.

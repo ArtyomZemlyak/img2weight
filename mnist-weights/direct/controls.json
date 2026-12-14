@@ -1,0 +1,48 @@
+{
+  "imagegen-cosine": {
+    "linear": 4386,
+    "distance": 4036,
+    "cosine": 4465,
+    "shift": 4808
+  },
+  "imagegen-distance": {
+    "linear": 5058,
+    "distance": 6425,
+    "cosine": 6922,
+    "shift": 7400
+  },
+  "imagegen-maxout": {
+    "linear": 4676,
+    "distance": 4744,
+    "cosine": 4897,
+    "shift": 6744
+  },
+  "imagegen": {
+    "linear": 2791,
+    "distance": 1981,
+    "cosine": 2748
+  },
+  "nanobanana-cosine": {
+    "linear": 5920,
+    "distance": 5539,
+    "cosine": 5785,
+    "shift": 6424
+  },
+  "nanobanana-distance": {
+    "linear": 5492,
+    "distance": 7317,
+    "cosine": 7227,
+    "shift": 7301
+  },
+  "nanobanana-maxout": {
+    "linear": 6190,
+    "distance": 7440,
+    "cosine": 6549,
+    "shift": 6041
+  },
+  "nanobanana": {
+    "linear": 2379,
+    "distance": 2203,
+    "cosine": 2459
+  }
+}

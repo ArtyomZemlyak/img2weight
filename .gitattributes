@@ -1,0 +1,14 @@
+* text=auto eol=lf
+*.gz binary
+*.pt binary
+*.npz binary
+*.npy binary
+*.wasm binary
+*.png binary
+*.jpg binary
+mnist-weights/**/*.txt -text
+web/data/*.txt -text
+start.cmd text eol=crlf
+mnist-weights/blind/protocol.md -text
+mnist-weights/blind/settings.json -text
+mnist-weights/blind/verify.py -text

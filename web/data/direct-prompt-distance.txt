@@ -1,0 +1,10 @@
+Create the actual weights and biases of a neural network that must classify handwritten MNIST digits immediately without training. Infer every value yourself. Network uses 40 radial basis neurons. Output only an RGB texture, aspect 5:8 portrait, with exactly FIVE columns by EIGHT rows of square tiles, no separators or extra margin. Each tile is a 28x28 array of numerical parameters. One scalar per pixel. The first pixel in the upper left of each tile encodes the bias b, every other pixel stores a center coordinate W corresponding to that pixel of the handwritten MNIST input. Black = zero, RED channel brightness = positive up to +1, BLUE = negative down to -1, green always zero. Valid center values are 0 to 1. Activation ranks by b - sum((input - W)^2), highest neuron wins. The input is [0,1] light handwriting on black, digit fitted in a 20x20 area within 28x28, centered by mass. Choose realistic weights to minimize distance to actual handwriting, with natural differences across the four style sets. Use continuous intensities. Infer good values for biases as well. Each two consecutive rows cover all ten classes:
+0 1 2 3 4
+5 6 7 8 9
+0 1 2 3 4
+5 6 7 8 9
+0 1 2 3 4
+5 6 7 8 9
+0 1 2 3 4
+5 6 7 8 9
+Solid black unused space, flat data only, no labels, grids, text, glow, lighting or decorations.

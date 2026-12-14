@@ -1,0 +1,10 @@
+Draw actual convolution weights and biases for a CNN to classify real MNIST immediately, without training. Pure numerical RGB data raster only. Architecture: Conv2d with 1 input and 40 output channels, 28x28 kernels, padding 2 stride 1. Then ReLU, spatial max pool over 5x5, and maximum of 4 channels per class. Scores are computed by sliding dot products plus bias. Aim for >70% accuracy. Keep filter strengths balanced so some channels do not dominate all others. Choose diverse discriminative kernels for different handwriting variants (slant, width, cursive vs simple block, different topology). Focus on typical American handwritten digits in the MNIST dataset. Four quite different writers, one for each pair of rows. Natural antialiased soft-edged activations. Portrait 5:8. Precisely FIVE columns and EIGHT rows of square kernel tiles. The class order is:
+0 1 2 3 4
+5 6 7 8 9
+0 1 2 3 4
+5 6 7 8 9
+0 1 2 3 4
+5 6 7 8 9
+0 1 2 3 4
+5 6 7 8 9
+Each neuron gets a square 28x28 weight matrix aligned with the input: real MNIST handwritten digits, bright ink in [0,1] on pure black, fitted in 20x20 within 28x28, centered by mass. Each square tile stores 785 parameters. 784 pixel weights plus a bias b. In the first corner cell only, split into two halves: left half is b, right half is W[0,0]. All 783 other pixels map directly to their W coordinates. Use pure red brightness to encode positive numbers up to +1, blue brightness for negative down to -1, black is zero. Green always zero. Use a dark background for unused weights, varying intensities for weights. No labels, gridlines, lines between tiles, borders, extra margins, writing or decorations. Each block must have exactly the same dimensions, fill canvas edge to edge. You alone must infer ALL numbers. No example inputs are supplied, no training or calibration will occur.

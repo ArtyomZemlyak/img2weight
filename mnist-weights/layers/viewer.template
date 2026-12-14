@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MNIST · Веса из PNG</title>
+<style>
+*{box-sizing:border-box}body{background:#121419;color:#f5f6fb;font:16px/1.5 system-ui;margin:0}
+main{max-width:1030px;margin:auto;padding:28px 20px}h1{font-size:clamp(23px,4vw,36px);margin:0 0 8px;letter-spacing:-.03em}
+p,small{color:#bac1cb}p{margin:8px 0 16px}article{background:#1b1e26;border-radius:16px;padding:20px;min-width:0}
+header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{justify-content:flex-start;margin:18px 0}section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+button,select,a{font:inherit;color:inherit;background:#303541;border:0;border-radius:8px;padding:8px 12px;text-decoration:none;cursor:pointer;max-width:100%}
+button:hover,a:hover,select:hover{background:#424a59}em{color:#a1e5ce;font-style:normal;font-weight:600}
+img,canvas{image-rendering:pixelated;display:block}img{margin:16px auto;width:100%;max-width:340px;cursor:crosshair}
+canvas{border-radius:8px}code{font:15px Consolas,monospace}footer{margin-top:24px}#sample{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+@media(max-width:680px){section{grid-template-columns:1fr}main{padding:14px}}
+</style>
+<main><h1>MNIST · Веса из PNG</h1>
+<p>Один пиксель хранит одно число. Красный означает плюс, синий — минус. Точность измерена на 10 000 примерах MNIST.</p>
+<nav><select aria-label="Архитектура" id="arch">
+<option value="center">CNN · центрированный вход</option>
+<option value="cnn">CNN · обычный вход</option>
+<option value="wn">CNN · нормировка фильтров</option>
+<option value="linear">Линейная сеть</option>
+<option value="dense">Линейная сеть · центрированный вход</option></select>
+<span id="size"></span></nav>
+<section></section>
+<footer><div id="sample"><canvas id="digit" width="28" height="28" style="width:96px" aria-label="Рукописная цифра"></canvas>
+<div><div id="index"></div><nav><button id="prev">← Назад</button><button id="next">Вперёд →</button></nav></div></div>
+<p>Первые 100 примеров тестовой выборки. Этот просмотрщик вычисляет ответы из пикселей PNG прямо в браузере.</p>
+<small id="desc"></small></footer></main>
+<script>
+const data=MODEL_DATA,samples=SAMPLE_DATA;
+const el=s=>document.querySelector(s),choice=el('#arch');
+let panels=[],i=0;
+const input=()=>Uint8Array.from(atob(samples[i][1]),c=>c.charCodeAt(0));
+function predict(q,x,a){
+ const linear=q.length===7850, pad=linear?0:2, offset=['center','dense'].includes(a)?0.35:0;
+ let best=-Infinity,cls=0;
+ for(let c=0;c<q.length/785;c++){
+  const start=c*785, bias=q[start];let norm=1;
+  if(a==='wn'){norm=0;for(let j=1;j<=784;j++)norm+=q[start+j]**2;norm=Math.sqrt(norm)||1}
+  for(let dy=-pad;dy<=pad;dy++)for(let dx=-pad;dx<=pad;dx++){
+   let sum=0;
+   for(let j=0;j<784;j++){
+    const r=Math.floor(j/28)+dy,k=j%28+dx;
+    const value=(r<0||r>=28||k<0||k>=28)?0:x[28*r+k]/255;
+    sum+=q[start+1+j]*(value-offset);
+   }
+   const z=linear?sum+bias:Math.max(0,sum/norm+bias);
+   if(z>best||(z===best&&c%10<cls)){best=z;cls=c%10}
+  }
+ }
+ return cls;
+}
+function update(){
+ const pix=input(),ctx=el('#digit').getContext('2d'),im=ctx.createImageData(28,28);
+ pix.forEach((v,j)=>im.data.set([v,v,v,255],j*4));ctx.putImageData(im,0,0);
+ el('#index').textContent='Пример '+(i+1)+' из 100 · правильная цифра '+samples[i][0];
+ for(const p of panels)if(p.q){
+  const digit=predict(p.q,pix,choice.value);
+  p.answer.textContent='Ответ сети '+digit+(digit===samples[i][0]?' ✓':' · ошибка');
+ }
+}
+function inspect(k){
+ for(const p of panels)if(p.q){
+  const row=Math.floor(k/785),col=k%785,tag=choice.value==='wn'?'V':'W';
+  const index=col?tag+'['+row+', '+(col-1)+']':'b['+row+']';
+  p.readout.textContent=index+' = '+p.q[k].toFixed(6);
+ }
+}
+function render(){
+ const a=choice.value,linear=['linear','dense'].includes(a);
+ panels=[];el('section').replaceChildren();
+ el('#size').textContent=linear?'7 850 параметров · 157 × 50':'31 400 параметров · 157 × 200';
+ el('#desc').textContent='На каждые пять строк приходится одно смещение и 784 веса. '
+ +(linear?'Линейный слой 784 → 10. ':'Свёртка 28 × 28, ReLU, максимум по 25 позициям и четырём каналам класса. ')
+ +(a==='wn'?'Сеть делит каждый фильтр V на его L2-норму. ':['center','dense'].includes(a)?'Из входной яркости вычитается 0,35. ':'Яркость входа от 0 до 1.');
+ for(const [key,title] of [['imagegen','ImageGen'],['nano','Nano Banana']]){
+  const name=key+'-'+a,art=document.createElement('article');el('section').append(art);
+  if(!data[name]){art.textContent=title+' · нет изображения';continue}
+  art.innerHTML='<header><b></b><em></em></header><img><p><code></code></p><div class="line"><span></span><a>Скачать PNG</a></div>';
+  const find=s=>art.querySelector(s),img=find('img'),p={answer:find('span'),readout:find('code')};panels.push(p);
+  find('b').textContent=title;find('em').textContent=(data[name][0]/100).toFixed(2).replace('.',',')+'%';
+  img.onload=()=>{
+   const c=document.createElement('canvas'),w=c.width=img.naturalWidth,h=c.height=img.naturalHeight,ctx=c.getContext('2d');
+   ctx.drawImage(img,0,0);const rgba=ctx.getImageData(0,0,w,h).data;
+   p.q=Float32Array.from({length:w*h},(_,j)=>(rgba[4*j]-rgba[4*j+2])/255);
+   inspect(0);update();
+   img.onpointermove=img.onpointerdown=e=>{
+    const r=img.getBoundingClientRect();
+    const x=Math.min(w-1,Math.max(0,Math.floor(w*(e.clientX-r.left)/r.width)));
+    const y=Math.min(h-1,Math.max(0,Math.floor(h*(e.clientY-r.top)/r.height)));inspect(y*w+x)
+   };
+  };
+  img.alt=title+' · матрица параметров';img.src='data:image/png;base64,'+data[name][1];find('a').href=img.src;find('a').download=name+'.png';
+ }
+ update();
+}
+choice.onchange=render;el('#prev').onclick=()=>{i=(i+99)%100;update()};el('#next').onclick=()=>{i=(i+1)%100;update()};render();
+</script></html>

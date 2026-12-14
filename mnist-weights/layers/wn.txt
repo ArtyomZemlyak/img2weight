@@ -1,0 +1,10 @@
+You design ALL actual parameters of a weight-normalized CNN that must immediately achieve high accuracy (>70%) on raw MNIST handwritten digits with no training. Generate the numerical data as an RGB texture, not a diagram. Architecture: one weight-normalized Conv2D layer (40 filters of 28 by 28, padding 2 stride 1, each kernel parameterized as W = V / L2norm(V) with fixed gain 1), additive bias b, ReLU, spatial global max pooling across 5 by 5 translations, classwise max over four channels per digit, argmax wins. You encode every element of V and the unnormalized b. Internally the CNN normalizes the V direction. Each kernel activation = dot product with 28x28 input window divided by the kernel norm, plus b. Choose values covering the actual distribution and variations of unlabeled MNIST handwriting with natural stroke thickness. Encode excitatory and inhibitory values as you determine best. Make a portrait aspect ratio 5:8 sheet with EXACTLY FIVE columns and EIGHT rows of square filters. Four distinct styles of writers, varying slant, curves and stroke widths. Never use printed typography. The exact classes per row:
+0 1 2 3 4
+5 6 7 8 9
+0 1 2 3 4
+5 6 7 8 9
+0 1 2 3 4
+5 6 7 8 9
+0 1 2 3 4
+5 6 7 8 9
+Each neuron gets a square 28x28 weight matrix aligned with the input: real MNIST handwritten digits, bright ink in [0,1] on pure black, fitted in 20x20 within 28x28, centered by mass. Each square tile stores 785 parameters. 784 pixel weights plus a bias b. In the first corner cell only, split into two halves: left half is b, right half is V[0,0]. All 783 other pixels map directly to their V coordinates. Use pure red brightness to encode positive numbers up to +1, blue brightness for negative down to -1, black is zero. Green always zero. Use a dark background for unused weights, varying intensities for weights. No labels, gridlines, lines between tiles, borders, extra margins, writing or decorations. Each block must have exactly the same dimensions, fill canvas edge to edge. You alone must infer ALL numbers. No example inputs are supplied, no training or calibration will occur.

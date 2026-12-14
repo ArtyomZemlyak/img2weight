@@ -1,0 +1,10 @@
+Generate a raw scientific data bitmap for MNIST classification. Supply numeric weights for four independent one-layer linear 784-to-10 classifiers. I will average your 4 sets of weights per class. Infer every weight yourself. No training. Each class scores sum(W*(x-0.35))+b on [0,1] grayscale MNIST. Maximize accuracy above 80%. Return exactly 5 columns by 8 rows, portrait 5:8 with edge-to-edge identical square tiles on pure black, zero outer margins, no gutters, no separators, no labels, no text, no decorations. Tile order from top to bottom:
+0 1 2 3 4
+5 6 7 8 9
+0 1 2 3 4
+5 6 7 8 9
+0 1 2 3 4
+5 6 7 8 9
+0 1 2 3 4
+5 6 7 8 9
+Each tile has 28x28 weights aligned with MNIST input pixels. Red brightness encodes positive values 0 to +1, blue negative to -1, black 0. Green zero. The first top left pixel is split horizontally into two parts: left half b, right half W[0,0]. Other cells are W directly. Balance the 10 classes so all can win. Think of real US handwritten MNIST digits within a 20x20 area in a 28x28 tile, centered by mass. Single stroke 1, open 4, plain 7, no serifs. No axes, gridlines, lighting, gradient background or extra objects. Make these signed discriminative weight maps. Use strong red on distinctive strokes, attenuate shared strokes, blue negative weights where competing digits commonly have strokes but this class has a gap, such as inside a zero. Keep the outside border black. Smooth broad continuous weights. Four sets of neat average handwriting: upright, narrow, mildly slanted, broad.
