@@ -1,0 +1,185 @@
+{
+  "test_sha256": "693b8402d28f6cd4a3ed7f509f699024e0f841015ecc841ec06df9204926ef8b",
+  "models": {
+    "astra-linear": {
+      "plain": {
+        "correct": 976,
+        "confusion": [
+          [
+            499,
+            501
+          ],
+          [
+            523,
+            477
+          ]
+        ],
+        "ties": 0
+      },
+      "flip": {
+        "correct": 976,
+        "confusion": [
+          [
+            499,
+            501
+          ],
+          [
+            523,
+            477
+          ]
+        ],
+        "ties": 0
+      }
+    },
+    "astra-cnn": {
+      "plain": {
+        "correct": 1100,
+        "confusion": [
+          [
+            549,
+            451
+          ],
+          [
+            449,
+            551
+          ]
+        ],
+        "ties": 0
+      },
+      "flip": {
+        "correct": 1100,
+        "confusion": [
+          [
+            549,
+            451
+          ],
+          [
+            449,
+            551
+          ]
+        ],
+        "ties": 0
+      }
+    },
+    "antigravity-linear": {
+      "plain": {
+        "correct": 1043,
+        "confusion": [
+          [
+            530,
+            470
+          ],
+          [
+            487,
+            513
+          ]
+        ],
+        "ties": 0
+      },
+      "flip": {
+        "correct": 1043,
+        "confusion": [
+          [
+            530,
+            470
+          ],
+          [
+            487,
+            513
+          ]
+        ],
+        "ties": 0
+      }
+    },
+    "antigravity-cnn": {
+      "plain": {
+        "correct": 993,
+        "confusion": [
+          [
+            520,
+            480
+          ],
+          [
+            527,
+            473
+          ]
+        ],
+        "ties": 0
+      },
+      "flip": {
+        "correct": 993,
+        "confusion": [
+          [
+            520,
+            480
+          ],
+          [
+            527,
+            473
+          ]
+        ],
+        "ties": 0
+      }
+    },
+    "mean-linear": {
+      "plain": {
+        "correct": 973,
+        "confusion": [
+          [
+            497,
+            503
+          ],
+          [
+            524,
+            476
+          ]
+        ],
+        "ties": 0
+      },
+      "flip": {
+        "correct": 973,
+        "confusion": [
+          [
+            497,
+            503
+          ],
+          [
+            524,
+            476
+          ]
+        ],
+        "ties": 0
+      }
+    },
+    "mean-cnn": {
+      "plain": {
+        "correct": 1029,
+        "confusion": [
+          [
+            528,
+            472
+          ],
+          [
+            499,
+            501
+          ]
+        ],
+        "ties": 0
+      },
+      "flip": {
+        "correct": 1029,
+        "confusion": [
+          [
+            528,
+            472
+          ],
+          [
+            499,
+            501
+          ]
+        ],
+        "ties": 0
+      }
+    }
+  }
+}

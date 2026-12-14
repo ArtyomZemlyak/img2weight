@@ -35,7 +35,7 @@ header{background:white;border-bottom:1px solid var(--line)}
 .top{height:68px;gap:24px}
 .brand{font-size:21px;letter-spacing:-.85px;font-weight:700;color:var(--ink);white-space:nowrap}
 .brand:hover,nav a:hover{text-decoration:none}
-nav{height:100%;gap:27px;margin-left:28px}
+nav{height:100%;gap:21px;margin-left:12px}
 nav a{height:100%;display:flex;align-items:center;position:relative;font-size:14px;color:var(--muted);font-weight:550}
 nav a.active,nav a:hover{color:var(--accent)}
 nav a.active:after{position:absolute;content:'';bottom:-1px;width:100%;background:var(--accent);height:3px;border-radius:4px 4px 0 0}
@@ -166,7 +166,7 @@ progress{width:100%;accent-color:var(--accent)}
   #inspect{gap:10px}
   #strip{gap:7px}
   .top{gap:16px}
-  nav{margin-left:10px;gap:20px}
+  nav{margin-left:0;gap:15px}
   .score{gap:5px}
 }
 @media(max-width:940px){
@@ -181,11 +181,17 @@ progress{width:100%;accent-color:var(--accent)}
   #strip{grid-template-columns:repeat(8,1fr)}
   .bankRow{grid-template-columns:repeat(4,1fr)}
 }
+@media(min-width:691px) and (max-width:860px){
+  .top{gap:9px}
+  .top nav{gap:10px}
+  .top nav a{font-size:12px}
+  .top .brand{font-size:18px}
+}
 @media(max-width:690px){
   .top{height:auto;flex-wrap:wrap;gap:0;padding-top:13px}
   .brand{font-size:19px}
   nav{order:4;justify-content:space-between;width:100%;margin:5px 0 0;height:44px;gap:0}
-  nav a{font-size:13px}
+  nav a{font-size:clamp(10px,2.8vw,13px)}
   .panels,#pair{grid-template-columns:1fr}
   .weightsPanel{grid-row:3}
   .weightsPanel #tiles{grid-template-columns:repeat(5,minmax(0,1fr))}

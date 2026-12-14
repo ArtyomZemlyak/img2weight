@@ -1,5 +1,6 @@
 //! Offline MNIST inference. Layout: W, b, optional readout W, b.
 //! Each wasm instance owns one model, its input, logits, and intermediate maps.
+mod pets;
 use std::cell::RefCell;
 
 #[derive(Default)]

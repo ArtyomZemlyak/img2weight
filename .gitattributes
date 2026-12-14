@@ -1,5 +1,12 @@
 * text=auto eol=lf
 *.gz binary
+pets/**/*.txt -text
+pets/prompt.txt -text
+pets/protocol.md -text
+pets/data.py -text
+pets/run_once.py -text
+pets/antigravity/settings.json -text
+web/pets/*.txt -text
 *.pt binary
 *.npz binary
 *.npy binary

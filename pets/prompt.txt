@@ -1,0 +1,10 @@
+Strictly blind one-shot numerical prediction task. In ONE response supply ALL parameters for TWO binary classifiers for photographs of cats vs dogs from the official CIFAR-10 test split restricted to cat and dog (balanced). Use internal knowledge alone. No tools, files, shell, Python, search, web, memory retrieval, plugins, training, testing, simulations, prior conversations, examples, or external data. Do not iterate or compare candidates. No code or commentary. Maximize accuracy. Return only ONE compact valid JSON object with exactly the keys W,b,K,a,V,d.
+
+Both networks see 32x32 RGB photos, channel order R,G,B, values pixel/255 minus 0.5. No other preprocessing. Each returns one signed real score: score > 0 predicts DOG, otherwise CAT. No calibration or training. All matrix orders are top-to-bottom, left-to-right. Both networks independent.
+
+A. Linear. Average pool each input channel separately over nonoverlapping 4x4 blocks, stride 4, to give x of size 3x8x8. Score = sum(W*x) + b. W is a list of exactly 3 flat arrays of 64 signed numbers each, one 8x8 matrix per input channel in RGB order. b is one signed number.
+
+B. CNN. Eight learned 3x3 RGB filters applied by valid cross-correlation stride 1 (no padding) to the original centered 32x32 RGB image. Add a bias per filter, then ReLU, then average pooling nonoverlapping 6x6 blocks stride 6, producing 8 maps z of size 5x5. Score = sum(V*z) + d.
+K is a list of exactly 8 filters. Each filter is a list of exactly 3 flat arrays of 9 signed numbers, one 3x3 matrix per input channel in RGB order. a is a flat list of 8 signed biases. V is a list of exactly 8 flat arrays of 25 signed numbers each, one 5x5 matrix per filter in the same order. d is one signed number.
+
+Use ordinary JSON numbers (0.25, not .25). No strings, formulas, ellipses, repeated-array shortcuts, comments or missing entries. Supply every number including all zeros yourself. Only the JSON object.

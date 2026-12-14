@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кошки и собаки · Weight Lab</title>
+  <link rel="icon" href="../logo.svg"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="pets.css">
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="brand" href="../"><img src="../logo.svg" width="31" height="31" alt="">Weight Lab</a>
+  <nav><a href="../">Цифры MNIST</a><a href="./" class="active">Кошки и собаки</a></nav>
+  <div class="spacer"></div><span class="runtime">Rust / WASM</span>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div><div class="eyebrow">CIFAR-10 · 32 × 32 RGB</div><h1>Кошки и собаки</h1></div>
+    <div><strong>Один ответ на две сети</strong><br>По 1 000 фото каждого класса. Без обучения и подбора весов.</div>
+    <button id="rerun" class="primary" disabled>Проверить заново</button>
+  </div>
+  <div role="status" id="status">Загружаем выборку…</div>
+  <div id="ready" hidden>
+    <section class="bench">
+      <article class="sample">
+        <div class="row"><h2 id="truth"></h2><div class="spacer"></div><span id="counter" class="muted"></span></div>
+        <canvas id="photo" width="32" height="32" aria-label="Вход сети"></canvas>
+        <div class="row"><button id="prev" aria-label="Назад">←</button><button id="next" aria-label="Вперёд">→</button>
+          <select id="subset" aria-label="Отбор примеров">
+            <option value="all">Все фото</option><option value="cat">Кошки</option><option value="dog">Собаки</option>
+            <option value="wrong">Ошибки сети</option><option value="split">Спорные фото</option>
+          </select>
+        </div>
+        <div class="thumbs" id="thumbs"></div>
+        <input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+        <button id="upload">Открыть своё фото</button>
+        <div class="muted small">По центру до квадрата, затем 32 × 32. Фото остаётся в браузере.</div>
+      </article>
+      <article class="predictions">
+        <div class="row"><h2>Прогнозы</h2><div class="spacer"></div><label><input type="checkbox" id="flip"> С отражением</label></div>
+        <p class="muted">Положительная оценка означает собаку, остальные — кошку. Выберите строку для разбора.</p>
+        <table><thead><tr><th>Источник</th><th>Ответ</th><th>Оценка</th><th>Точность</th></tr></thead><tbody id="rows"></tbody></table>
+        <div class="muted small" id="hint"></div>
+        <div class="line"></div>
+        <h2 id="matrixTitle"></h2>
+        <p class="muted">Строки — метки, столбцы — прогнозы на 2 000 фото.</p>
+        <div id="confusion"></div>
+      </article>
+      <article class="inspect">
+        <div class="eyebrow" id="author"></div>
+        <h2>Веса и вклады</h2>
+        <div class="row"><select id="part" aria-label="Сеть в среднем"></select><select id="channel" aria-label="Канал"></select></div>
+        <div id="maps"></div>
+        <output id="value" aria-live="polite"></output>
+        <div id="summary"></div>
+        <div class="muted small">Красный — плюс, синий — минус. Яркость относительна максимуму карты по модулю. Выберите ячейку, чтобы увидеть число.</div>
+      </article>
+    </section>
+    <article class="notes">
+      <h2>Что именно сравниваем</h2>
+      <p>Линейный слой получает средние RGB по блокам 4 × 4. CNN использует восемь цветных фильтров 3 × 3, ReLU и средние по блокам 6 × 6. Оба генератора получили одно и то же задание. Веса и смещения перенесены из ответов напрямую.</p>
+      <p>«Среднее» объединяет оценки двух авторов с одинаковым весом. «С отражением» усредняет оценки оригинала и его зеркальной копии. В режиме «Спорные фото» показаны примеры, на которых авторы разошлись для выбранной архитектуры. Масштаб оценок произвольный, это не вероятности.</p>
+      <p>На тестовой выборке отражение не изменило ни одного ответа. Веса симметричны по горизонтали или образуют зеркальные пары.</p>
+      <div class="row"><a href="prompt.txt" target="_blank" rel="noopener">Задание ↗</a><a href="astra.txt" target="_blank" rel="noopener">Числа Astra ↗</a><a href="antigravity.txt" target="_blank" rel="noopener">Числа Antigravity ↗</a><a href="results.json" target="_blank" rel="noopener">Результаты ↗</a><a href="https://www.cs.toronto.edu/~kriz/cifar.html" target="_blank" rel="noopener">CIFAR-10 ↗</a></div>
+    </article>
+  </div>
+</main>
+<script type="module" src="app.mjs"></script>
+</body></html>

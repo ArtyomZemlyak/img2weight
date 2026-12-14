@@ -1,0 +1,26 @@
+{
+  "finished": "2026-12-14T07:46:20.165276+03:00",
+  "exit_code": 0,
+  "bytes": 3164,
+  "answer_sha256": "ece094cb5a9b7d965678477d5001cf56ef5336f97a6cf1c6ea96e598a63d4b9d",
+  "steps": [
+    [
+      0,
+      14,
+      3
+    ],
+    [
+      1,
+      15,
+      3
+    ]
+  ],
+  "denials_seen_in_log": [
+    "read_file(*)",
+    "write_file(*)",
+    "command(*)",
+    "read_url(*)",
+    "execute_url(*)",
+    "mcp(*)"
+  ]
+}
