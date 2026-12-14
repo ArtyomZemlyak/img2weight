@@ -15,6 +15,8 @@ web/pets/*.txt -text
 *.jpg binary
 mnist-weights/**/*.txt -text
 web/data/*.txt -text
+web/sources/**/*.txt -text
+web/sources/*.txt -text
 start.cmd text eol=crlf
 mnist-weights/blind/protocol.md -text
 mnist-weights/blind/settings.json -text

@@ -1,0 +1,10 @@
+Generate a raw scientific data bitmap for MNIST classification. Supply numeric weights for four independent one-layer linear 784-to-10 classifiers. I will average your 4 sets of weights per class. Infer every weight yourself. No training. Each class scores sum(W*(x-0.35))+b on [0,1] grayscale MNIST. Maximize accuracy above 80%. Return exactly 5 columns by 8 rows, portrait 5:8 with edge-to-edge identical square tiles on pure black, zero outer margins, no gutters, no separators, no labels, no text, no decorations. Tile order from top to bottom:
+0 1 2 3 4
+5 6 7 8 9
+0 1 2 3 4
+5 6 7 8 9
+0 1 2 3 4
+5 6 7 8 9
+0 1 2 3 4
+5 6 7 8 9
+Each tile has 28x28 weights aligned with MNIST input pixels. Red brightness encodes positive values 0 to +1, blue negative to -1, black 0. Green zero. The first top left pixel is split horizontally into two parts: left half b, right half W[0,0]. Other cells are W directly. Balance the 10 classes so all can win. Think of real US handwritten MNIST digits within a 20x20 area in a 28x28 tile, centered by mass. Single stroke 1, open 4, plain 7, no serifs. No axes, gridlines, lighting, gradient background or extra objects. Treat this as a matrix of positive likelihood weights learned from many writers. Pure black and pure RED ONLY. Broad, medium thickness red soft brush strokes 3 logical pixels wide. Fuzzy contours. Match the size and distribution of digits in MNIST carefully. Digits are 70 percent of tile height and approximately HALF tile width on average, except 1. In each pair of rows render one writer's style. First straight upright, second gentle right slant, third vertical but loopier, fourth slight left slant. Don't add dots.

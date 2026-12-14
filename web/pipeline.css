@@ -1,0 +1,61 @@
+.flow-ribbon{width:100%;margin:0 0 16px;padding:8px 14px;gap:14px;background:white;border-radius:12px;min-height:54px}
+.flow-ribbon img,.flow-ribbon code{width:46px;height:36px;border-radius:6px;object-fit:contain;background:#121324;flex-shrink:0}
+.flow-ribbon code{display:grid;place-items:center;letter-spacing:1px;color:#c5bfff;font:bold 15px var(--mono)}
+.flow-ribbon .arrow{color:#979bb1}
+.flow-link{color:var(--accent);white-space:nowrap}
+.flow-dialog{max-height:92dvh;width:min(1140px,96vw);padding:0;overscroll-behavior:contain}
+.flow-top,.flow-controls,.flow-pager,.flow-meta,.flow-result,.flow-packed{display:flex;align-items:center;gap:10px}
+.flow-top{position:sticky;top:0;background:white;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line);z-index:1}
+.flow-top h2{overflow-wrap:anywhere}
+.flow-top button{font-size:23px;width:36px;flex-shrink:0;height:36px}
+.flow-grid{display:grid;grid-template-columns:1.15fr 1fr}
+.flow-left,.flow-right{padding:20px;min-width:0}
+.flow-left{background:var(--back);border-right:1px solid var(--line)}
+.flow-pager{min-height:36px}
+.flow-pager select,.flow-matrix select{height:36px;padding:4px 8px;flex:1;min-width:0}
+.flow-controls{margin:12px 0}
+.flow-controls button{flex:1}
+.flow-controls [aria-pressed=true]{color:white;background:var(--accent);border-color:var(--accent)}
+.flow-viewer{height:clamp(270px,52vh,610px);background:#101120;border-radius:12px;overflow:auto}
+.flow-frame,.flow-viewer a{position:relative}
+.flow-viewer svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.flow-viewer rect{fill:#fff6;stroke:#ffe954;stroke-width:2px;filter:drop-shadow(0 0 2px #111)}
+.flow-spot{position:absolute;box-shadow:0 0 0 1.5px #ffe954,0 0 0 2.5px #10112088;pointer-events:none}
+.flow-linked{font-size:12px;color:#564603}
+.flow-viewer a{display:block;width:100%;height:100%;cursor:zoom-in}
+.flow-viewer img{display:block;width:100%;height:100%;object-fit:contain}
+.flow-viewer pre{padding:18px;margin:0;color:#e3e5ff;font:13px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+.flow-meta{min-height:40px;padding-top:8px;flex-wrap:wrap;font-size:13px}
+.flow-meta a{margin-left:auto}
+.flow-meta button{padding:4px 10px;min-height:28px}
+.flow-step{font-size:17px;color:var(--accent);white-space:pre-wrap}
+.flow-right p{margin:7px 0 13px;font-size:13px;line-height:1.55}
+.flow-note{color:#694509;padding:9px 12px;border-radius:8px;background:#fff2cf;font-size:13px}
+.flow-matrix{display:grid;grid-template-columns:minmax(98px,38%) minmax(0,1fr);align-items:center;gap:12px;margin:12px 0}
+.flow-matrix select{grid-column:span 2;width:100%}
+.flow-matrix canvas{width:100%;border-radius:8px;cursor:crosshair}
+.flow-matrix output,.flow-matrix .small{display:block;overflow-wrap:anywhere;font-size:12px;margin:6px 0}
+.flow-matrix output{font:13px/1.45 var(--mono);background:var(--soft);border-radius:7px;padding:8px;color:#402f9b}
+.flow-packed{flex-wrap:wrap;font-size:12px}
+.flow-packed a{display:flex;align-items:center;gap:8px}
+.flow-packed img{height:33px;width:56px;object-fit:contain;background:#121324;border-radius:4px;image-rendering:pixelated}
+.flow-right h3:not(:first-child){border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
+.flow-result{padding:12px;border-radius:10px;background:var(--back)}
+.flow-result canvas{width:68px;height:68px;border-radius:7px}
+.flow-result strong{font-size:16px;display:block;margin-top:3px}
+.flow-entry:empty{display:none}
+#pair .flow-ribbon{margin-top:12px;gap:8px}
+#pair .flow-ribbon .arrow,#pair .flow-ribbon .flow-way{display:none}
+@media(max-width:810px){
+ .flow-grid{grid-template-columns:1fr}
+ .flow-top{padding:12px}
+ .flow-top h2{font-size:16px}
+ .flow-left,.flow-right{padding:14px;border:0}
+ .flow-viewer{height:39dvh}
+ .flow-viewer pre{font-size:12px;padding:12px}
+ .flow-ribbon{padding:7px 9px;gap:8px;font-size:12px}
+ .flow-way,.flow-ribbon .arrow{display:none}
+ .flow-ribbon img,.flow-ribbon code{width:32px;height:32px}
+ .flow-matrix{grid-template-columns:minmax(88px,38%) minmax(0,1fr)}
+}
+@media(max-width:400px){.flow-ribbon{font-size:11px;gap:4px}.flow-meta{gap:6px}}

@@ -81,5 +81,5 @@ export function average(bank,ids,trim){
     w[idx?c*784+idx-1:7840+c]=roundEven(group.reduce((s,v)=>s+v,0)/group.length)/255;
   }
   return imported((trim?'Усечённое среднее':'Среднее')+' · '+ids.length+' карт',
-    {kind:0,n:28,rows:10,pool:0,center:.35,views:1},w);
+    {kind:0,n:28,rows:10,pool:0,center:.35,views:1,bankIds:[...ids],trim},w);
 }

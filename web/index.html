@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Weight Lab — MNIST</title>
-  <link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css">
+  <link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="pipeline.css">
 </head>
 <body>
 <header><div class="wrap top">
@@ -27,6 +27,7 @@
       <button id="test" class="primary" data-icon="play">Проверить сеть</button>
     </div>
   </div>
+  <div id="flow" class="flow-entry"></div>
   <div class="panels">
     <article class="inputPanel">
       <div class="row heading"><h2>Вход</h2><span class="small mono">28 × 28</span><div class="spacer"></div>
@@ -91,6 +92,7 @@
     <div class="row presets"><button id="six">Первые 6</button><button id="all">Все 16</button><button id="none">Снять выбор</button>
     <span class="spacer"></span><span id="chosen"></span></div>
     <div id="bank"></div>
+    <div id="buildFlow" class="flow-entry"></div>
     <label class="row"><input type="checkbox" id="trim">Отсечь по 12,5% крайних значений в каждой координате</label>
     <p class="muted">Используется среднее исходных карт с округлением до 1/255 и центрированием входа на 0,35. Вариант с выравниванием и валидацией доступен в каталоге.</p>
   </article>

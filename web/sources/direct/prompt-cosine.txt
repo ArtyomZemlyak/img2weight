@@ -1,0 +1,6 @@
+Generate an actual neural network parameter file encoded visually in a color bitmap. Your job is to infer every weight and bias from your own knowledge of MNIST for maximum test accuracy with no training. Landscape 5:4 aspect. 5 columns by 4 rows of adjacent invisible square blocks, no borders or margins. Each block contains 14 by 14 enlarged square pixels, each pixel encodes exactly ONE numerical parameter. Pure black is zero, red channel brightness is positive up to +1, blue channel brightness is negative down to -1, no green. Top-left pixel of each block is a bias b. Other 195 pixels store weights W for the corresponding spatial locations of 14x14 downsampled MNIST with the first corner discarded. A neuron outputs 10*cosine_similarity(input, W) + b. Highest of all twenty responses wins. Input is bright handwriting [0,1] on black, centered by mass, fitting inside 10x10 of 14x14. Infer effective weights including inhibitory evidence and two distinct handwriting styles per class. Arrange EXACTLY these classes in their rows:
+0 1 2 3 4
+5 6 7 8 9
+0 1 2 3 4
+5 6 7 8 9
+Actual numerical tensor only, no labels, no gridlines, no decoration, no lighting effects or perspective.

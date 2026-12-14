@@ -1,0 +1,66 @@
+import {strict as assert} from 'node:assert';
+import {readFileSync as file} from 'node:fs';
+import {gunzipSync} from 'node:zlib';
+import {Network,sample,argmax} from '../web/engine.mjs';
+import {networkMaps,tile} from '../web/mnist-flow.mjs';
+import {provenance,inference} from '../web/provenance.mjs';
+import {average} from '../web/models.mjs';
+import {Pets,compute,score} from '../web/pets/net.mjs';
+import {petMaps} from '../web/pets/flow.mjs';
+import './sources.mjs';
+
+const root=new URL('../web/',import.meta.url);
+const read=name=>file(new URL(name,root));
+const unpack=name=>gunzipSync(read(name)).slice();
+const typed=(name,T)=>{const a=unpack(name);return new T(a.buffer,a.byteOffset,a.byteLength/T.BYTES_PER_ELEMENT)};
+const module=await WebAssembly.compile(read('lab.wasm'));
+const x=sample(unpack('data/t10k-images-idx3-ubyte.gz').subarray(16),0);
+const bank=typed('data/bank.gz',Int16Array);
+function checkMaps(maps){
+  assert(maps.length);
+  for(const {data,n,skip,bias,name,area} of maps){
+    if(area)for(const i of [skip,skip+data.length-1]){
+      const [x,y,w,h]=area(i);
+      assert(x>=0 && y>=0 && w>0 && h>0 && x+w<=1.000001 && y+h<=1.000001,name);
+    }
+    assert(name && data.length>0 && data.length+skip<=n*n);
+    assert(data.every(Number.isFinite));
+    assert(bias===undefined||Number.isFinite(bias));
+  }
+}
+assert.deepEqual(tile(0,28,40,true)(0),[1/280,0,1/280,1/224]);
+const catalog=JSON.parse(read('data/catalog.json'));
+const built=average(bank,[0,3,7,9,13],true);
+for(const m of [...catalog,built]){
+  const values=m.values||typed('data/'+m.id+'.gz',Float32Array);
+  const net=new Network(module,m,values);
+  const win=argmax(net.predict(x,true));
+  assert(!inference(m).includes('undefined'));
+  const {sources}=provenance(m);
+  for(const src of sources){
+    const maps=networkMaps(net,win,src,bank);
+    checkMaps(maps);
+    if(src.bank!=null&&m.kind===0)assert.equal(maps.length,14);
+    if(src.bank!=null&&m.kind>=6){
+      const offset=src.bank<8?src.bank:src.bank-5;
+      const w=values.subarray(offset*40*784,(offset+1)*40*784);
+      for(let j=0;j<w.length;j++){
+        const k=src.bank*40*785+Math.floor(j/784)*785+1+j%784;
+        assert.equal(w[j],Math.fround(bank[k]/255));
+      }
+    }
+  }
+}
+assert.deepEqual(provenance(built).sources.map(s=>s.bank),built.bankIds);
+const pets=new Pets(module),params=JSON.parse(read('pets/weights.json'));
+const data=unpack('pets/test.gz'),scores=compute(pets,params,data);
+for(const [id,p] of Object.entries(params)){
+  for(const i of [0,571,1999])for(const flip of [true,false]){
+    const result=petMaps(pets,p,data.subarray(i*3073+1,(i+1)*3073),flip);
+    checkMaps(result.maps);
+    assert.equal(result.score,score(scores[id],i,flip));
+    const sum=result.maps.filter(m=>m.name.endsWith('вклад')).reduce((a,m)=>m.data.reduce((x,v)=>x+v,a),p.at(-1));
+    assert(Math.abs(sum-result.score)<1e-10);
+  }
+}
+console.log('OK: MNIST maps, 240-channel provenance, builder, RGB contributions and predictions.');

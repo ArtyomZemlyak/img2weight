@@ -1,3 +1,4 @@
+import {petRibbon} from './flow.mjs';
 import {get,unpack} from '../engine.mjs';
 import {Pets,modelName,label,animal,stats,score} from './net.mjs';
 
@@ -129,6 +130,10 @@ function render(){
     $('hint').textContent='Верно '+result.correct+' из 2 000 · '+(flip()?'с отражением':'исходный вход')+' · случайный уровень 50%';
   }
   inspect();
+  petRibbon($('flow'),selected,()=>{
+    const input=el('canvas');draw(input,photo());
+    return {net,weights,rgb:photo(),flip:flip(),input,inputName:$('truth').textContent,part:$('part').value};
+  });
 }
 
 function heat(name,values,n){

@@ -1,0 +1,10 @@
+Generate a machine-readable grayscale tensor of neural network WEIGHTS for a real zero-training MNIST classification experiment. You must decide the actual numeric values yourself to maximize accuracy. Output ONLY the tensor as a flat raster. Portrait format width:height 5:8. Exactly FIVE columns and EIGHT rows of equal invisible square tiles filling the entire canvas. The exact visual sequence is
+0 1 2 3 4
+5 6 7 8 9
+0 1 2 3 4
+5 6 7 8 9
+0 1 2 3 4
+5 6 7 8 9
+0 1 2 3 4
+5 6 7 8 9
+Each tile is one 28x28 weight map, enlarged. Pure black = 0, white = +1. Continuous gray for intermediate values. The actual network normalizes each weight vector and computes dot products with MNIST (light ink on black, centered by mass, digit fits in 20x20 within 28x28). Maximum response across the four maps wins for each class. Infer the best weights from your own knowledge of the real handwritten MNIST distribution. Crucial: capture radically different penmanship, like a sheet from the actual MNIST database. For each pair of rows imagine a completely different writer. First pair upright careful rounded handwriting; second pair left-leaning narrow angular scrawl; third pair chunky and wide and hurried with loops; last pair right-slanted thin and cursive. Make each shape distinctly different. Sharp variable-pressure pen strokes, slight pixelation, no glow or blur. Black space all around each map. No typeset fonts. No printed labels, no gridlines or borders, no gutters, no decorations, no perspective, no axes, no color. This is the data itself.

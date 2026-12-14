@@ -1,0 +1,92 @@
+// Paths in archive are relative to mnist-weights. Only these files are staged.
+const text=(name,raw,prompt)=>({name,raw,prompt,type:'text'});
+const image=(name,raw,prompt)=>({name,raw,prompt,type:'image'});
+const ext=p=>p==='imagegen'?'.png':'.jpg';
+const provider=p=>p==='imagegen'?'ImageGen':'Nano Banana';
+const six=[0,1,2,8,9,10];
+const all=Array.from({length:16},(_,i)=>i);
+const atlas='В каждом блоке 28 × 28 первая ячейка разделена между b и первым весом. Усредняем R − B по площади, округляем и делим на 255.';
+const digitCode='В строках W и V вес равен цифре минус 5. Например, 2 даёт −3, 5 даёт 0. Вне записанных участков стоят нули. Ядра и смещения записаны напрямую.';
+
+export function bankSource(i){
+  const n=i%8+1, p=i<8?'imagegen':'nano',name=provider(p)+' №'+n;
+  const pass=['center','repeat','styles'][n-1];
+  const dir=n===1?'layers/':'series/';
+  const src=n<=3?image(name,dir+p+'-'+pass+'-source'+ext(p),dir+pass+'.txt'):
+    image(name,'average/'+p+n+ext(p),'average/p'+n+'.txt');
+  return {...src,bank:i};
+}
+
+export function provenance(m){
+  if(m.original)return m.original;
+  const {id,ref,source}=m;
+  if(m.group==='Один ответ'){
+    return {sources:[text(source,ref+'/answer.txt',ref+'/prompt.txt')],rule:digitCode,packed:[ref+'/'+(m.kind===4?'cnn':'linear')+'.png']};
+  }
+  if(m.group==='Первые опыты'){
+    const k=id.slice(6);
+    const files=['signed','max','styles'].includes(k)?[k]:['max','styles'];
+    const sources=files.map(key=>image('ImageGen · '+key,'imagegen-'+key+'.png','prompt'+({signed:1,max:3,styles:4})[key]+'.txt'));
+    return {sources,rule:(k==='signed'?'Яркость 0 → −1, 128 → 0, 255 → 1.':'Яркость делим на 255.')+
+      ' Блоки 28 × 28 приводим к единичной норме. Смещения нулевые.'+
+      (k==='centered'?' Выравниваем 80 карт по центру и масштабу.':k==='augmented'?' Из 80 карт получаем 6 000 через центрирование, масштаб, 5 наклонов, 3 ширины и 5 сдвигов.':'')};
+  }
+  if(m.group==='Изображения'){
+    const p=id.split('-')[0];
+    if(ref==='small'){
+      const pass=(role,k)=>image(source+' · '+role,'series/'+p+'-'+k+'-source'+ext(p),'series/'+k+'.txt');
+      return {sources:[pass('ядра','small'),pass('выход',p+'out')],packed:['series/'+id+'.png'],
+        rule:'Первая сетка 10 × 5 задаёт четыре ядра и все смещения. Их числа вошли в задание для второй сетки 70 × 112. Из неё получаем 10 × 4 карты по 14 × 14. Числа равны (R − B) / 255.'};
+    }
+    return {sources:[image(source,'layers/'+id+'-source'+ext(p),'layers/'+ref+'.txt')],rule:atlas,packed:['layers/'+id+'.png']};
+  }
+  if(m.group==='Пиксельные веса'){
+    const key=id.replace(/-direct$/,''),p=key.split('-')[0];
+    const pass=(name,k,r)=>image(name,'direct/'+k+'-source'+ext(p),'direct/'+r+'.txt');
+    const split=ref==='prompt-head';
+    const sources=split?[pass(source+' · вход',p,'prompt'),pass(source+' · выход',key,ref)]:[pass(source,key,ref)];
+    return {sources,packed:['direct/'+key+'.png'],rule:'Усредняем R − B по площади ячейки, округляем и делим на 255. '+
+      (split?'Из первой сетки берём 630 весов и 10 смещений. Вторая задаёт 100 весов и 10 смещений выхода.':
+       m.kind===3?'В каждой полосе идут 63 входных веса, смещение, 10 выходных весов и смещение выхода.':
+       'В каждом блоке '+m.n+' × '+m.n+' первая ячейка хранит смещение. Остальные — веса соответствующих пикселей.')};
+  }
+  if(m.group==='Объединение CNN'){
+    const sources=six.map(bankSource),packed=['series/all-cnn.png'];
+    let rule=atlas+' Шесть сеток по 40 фильтров образуют 240 каналов.';
+    if(m.kind===8){
+      sources.push(text('Antigravity · выход','readout/reply.txt','readout/prompt.txt'));
+      packed.push('readout/linear.png');
+      rule+=' Antigravity получил статистику фильтров. Из двух матриц, индексов групп и множителей разворачиваем слой 240 → 10.';
+    }
+    return {sources,packed,rule};
+  }
+  const ids=m.bankIds??(id==='all-linear'?six:all);
+  const variants={
+    selected:'Выравниваем по положительной части. Центр (14, 14), ширины 0,7 / 1 / 1,3 и наклоны −0,35 / 0 / 0,35 выбраны по размеченной части train из 24 вариантов. Усредняем 576 нормированных карт каждого класса и приводим норму к 8.',
+    'signed-plain':'Выравниваем и сохраняем оба знака. Для 64 карт на класс берём 3 ширины и 3 наклона. Нормируем, усредняем и возвращаем норму 8.',
+    'aligned-trim':'После выравнивания сортируем 64 значения каждой координаты, убираем по 8 с каждого края и усредняем остальные.'
+  };
+  const n=ids.length*4,cut=m.trim?Math.floor(n/8):0;
+  const rule=variants[id]||('На класс берём '+n+' карт.'+(cut?' Отбрасываем по '+cut+' крайних значений с каждой стороны.':'')+' Усредняем каждую координату и смещение, округляем до шага 1/255.');
+  return {sources:ids.map(bankSource),rule:atlas+' '+rule,packed:m.bankIds?[]:[(id==='all-linear'?'series/':'average/')+id+'.png']};
+}
+
+export function inference(m){
+  const prep='Яркость / 255'+(m.center?' − '+String(m.center).replace('.',','):'')+'. ';
+  const rules=[
+    m.rows===10?'Линейный слой W·x + b.':'Максимум линейных оценок внутри класса.',
+    'Оценка равна b − ‖x − W‖². Берём максимум по нейронам класса.',
+    'Косинусное сходство × 10 + b, затем максимум для каждого класса.',
+    '63 входа → 10 нейронов с ReLU → 10 оценок.',
+    'Четыре свёртки 3 × 3 → ReLU → среднее по блокам '+m.pool+' × '+m.pool+' → линейный выход.',
+    'Свёртки → ReLU → максимум по 25 положениям и четырём каналам класса.',
+    'В каждой из шести групп берём максимум класса, затем среднее шести оценок.',
+    'После максимума по 25 положениям усредняем 24 канала класса.',
+    'Максимум по 25 положениям и ReLU → 240 признаков → линейный выход Antigravity.',
+    'Нормируем ядра. После свёртки и ReLU берём максимум по положениям и каналам класса.',
+    'Максимум скалярных произведений для каждого класса.'
+  ];
+  return prep+(m.n===8||m.n===14?'Уменьшаем до '+m.n+' × '+m.n+', пропускаем верхний левый пиксель. ':
+    m.n===28&&[1,2].includes(m.kind)||m.kind===0&&m.rows>10?'Пропускаем верхний левый пиксель. ':'')+
+    rules[m.kind]+(m.views===9?' Для каждого класса выбираем максимум из девяти вариантов входа.':'');
+}

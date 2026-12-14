@@ -1,8 +1,9 @@
-import {Network,moduleFile,get,dataset,unpack,argmax,sample} from './engine.mjs';
+import {Network,moduleFile,get,dataset,argmax,sample} from './engine.mjs';
 import {grouped,fmt,percent,weights,structure,parseJSON,exportJSON,average} from './models.mjs';
 import {$,el,button,pixels,bars,icons} from './view.mjs';
 import {inspector} from './inspector.mjs';
 
+import {networkRibbon,builderRibbon,getBank,keepImport} from './mnist-flow.mjs';
 import {fromImage} from './image.mjs';
 icons();
 let module,models,images,labels,bank,activePage,idx=0,custom=false,slot=0,version=0;
@@ -58,7 +59,7 @@ async function setNetwork(m,i=0){
   if(token!==version)return;
   const net=new Network(module,m,edits.get(m.id)||original);
   base[i]=original;nets[i]=net;
-  if(!i)inspect.setup(net,original);
+  if(!i){inspect.setup(net,original);networkRibbon($('flow'),net,x,origin,original);}
   $('differences').hidden=true;
   $('error').hidden=true;
   if(activePage)render();
@@ -121,6 +122,8 @@ function compare(){
     result.append(el('strong','',w),el('span','',custom?'Ответ сети':labels[idx]===w?'Верно':'Ошибка'));
     const chart=el('div','bars');bars(chart,scores,w);
     card.append(button(nameOf(m)+'  ▾',()=>selectModel(i)),el('p','muted',structure(m)+' · '+(m.dirty?'изменена':percent(m.correct))),result,chart);
+    const entry=el('div','flow-entry');
+    networkRibbon(entry,net,x,origin,base[i]);card.append(entry);
     $('pair').append(card);
   });
 }
@@ -160,7 +163,9 @@ $('file').onchange=async()=>{
 };
 $('accept').onclick=async()=>{
   try{
-    add($('format').value==='json'?parseJSON($('raw').value):[await fromImage($('file').files[0],$('format').value,+$('offset').value)]);$('importer').close();$('raw').value='';$('file').value='';
+    const format=$('format').value,raw=$('raw').value,file=$('file').files[0];
+    const list=format==='json'?parseJSON(raw):[await fromImage(file,format,+$('offset').value)];
+    add(keepImport(list,format,file,raw));$('importer').close();$('raw').value='';$('file').value='';
   } catch(e){$('badImport').textContent=e.message;}
 };
 
@@ -169,11 +174,12 @@ function updateBank(){
   [...$('bank').querySelectorAll('button')].forEach((b,i)=>b.setAttribute('aria-pressed',String(chosen.has(i))));
   $('chosen').textContent='Карт '+chosen.size+' · на цифру '+4*chosen.size;
   $('build').disabled=!chosen.size || !bank;
+  builderRibbon($('buildFlow'),$('build').disabled?null:average(bank,[...chosen],$('trim').checked),bank);
 }
 async function builder(){
   if(bank)return;
   $('build').disabled=true;
-  bank=new Int16Array(await unpack('data/bank.gz'));
+  bank=await getBank();
   for(const [j,title] of ['ImageGen','Nano Banana'].entries()){
     const row=el('div','bankRow');$('bank').append(el('h3','',title),row);
     for(let i=8*j;i<8*(j+1);i++){
@@ -188,6 +194,7 @@ async function builder(){
 for(const [id,ids] of [['six',[0,1,2,8,9,10]],['all',Array.from({length:16},(_,i)=>i)],['none',[]]]){
   $(id).onclick=()=>{chosen.clear();ids.forEach(i=>chosen.add(i));updateBank()};
 }
+$('trim').onchange=updateBank;
 $('build').onclick=()=>add([average(bank,[...chosen],$('trim').checked)]);
 
 $('prev').onclick=()=>chooseIndex(idx-1);$('next').onclick=()=>chooseIndex(idx+1);
