@@ -18,6 +18,8 @@ web/data/*.txt -text
 web/sources/**/*.txt -text
 web/sources/*.txt -text
 start.cmd text eol=crlf
+mnist-weights/drawn/*.txt whitespace=cr-at-eol
+web/sources/drawn/*.txt whitespace=cr-at-eol
 mnist-weights/features/*.txt whitespace=cr-at-eol
 web/sources/features/*.txt whitespace=cr-at-eol
 # Preserve the original spacing of the multiline activation request.

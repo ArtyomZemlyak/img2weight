@@ -92,6 +92,15 @@ export function networkMaps(net,win,source,bankValues,rgb,trace){
     for(let i=0;i<4;i++){
       const n=28/m.pool,offset=i*n*n,v=head(m)+win*hidden(m)+offset;
       const output=map('Выход '+win+' · канал '+(i+1),w.subarray(v,v+n*n),n,w[head(m)+10*hidden(m)+win]);
+      if(!m.dirty&&m.drawn&&['paint','gain'].includes(source.role)){
+        const gain=m.drawn.gains?.[win];
+        output.area=cell=>source.role==='gain'?[win%5/5,Math.floor(win/5)/2,1/5,1/2]:
+          [(win%5*15+i%2*8+cell%7)/75,(Math.floor(win/5)*15+Math.floor(i/2)*8+Math.floor(cell/7))/30,1/75,1/30];
+        if(gain){
+          output.describe=cell=>'Исходный вес '+fmt(output.data[cell]/gain)+' × '+fmt(gain)+' = '+fmt(output.data[cell]);
+          output.biasInfo='до усиления '+fmt(output.bias/gain);
+        }
+      }
       if(!m.dirty&&m.feature==='raw'&&source.role==='activation')output.area=tile(i*10+win,14,40);
       if(!m.dirty&&m.native)nativeLink(output,m,v,2000+win,rgb);
       if(!m.dirty&&source.raw?.includes('out-source'))output.area=tile(i*10+win,14,40);
@@ -100,7 +109,7 @@ export function networkMaps(net,win,source,bankValues,rgb,trace){
         map('После пулинга · канал '+(i+1),h.subarray(offset,offset+n*n),n),
         output);
     }
-    if(source.role==='activation'||source.raw?.includes('out-source'))layers.unshift(...layers.splice(3,1));
+    if(['activation','paint','gain'].includes(source.role)||source.raw?.includes('out-source'))layers.unshift(...layers.splice(3,1));
   }else if(m.kind===3){
     for(let i=0;i<10;i++)layers.push(row(i,'Скрытый нейрон '+i));
     layers.push(map('После ReLU',h,4));

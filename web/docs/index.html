@@ -21,7 +21,7 @@
       <div class="eyebrow">img2weight · Руководство</div>
       <h1>Как картинка становится нейросетью</h1>
       <p>Генератор рисует карту или выдаёт числа. Weight Lab превращает их в веса сети и показывает, как каждый слой участвует в распознавании.</p>
-      <a class="launch" href="../?model=imagegen-center">Разобрать пример ImageGen →</a><p><a href="#features">Как работают четыре ядра 3×3 ↓</a></p>
+      <a class="launch" href="../?model=imagegen-center">Разобрать пример ImageGen →</a><p><a href="#drawn">Выходной слой из двух картинок ↓</a></p>
     </div>
     <figure>
       <a href="../sources/layers/imagegen-center-source.png"><img alt="Оригинальная цветная карта ImageGen из 40 фильтров для цифр от 0 до 9" src="../sources/layers/imagegen-center-source.png"></a>
@@ -52,6 +52,29 @@
     </table>
     <p class="muted">Тестовую выборку использовали многократно. Результаты относятся к конкретным генерациям. Условия опытов различаются.</p>
   </section>
+  <section id="drawn">
+    <div class="eyebrow">MNIST · выход 196 → 10</div>
+    <h2>Выходной слой из двух картинок</h2>
+    <p>Nano Banana получил четыре ядра 3×3 и карты их откликов. Он нарисовал 1 960 весов и 10 смещений. На второй итерации ему показали собственную картинку и нормы десяти строк. Ещё одним рисунком он задал усиление для каждого класса.</p>
+    <div class="feature-pics drawn-pics">
+      <figure><a href="../sources/drawn/means.png"><img alt="Отклики четырёх ядер после ReLU и пулинга" src="../sources/drawn/means.png"></a><figcaption>Вход · отклики</figcaption></figure>
+      <figure><a href="../sources/drawn/nano-soft.jpg"><img alt="Десять групп по четыре красных поля весов" src="../sources/drawn/nano-soft.jpg"></a><figcaption>Первый ответ · веса</figcaption></figure>
+      <figure><a href="../sources/drawn/nano-gain.jpg"><img alt="Десять серых ячеек усиления классов" src="../sources/drawn/nano-gain.jpg"></a><figcaption>Второй ответ · усиление</figcaption></figure>
+    </div>
+    <p>Один серый квадрат задаёт множитель от 0,5 до 1,5. Умножаем на него 196 весов и смещение соответствующего класса. После этого можно сохранить один обычный линейный слой. На MNIST test точность выросла с <strong>60,50% до 78,46%</strong>.</p>
+    <p><a class="launch" href="../?model=drawn-nano-gain">Открыть сеть →</a> <a href="#demo-mode" id="try-gain">Посмотреть вклад фильтров ↓</a></p>
+    <table><thead><tr><th>Источник</th><th>Обработка выхода</th><th>Точность</th></tr></thead><tbody>
+      <tr><td><a href="../?model=drawn-nano-soft">Nano Banana</a></td><td>Одна карта весов</td><td>60,50%</td></tr>
+      <tr><td><a href="../?model=drawn-imagegen-balance">ImageGen</a></td><td>Повторная отрисовка с учётом норм строк</td><td>65,10%</td></tr>
+      <tr><td><a href="../?model=drawn-nano-equal">Nano Banana</a></td><td>Повторная отрисовка с учётом норм строк</td><td>64,30%</td></tr>
+      <tr><td><a href="../?model=drawn-imagegen-gain">Оба генератора</a></td><td>Веса Nano Banana, усиление ImageGen</td><td>76,93%</td></tr>
+      <tr><td><a href="../?model=drawn-nano-gain">Nano Banana</a></td><td>Две картинки одного генератора</td><td>78,46%</td></tr>
+      <tr><td><a href="../?model=drawn-nano-soft-unit">Nano Banana + L2</a></td><td>Программная нормировка исходных весов</td><td>78,50%</td></tr>
+      <tr><td><a href="../?model=drawn-nano-equal-unit">Nano Banana + L2</a></td><td>Программная нормировка после повторной отрисовки</td><td>78,65%</td></tr>
+    </tbody></table>
+    <p class="muted">Перед генерацией код усреднил отклики по 360 синтетическим вариантам класса. Простой перенос этих средних в выход с нормировкой дал 76,79%. Промпты меняли по результатам на части MNIST train. Сети зафиксировали до расчёта на 10 000 примерах test. Эту выборку уже использовали в предыдущих экспериментах.</p>
+    <p><a href="../sources/features/imagegen-kernels.png">Ядра</a> · <a href="../sources/drawn/soft.txt">Задание на веса</a> · <a href="../sources/drawn/gain.txt">Задание на усиление</a> · <a href="https://github.com/ArtyomZemlyak/img2weight/tree/main/mnist-weights/drawn">Все результаты</a></p>
+  </section>
   <section id="features">
     <div class="eyebrow">MNIST · четыре свёртки 3×3</div>
     <h2>Какие границы видит CNN</h2>
@@ -64,13 +87,13 @@
     <h3>Проверьте на одной цифре</h3>
     <p>Выберите цифру и сравните, что произойдёт при перестановке каналов. Можно менять почерк и смотреть вклад каждого фильтра в оценку выбранного класса.</p>
     <div class="feature-controls">
-      <select id="demo-mode" aria-label="Вариант сети"><option value="direction">Четыре направления</option><option value="swap">Поменять стороны</option><option value="flat">Убрать направления</option><option value="ridge">Выход обучен на синтетике</option></select>
+      <select id="demo-mode" aria-label="Вариант сети"><option value="direction">Четыре направления</option><option value="drawn-nano-soft">Веса Nano Banana</option><option value="drawn-nano-gain">Веса и усиление Nano Banana</option><option value="drawn-imagegen-gain">Усиление ImageGen</option><option value="drawn-nano-soft-unit">Веса Nano Banana с L2</option><option value="swap">Поменять стороны</option><option value="flat">Убрать направления</option><option value="ridge">Выход обучен на синтетике</option></select>
       <select id="demo-digit" aria-label="Цифра MNIST"></select>
       <button id="demo-next">Другой пример</button>
     </div>
     <div id="demo-state" role="status">Загружаем веса и примеры MNIST…</div>
-    <div id="demo-grid"></div>
-    <p class="muted small">Белый показывает силу отклика. Красный означает положительный вес, синий — отрицательный. Яркость карт нормирована для показа. Сумма вкладов даёт оценку выбранного класса до softmax.</p>
+    <div id="demo-grid"></div><div id="demo-bias"></div>
+    <p class="muted small">Белый показывает силу отклика. Красный означает положительный вес, синий — отрицательный. Яркость карт нормирована для показа. Сумма вкладов и смещения даёт оценку выбранного класса до softmax.</p>
     <h3>Результаты на 10 000 тестовых цифр</h3>
     <p>Выберите сеть и нажмите «Показать этапы». В списке карт можно переключаться между направлениями границ, ядрами, откликами ReLU и весами выхода.</p>
     <table><thead><tr><th>Сеть</th><th>Как получили веса</th><th>Точность</th></tr></thead>

@@ -1,0 +1,226 @@
+{
+  "files": {
+    "imagegen-styles": "imagegen-styles.png",
+    "nano-styles": "nano-styles.jpg",
+    "imagegen-means": "imagegen-means.png",
+    "nano-means": "nano-means.jpg",
+    "imagegen-latent": "imagegen-latent.png",
+    "nano-latent": "nano-latent.jpg",
+    "imagegen-soft": "imagegen-soft.png",
+    "nano-soft": "nano-soft.jpg",
+    "imagegen-balance": "imagegen-balance.png",
+    "imagegen-refine": "imagegen-refine.png",
+    "nano-equal": "nano-equal.jpg",
+    "imagegen-gain": "imagegen-gain.png",
+    "nano-gain": "nano-gain.jpg"
+  },
+  "hashes": {
+    "imagegen-styles.png": "a73838a25146a6213aed51caf85c4b49d1aa38a1c0efeec785cfb080cb594ae0",
+    "nano-styles.jpg": "c313da102f72f517343f82b15b2150839105418769565cd559f4d1c44ace9af0",
+    "imagegen-means.png": "a0b1c9a65054114706b433f22ea931b93e8aad9e8192deaf39419a9e66e07c38",
+    "nano-means.jpg": "67ee8e5c921c9268099f50027e8192dcf001e8e6c2b17bf789339b13cd3886b1",
+    "imagegen-latent.png": "7181e1e4a1ac382ce6e426136516a9679ea69b63e4a774ada65cd194c9ebb62a",
+    "nano-latent.jpg": "149e5fbfba19ff7017e099ea4f64946f4e74df94a9fa14bcc758189cdd101a2f",
+    "imagegen-soft.png": "ce0c4e59ddb748ef7fdf4848bdf6c503e9136d0173340497ba1fd928f918e6f1",
+    "nano-soft.jpg": "1b43dd3219dbc8c74325c65d112d0134db3c810a024d4648675fed5ed345483b",
+    "imagegen-balance.png": "18dc5e5cdc9d6e2f46c195e7cdbec2c128aa571eb68a4d1b06042079fea75dd9",
+    "imagegen-refine.png": "76209c812a49ad911809600bcb8a8948d7ba25d5e0f7a28c47b3485eb4fee151",
+    "nano-equal.jpg": "ed4541e4d1d73b3b433f4a8d192e49ac4e6c32fdd7417333cb8858212a002405",
+    "imagegen-gain.png": "17e3a0259bcf127b2c77d6dd867ba328a1abc9e8b78954b401c50df73a9c5fe3",
+    "nano-gain.jpg": "1e450613a5bbc14a7c4b9a1cf72e7c28058d03162be437514595634ccf6bc911",
+    "styles.png": "c2d7c02d01c33839ecd78cef6ca0ed017579415790ca2fc37adbc78da028cd00",
+    "means.png": "bfa42c963e8774fb0a444fb00fabfa996d71ab6265c160a5a22446a5b4bcb387",
+    "../features/imagegen-kernels.png": "4cf976b133b4d25998ea398973115e38696871e2656adc5c1a3ab9f9950e43f4"
+  },
+  "gains": {
+    "imagegen": [
+      0.9152345657348633,
+      1.1901934146881104,
+      1.0196870565414429,
+      0.978023886680603,
+      1.0690538883209229,
+      1.1090360879898071,
+      1.0083736181259155,
+      1.1047731637954712,
+      1.0142560005187988,
+      1.0266692638397217
+    ],
+    "nano": [
+      0.8687460422515869,
+      1.3413175344467163,
+      0.9273490905761719,
+      0.9395456314086914,
+      1.0031814575195312,
+      0.9790070056915283,
+      0.9384292960166931,
+      1.0331270694732666,
+      0.9238564968109131,
+      0.9509422779083252
+    ]
+  },
+  "publish": [
+    "imagegen-styles",
+    "nano-styles",
+    "imagegen-means",
+    "nano-means",
+    "imagegen-latent",
+    "nano-latent",
+    "imagegen-soft",
+    "nano-soft",
+    "imagegen-balance",
+    "imagegen-refine",
+    "nano-equal",
+    "imagegen-gain",
+    "nano-gain",
+    "imagegen-soft-unit",
+    "nano-soft-unit",
+    "imagegen-balance-unit",
+    "nano-equal-unit"
+  ],
+  "models": {
+    "imagegen-styles": {
+      "validation": 943,
+      "sha256": "af691ea73280da97c619c89e8f9ab972be44bb1fe465c9b346cb89885b7b57ab"
+    },
+    "imagegen-styles-unit": {
+      "validation": 943,
+      "sha256": "11c64411b0194d7657567a80d222c4221dda4da6e125177456f8e8116d93725c"
+    },
+    "nano-styles": {
+      "validation": 501,
+      "sha256": "f6fdd697af45ca2fc950fdd5bb1d436150fd1a1cd04219802f8420c2c9608385"
+    },
+    "nano-styles-unit": {
+      "validation": 439,
+      "sha256": "9182a42994d7767758b5bafdf4dce3980ae6ac474d5464d6b5dc566ea46a0c36"
+    },
+    "imagegen-means": {
+      "validation": 939,
+      "sha256": "e084270ab22bf8e28d58254da6d2b1fd100e4b2de6cde74f4527417888f458e3"
+    },
+    "imagegen-means-unit": {
+      "validation": 953,
+      "sha256": "ddba9e884ad7abd3095a5ae14807b795b048c1b527e4cd15cb26193ef9c602ec"
+    },
+    "nano-means": {
+      "validation": 11,
+      "sha256": "376819c52e08c676339c5dbf54b6f122dcfb7ea91055d5c90c41e5d6d81f2de0"
+    },
+    "nano-means-unit": {
+      "validation": 10,
+      "sha256": "36e4ded7a93a1e07d4e504587ba79ecb02542a45dd567de33f6a39a251f46981"
+    },
+    "imagegen-latent": {
+      "validation": 3363,
+      "sha256": "6cfe95cd45e8b19ddab31db652d6be5f8a6d7ed48038241050ef9b0bcb23e933"
+    },
+    "imagegen-latent-unit": {
+      "validation": 6517,
+      "sha256": "16306721b2f11d2a4768cafeb262f77afa279361dd9d899e74de683b6981b438"
+    },
+    "nano-latent": {
+      "validation": 1282,
+      "sha256": "779a07c688f0ed84e15fd1491002a2522135425af072a5d9c18c71c9c8294a05"
+    },
+    "nano-latent-unit": {
+      "validation": 590,
+      "sha256": "2efd281b9496ded1308b6e55f7e0e67be96477e937d911cc19e411b31de7335c"
+    },
+    "imagegen-soft": {
+      "validation": 5524,
+      "sha256": "63f4478968d92f6560ad277f8ddfc3816733d686b64b9041c3f447c3d36e8429"
+    },
+    "imagegen-soft-unit": {
+      "validation": 7479,
+      "sha256": "0ab84a4506f7f3b2f4aeeed475ce342ab46ad7809cc5fd33a88dc6258e9f727e"
+    },
+    "nano-soft": {
+      "validation": 5930,
+      "sha256": "ff3f768bb402849bccd244d4c18f54e76728f872cd22cdb158a52048777a9cb6"
+    },
+    "nano-soft-unit": {
+      "validation": 7748,
+      "sha256": "57e3a3b382a352c9425c578fad212edd9b5f69b99f64256288da582ac3a8f119"
+    },
+    "imagegen-balance": {
+      "validation": 6534,
+      "sha256": "63fcce077edfdb032f75f55bf949d48fe9aa46d3d96657f7d7519afc70dc730e"
+    },
+    "imagegen-balance-unit": {
+      "validation": 7357,
+      "sha256": "34aa5a3d6100eb85d00de7e2f71742902223f4c748d0d814add3f61cbe440cb1"
+    },
+    "imagegen-refine": {
+      "validation": 6433,
+      "sha256": "9f03e864ec3bb4e347dbf8e6902003f5c6d465f8cc4d450a6186895c677e92ba"
+    },
+    "imagegen-refine-unit": {
+      "validation": 7234,
+      "sha256": "78de4d492fb45f94f8acbcf8cba431ecf8b3f53874ef1dc506092540c0f78877"
+    },
+    "nano-equal": {
+      "validation": 6273,
+      "sha256": "d7a0dcc280fda150e6607af58cad329d64bce917d7f0183e9f62ff95d4f4974b"
+    },
+    "nano-equal-unit": {
+      "validation": 7774,
+      "sha256": "1fd7f02ec18350aaf0fddb95818f8763e6f0d9d508518bfe09ef705bcdec74db"
+    },
+    "initial": {
+      "validation": 401,
+      "sha256": "b979373e1f3c788161cd405b6279ac677f70d3f5971f0d230683bf5a113e70b0"
+    },
+    "initial-unit": {
+      "validation": 725,
+      "sha256": "e022cf11dcdb8c00956d9897eacfe4e34fdd25165eef2b0bb72249f038db085a"
+    },
+    "average": {
+      "validation": 2100,
+      "sha256": "72d4fc7cf39bcd8f0e64238466b442d1630d7e987e277df0779adfe2a14f50e3"
+    },
+    "average-unit": {
+      "validation": 4861,
+      "sha256": "93c0b68334c045f34ed13974467b04a9401bc4bbd7ced4547cb0d241a8a21a68"
+    },
+    "unlabelled": {
+      "validation": 5661,
+      "sha256": "989644d09a9d0bb5c19b362f64c9f166a0c0f12d5ed9149e771c2971664509f0"
+    },
+    "unlabelled-unit": {
+      "validation": 7554,
+      "sha256": "f4e37af23ca01bc088b2c8d62f13015b1b4674d1fa7fcd8976d94ee54976f5a3"
+    },
+    "paired": {
+      "validation": 5108,
+      "sha256": "79a0d70c64ec57abd72d0d1fe7caeee41d7279c912e72e7789435d687e26c72a"
+    },
+    "paired-unit": {
+      "validation": 7463,
+      "sha256": "7cb16910c20023163f0281f0e41e21ac748f68b8f3a362da0a2b5c68f28021f7"
+    },
+    "soft-pair": {
+      "validation": 5741,
+      "sha256": "b6dea27cfbb80e2fb5b7391d1e18c4ec225a44b4d468cc9ffb836e5d042bd7cc"
+    },
+    "soft-pair-unit": {
+      "validation": 7650,
+      "sha256": "620f5d87e33437145c2c485bb239fd95ce7b656a2279287537029f9a54f6e835"
+    },
+    "imagegen-gain": {
+      "validation": 7385,
+      "sha256": "c89035b2475c671d37a7dab7f6001435789768f5535c6a576e5f0324a22b4209"
+    },
+    "nano-gain": {
+      "validation": 7746,
+      "sha256": "2efeb64bb920b81d03e9f86ca0384abf3764079ec42ae6ce5befe8a2170d0acc"
+    },
+    "copy": {
+      "validation": 4788,
+      "sha256": "19916597d64ef559a2f0a6e0a8054840b00e00d9151a95dd54300b4cb85483a1"
+    },
+    "copy-unit": {
+      "validation": 7607,
+      "sha256": "f8d399e422a72fdfcca02c086fb3a9da82e128b56ca7688055293fadc46b75f8"
+    }
+  }
+}

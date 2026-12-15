@@ -18,6 +18,9 @@
 .guide section>:last-child{margin-bottom:0}
 .feature-pics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}
 .guide .feature-pics img{height:auto;aspect-ratio:1.28}
+.guide .drawn-pics img{aspect-ratio:1.75}
+#try-gain{display:inline-block;margin:8px}
+#demo-bias{font-size:14px;margin-top:8px}
 .feature-controls{display:flex;flex-wrap:wrap;gap:8px;font-size:14px}
 .feature-controls>*{max-width:100%;padding:6px 9px}
 #demo-state{font-size:15px;margin:12px 0;color:var(--accent);font-weight:600}

@@ -63,6 +63,24 @@ for(const m of [...catalog,built]){
       assert.deepEqual(maps[0].area(0),[0,0,1/6,1/6]);
       assert.equal(maps.filter(t=>t.area).length,4);
     }
+    if(m.drawn&&src.role==='paint'){
+      for(let d=0;d<10;d++){
+        const linked=networkMaps(net,d,src,bank).filter(t=>t.area);
+        assert.equal(linked.length,4);
+        for(let c=0;c<4;c++){
+          const [x,y]=linked[c].area(0);
+          assert.equal(Math.round(x*75),15*(d%5)+8*(c%2));
+          assert.equal(Math.round(y*30),15*Math.floor(d/5)+8*Math.floor(c/2));
+        }
+      }
+    }
+    if(m.drawn&&src.role==='gain'){
+      const raw=typed('data/drawn-nano-soft.gz',Float32Array);
+      for(let i=40;i<2010;i++){
+        const d=i<2000?Math.floor((i-40)/196):i-2000;
+        assert.equal(values[i],Math.fround(raw[i]*m.drawn.gains[d]));
+      }
+    }
     if(m.native){
       const rgb=typed('data/'+m.id+'-rgb.gz',Uint8Array);
       const {cols,rows,width,height}=m.native;

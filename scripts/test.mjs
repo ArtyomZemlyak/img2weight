@@ -26,8 +26,8 @@ for(const m of JSON.parse(read('data/catalog.json'))){
     const prior=read('../mnist-weights/'+m.ref+'/'+m.id.slice(m.ref.length+1)+'-predictions.npy');
     for(let i=0;i<n;i++) assert.equal(pred[i],Number(prior.readBigInt64LE(prior.length-80000+i*8)));
   }
-  if(m.feature){
-    const prior=read('../mnist-weights/features/'+m.feature+'-predictions.npy').subarray(-10000);
+  if(m.feature||m.drawn){
+    const prior=read('../mnist-weights/'+m.ref+'/'+m.id.slice(m.ref.length+1)+'-predictions.npy').subarray(-10000);
     for(let i=0;i<n;i++)assert.equal(pred[i],prior[i],m.id+' at '+i);
   }
   console.log(m.id,correct,n, m.correct);

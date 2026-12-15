@@ -47,6 +47,23 @@ for key, result in jsonfile('native/results.json').items():
          [flat], result['correct'], 'Прямое чтение', ref='native', pool=4 if cnn else 0)
     catalog[-1]['native'] = {k:result[k] for k in ('file','format','width','height','cols','rows','strict')}
 
+drawn = jsonfile('drawn/validation.json')
+performance = jsonfile('drawn/results.json')
+titles = dict(styles='Четыре почерка', means='Средние отклики', latent='Без имён классов',
+              soft='Мягкие веса', balance='Коррекция яркости', refine='Повторная коррекция',
+              equal='Коррекция яркости', gain='Веса и усиление')
+for key in drawn['publish']:
+    provider,mode = key.removesuffix('-unit').split('-')
+    source = {'imagegen':'ImageGen','nano':'Nano Banana'}[provider]
+    if key=='imagegen-gain':
+        source = 'Nano Banana + ImageGen'
+    title = titles[mode]+(' · L2' if key.endswith('-unit') else '')
+    p = np.load(A/'drawn'/f'{key}-weights.npy')
+    pack('drawn-'+key,title,source,4,3,4,[p],performance[key]['correct'],
+         'Нарисованный выход',ref='drawn',pool=4)
+    catalog[-1]['drawn'] = dict(provider=provider,mode=mode,unit=key.endswith('-unit'),
+                                gains=drawn['gains'][provider] if mode=='gain' else None)
+
 features = jsonfile('features/results.json')
 choices = jsonfile('features/catalog.json')
 for slug,result in features.items():

@@ -26,7 +26,10 @@ for(let i=0;i<10;i++){
     assert.equal(q('grid').querySelectorAll('canvas').length,13);
     const score=num(q('state').textContent.match(/равна ([-\d,]+)/)[1]);
     const sum=[...q('grid').querySelectorAll('strong')].reduce((a,s)=>a+num(s.textContent),0);
-    assert(Math.abs(score-sum)<.0003);
+    const bias=num(q('bias').textContent.match(/равно ([-\d,]+)/)[1]);
+    assert(Math.abs(score-sum-bias)<.0004);
   }
 }
-console.log('Verified four channel contributions across 10 digits and 4 networks');
+document.getElementById('try-gain').onclick();
+assert.equal(q('mode').value,'drawn-nano-gain');
+console.log('Verified channel contributions and biases across 10 digits and',q('mode').options.length,'networks');

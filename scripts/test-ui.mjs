@@ -114,7 +114,7 @@ if(pets){
   assert.equal(q('#focusName').textContent,focus);
   q('#restore').click();
   assert.equal(q('#winner').textContent,winner);
-  for(const [id,n,kind] of [['features-direction',3,'image'],['features-height',2,'image'],['features-raw',3,'image'],['native-nano-linear',1,'image'],['native-imagegen-cnn',1,'image'],['selected',16,'image'],['nano-local',2,'image'],['readout9',7,'text'],['first-both',2,'image']]){
+  for(const [id,n,kind] of [['drawn-nano-gain',4,'image'],['drawn-imagegen-refine',5,'image'],['features-direction',3,'image'],['features-height',2,'image'],['features-raw',3,'image'],['native-nano-linear',1,'image'],['native-imagegen-cnn',1,'image'],['selected',16,'image'],['nano-local',2,'image'],['readout9',7,'text'],['first-both',2,'image']]){
     q('#choose').click();
     const search=q('#query');search.value=id;search.dispatchEvent(new window.Event('input'));
     const matches=all('#list button');assert(matches.length,id);

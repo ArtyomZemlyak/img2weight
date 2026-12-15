@@ -21,6 +21,28 @@ export function bankSource(i){
 export function provenance(m){
   if(m.original)return m.original;
   const {id,ref,source}=m;
+  if(m.drawn){
+    const {mode,provider:p,unit,gains}=m.drawn;
+    const pass=(who,step,label,role)=>({...image(provider(who)+' · '+label,
+      'drawn/'+who+'-'+step+ext(who),'drawn/'+step+'.txt'),role});
+    const sources=[gains?pass('nano','soft','Веса до усиления','paint'):
+      pass(p,mode,'Выходные веса','paint')];
+    if(gains)sources.push(pass(p,mode,'Усиление классов','gain'));
+    if(['balance','refine','equal'].includes(mode)){
+      if(mode==='refine')sources.push(pass(p,'balance','Первая коррекция','prior'));
+      sources.push(pass(p,'soft','До коррекции','prior'));
+    }
+    const styles=mode==='styles';
+    sources.push(image('Вход 2 · '+(styles?'Четыре почерка':'Средние отклики'),
+      'drawn/'+(styles?'styles':'means')+'.png','drawn/response.txt'),
+      {...image('Вход 1 · Ядра ImageGen','features/imagegen-kernels.png','features/kernels.txt'),role:'kernels'});
+    const correction=gains?' Второй рисунок задаёт усиление каждой строки вместе со смещением. Множитель равен 0,5 плюс средняя яркость квадрата, делённая на 255.':
+      unit?' Делим 196 весов и смещение каждого класса на общую L2-норму этой строки.':
+      ' Считываем выход без нормировки.';
+    const step=['balance','refine','equal'].includes(mode)?
+      ' Для коррекции генератор также видел прошлый рисунок и десять норм его строк.':'';
+    return {sources,rule:'По ядрам и откликам на синтетических примерах генератор нарисовал 10 блоков. В каждом четыре поля 7×7 и смещение в центре. Ячейки читаем по среднему (R − B) / 255.'+step+correction};
+  }
   if(m.feature){
     const f=m.feature;
     const pass=(p,role,label)=>({...image(provider(p)+' · '+label,'features/'+p+'-'+role+ext(p),'features/'+role+'.txt'),role,provider:p});

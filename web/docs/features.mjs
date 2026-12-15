@@ -21,7 +21,7 @@ async function start(){
   const images=new Uint8Array(rawX,16),labels=new Uint8Array(rawY,8);
   const nets=new Map();
   await Promise.all([...mode.options].map(async opt=>{
-    const spec=models.find(m=>m.feature===opt.value);
+    const spec=models.find(m=>m.feature===opt.value||m.id===opt.value);
     const weights=new Float32Array(await data(spec.id));
     nets.set(opt.value,new Network(module,spec,weights));
   }));
@@ -33,6 +33,9 @@ async function start(){
     const logits=net.predict(x,true),win=argmax(logits),w=net.weights;
     state.textContent='№ '+(index+1)+' · сеть выбрала '+win+' · оценка класса '+goal+' равна '+fmt(logits[goal])+
       ' · точность сети '+percent(net.spec.correct);
+    const gain=net.spec.drawn?.gains?.[goal];
+    $('demo-bias').textContent='Смещение класса '+goal+' равно '+fmt(w[2000+goal])+
+      (gain?'. Веса и смещение уже умножены на '+fmt(gain):'');
     grid.replaceChildren(pic('Вход MNIST',x,28,true));
     for(const text of ['Ядро 3×3','ReLU','Вес для '+goal,'Вклад'])grid.append(el('span','',text));
     const edges=['Слева','Справа','Сверху','Снизу'];
@@ -53,6 +56,7 @@ async function start(){
     show();
   };
   mode.onchange=show;
+  $('try-gain').onclick=()=>{mode.value='drawn-nano-gain';show();};
   show();
 }
 start().catch(e=>{state.textContent='Ошибка загрузки примера. '+e.message;});

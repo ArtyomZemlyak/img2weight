@@ -53,7 +53,7 @@ function mapsView(maps,mark){
     c.setAttribute('aria-label',current.name+' '+value.textContent);
     Object.assign(spot.style,{width:100/n+'%',height:100/n+'%',left:cell%n*100/n+'%',top:Math.floor(cell/n)*100/n+'%'});
     const area=actual!==undefined&&current.area?current.area(cell):null;
-    if(current.describe)linked.textContent=current.describe(cell);
+    linked.textContent=current.describe?current.describe(cell):'Рамка на оригинале показывает область чтения.';
     linked.hidden=!area;mark(area);
   }
   function draw(){
