@@ -199,6 +199,14 @@
       <figure><a href="../pets/fur/nano-readout.jpg"><img loading="lazy" src="../pets/fur/nano-readout.jpg" alt="Выходной слой Nano Banana"></a><figcaption>Nano Banana</figcaption></figure>
     </div>
     <p>В «Синтетике» откройте «Среднее карт». Две модели рисовали выходной слой по откликам восьми фильтров на 96 сгенерированных фотографиях. Среднее карт дало 60,75%. Выберите «Исходные отклики» для сравнения без перерисовки (59,75%).</p>
+    <h3>Сколько весов помещается в 38 байт?</h3>
+    <p>Откройте <a href="../pets/#quant">«1 / 4 / 8 бит»</a> и выберите «Nano Banana, 1 бит» в опыте «Новые ядра и выход». Вверху каждой картинки показана однобитная сеть, внизу — четырёхбитная.</p>
+    <div class="feature-pics spectrum-pics">
+      <figure><a href="../pets/quant/nano-kern.jpg"><img loading="lazy" src="../pets/quant/nano-kern.jpg" alt="Восемь ядер в каждой половине"></a><figcaption>Ядра 3 × 3</figcaption></figure>
+      <figure><a href="../pets/quant/nano-input.png"><img loading="lazy" src="../pets/quant/nano-input.png" alt="Разность средних откликов собак и кошек"></a><figcaption>Отклики</figcaption></figure>
+      <figure><a href="../pets/quant/nano-pair.jpg"><img loading="lazy" src="../pets/quant/nano-pair.jpg" alt="Коды выходного слоя Nano Banana"></a><figcaption>Веса выхода</figcaption></figure>
+    </div>
+    <p>У первой сети 72 бита на свёртку и 200 бит на выход, всего 34 байта. Ещё четыре байта занимает смещение, рассчитанное по синтетическим фото. Программа разворачивает коэффициенты в вещественные числа. Точность на 2 000 фото составила 60,20%. Для сравнения переключите опыт на «Новые ядра». Перенос готового выхода на те же фильтры дал 53,25%.</p>
     <p>В разделе <a href="../pets/#phase">«Фазы и биты»</a> переключите бит № 20 и посмотрите, сколько решений изменится. В «С метками» отдельно показан обученный контроль. Он дал 69,60% с отражением.</p>
   </section>
   <section>

@@ -67,6 +67,20 @@ if(pets){
     await wait(()=>q('#flow')?.dataset.model===key&&!q('#ready').hidden);
   };
   await view('#flow button',7,'image');
+  await series('quant','qpairimagegen1-cnn');
+  await view('#flow button',5,'image');
+  all('#rows tr')[2].click();
+  assert(q('#quantDownload').href.endsWith('/qpairnano1-cnn.bin'));
+  assert(q('#quantDownload').textContent.includes('38'));
+  assert(q('#hint').textContent.includes('1204'));
+  for(const [family,key,size] of [['draw','qdrawimagegen1-cnn',8],['full','qfullimagegen1-cnn',8],
+    ['round','qroundimagegen1-cnn',8],['swap','qswapimagegen1-cnn',4],['fit','qfitimagegen1-cnn',2]]){
+    const menu=q('#quantMethod');
+    menu.value=family;
+    menu.dispatchEvent(new window.Event('change'));
+    await wait(()=>q('#flow').dataset.model===key&&!q('#ready').hidden);
+    assert.equal(all('#rows tr').length,size);
+  }
   await series('direct','imagegen-linear');
   await view('#flow button',1,'image');
   await series('phase','synnanophase0-cnn');

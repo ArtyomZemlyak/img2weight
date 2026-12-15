@@ -1,0 +1,34 @@
+{
+  "qswapimagegen1-cnn": {
+    "sha256": "7781bfc5fc92801a3722698611875d48639a0752c82df022dab0bfc6f8409c9f",
+    "correct": 1044
+  },
+  "qpairimagegen1-cnn": {
+    "sha256": "f2e9bb0f97080994103d04f278f767339ed08529852fd6405a69249666a3950e",
+    "correct": 1092
+  },
+  "qswapimagegen4-cnn": {
+    "sha256": "1dc62dc19e7ec5353e88c873c7f444af3de91639c98bb8198b9e988655535ff4",
+    "correct": 1072
+  },
+  "qpairimagegen4-cnn": {
+    "sha256": "fc0feba9dd95ef13bb0641b11cb4e46dc2e3feccdacd904e9f318ecb78b2269f",
+    "correct": 1094
+  },
+  "qswapnano1-cnn": {
+    "sha256": "5b5a1738716b05d84fb6b053a4e7442ceef07c9ae92f5168b7c922f484481ac9",
+    "correct": 1064
+  },
+  "qpairnano1-cnn": {
+    "sha256": "2e745358fddf42c7c2d97395d47c4f960079b3d26c774a0bb78837dc3dcb88df",
+    "correct": 1141
+  },
+  "qswapnano4-cnn": {
+    "sha256": "efe212ddfd3e81683a7155d09140d780980fea7fea19c59ae816781fc66acab9",
+    "correct": 1186
+  },
+  "qpairnano4-cnn": {
+    "sha256": "f3ac334d4cf22cf32ed39f831a37866cc51f08691c28ef63b8b6852490fa8e4d",
+    "correct": 1195
+  }
+}

@@ -6,7 +6,10 @@ const img=(who,role,name)=>({
   raw:(role==='kernels'?'features/':base)+who+'-'+role+(who==='nano'?'.jpg':'.png'),
   prompt:(role==='kernels'?'features/':base)+role+'.txt'
 });
+import {quantPlan} from './quant.mjs';
+export const quantModels={};
 export const groups={
+  quant:['1 / 4 / 8 бит','Сравнение разрядности весов на тех же 2 000 изображениях CIFAR-10.'],
   syn:['Синтетика','96 сгенерированных фотографий и их отражения. Выходные веса получены из карт откликов.'],
   direct:['Напрямую','Линейные веса из RGB-карт, прототипы и CNN с нулевым смещением выхода.'],
   phase:['Фазы и биты','Проверяем, сколько информации сохраняют знак, амплитуда и фаза.'],
@@ -16,6 +19,7 @@ export const groups={
 };
 
 export function group(id){
+  if(id.startsWith('q'))return 'quant';
   if(/^(mean|astra|antigravity)-/.test(id))return 'old';
   if(id.startsWith('real'))return 'real';
   if(/^(bank|white)/.test(id))return 'transfer';
@@ -24,6 +28,7 @@ export function group(id){
 }
 
 export function furPlan(id){
+  if(quantModels[id])return quantPlan(quantModels[id]);
   const sources=[],roles=[];
   const both=['imagegen','nano'];
   const photos=()=>sources.push(...both.map(p=>img(p,'photo','Синтетические фото')));

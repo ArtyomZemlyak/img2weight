@@ -1,6 +1,7 @@
 import {petRibbon} from './flow.mjs';
 import {get,unpack} from '../engine.mjs';
-import {group,groups,decodePhase} from './fur.mjs';
+import {recipes,decodeQuant,quantName} from './quant.mjs';
+import {group,groups,decodePhase,quantModels} from './fur.mjs';
 import {Pets,names,modelName,label,animal,stats,score} from './net.mjs';
 
 const $=id=>document.getElementById(id);
@@ -35,6 +36,17 @@ function options(id,values){
 }
 function choose(id){
   selected=id;
+  const m=quantModels[id];
+  $('quantInfo').hidden=!m;
+  if(m){
+    $('quantLevels').textContent=quantName(m)+' · уровней на выходе '+m.levels;
+    $('quantBytes').textContent=m.bytes+' Б + 4 Б смещения';
+    $('quantDownload').href='quant/'+m.file;
+    $('quantDownload').textContent='Скачать '+(m.bytes+4)+' Б';
+    $('quantNote').textContent='Ненулевых весов выхода '+m.nonzero+' из 200. '+
+      (m.bank==='common'?'Общие ядра ImageGen хранятся отдельно. ':'В файл входят 72 веса ядер 3 × 3. ')+
+      'Смещение вычислено по синтетике. Вход и отклики остаются вещественными.';
+  }
   const keys=id.startsWith('mean-')?['astra-'+kind(),'antigravity-'+kind()]:[id];
   options('part',keys.map(k=>[k,modelName(k).split(' · ')[0]]));
   $('part').hidden=keys.length===1;
@@ -236,7 +248,7 @@ function editor(blob,report){
   edit();
 }
 
-function run(){
+async function run(){
   worker?.terminate();
   $('rerun').disabled=true;
   $('ready').hidden=true;
@@ -258,11 +270,28 @@ function run(){
       choose(scores[selected]?selected:start);
     }catch(e){fail(e);}
   };
+  if(active==='quant'){
+    const family=$('quantMethod').value;
+    $('quantRule').textContent=recipes[family][1];
+    try{
+      const items=Object.entries(quantModels).filter(([,m])=>m.family===family);
+      const subset=await Promise.all(items.map(async ([id,m])=>{
+        if(!weights[id]){
+          const raw=await (await get('quant/'+m.file)).arrayBuffer();
+          weights[id]=decodeQuant(new Uint8Array(raw),m,weights['synsource-cnn']);
+        }
+        return [id,weights[id]];
+      }));
+      if(current===worker)current.postMessage({module,weights:Object.fromEntries(subset),data});
+    }catch(e){current.terminate();if(current===worker)fail(e);}
+    return;
+  }
   const subset=Object.fromEntries(Object.entries(weights).filter(([id])=>group(id)===active));
   current.postMessage({module,weights:subset,data});
 }
 function changeGroup(which){
   active=which;
+  $('quant').hidden=active!=='quant';
   $('resetBits').click();
   $('phase').hidden=active!=='phase';
   $('method').textContent=groups[active][1];
@@ -270,13 +299,20 @@ function changeGroup(which){
   run();
 }
 async function boot(){
-  const [wasm,raw,w,r,f,c,b]=await Promise.all([get('../lab.wasm'),unpack('test.gz'),get('weights.json'),
-    get('results.json'),get('fur/models.json'),get('fur/catalog.json'),get('fur/phase.bin')]);
+  const [wasm,raw,w,r,f,c,b,q]=await Promise.all([get('../lab.wasm'),unpack('test.gz'),get('weights.json'),
+    get('results.json'),get('fur/models.json'),get('fur/catalog.json'),get('fur/phase.bin'),get('quant/models.json')]);
   module=await WebAssembly.compile(await wasm.arrayBuffer());
   const extra=await f.json();
   Object.assign(names,await c.json());
   net=new Pets(module);data=new Uint8Array(raw);weights={...await w.json(),...extra.weights};
   reference=await r.json();Object.assign(reference.models,extra.models);
+  Object.assign(quantModels,await q.json());
+  for(const [id,m] of Object.entries(quantModels)){
+    names[id]=quantName(m);reference.models[id]=m.metrics;
+  }
+  options('quantMethod',Object.entries(recipes).map(([v,[label]])=>[v,label]));
+  $('quantMethod').value='pair';
+  $('quantMethod').onchange=run;
   const bytes=new Uint8Array(await b.arrayBuffer());
   weights[tiny]=decodePhase(bytes,weights[tiny]);
   editor(bytes,extra.tiny);

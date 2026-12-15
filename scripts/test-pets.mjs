@@ -71,3 +71,39 @@ for(const [id,p] of Object.entries(extra.weights)){
 }
 assert.equal(archived.length,position);
 console.log('Verified',position/8,'pet scores, source links and phase edit');
+import {decodeQuant,recipes,quantName} from '../web/pets/quant.mjs';
+import {quantModels} from '../web/pets/fur.mjs';
+Object.assign(quantModels,JSON.parse(read('quant/models.json')));
+const base=extra.weights['synsource-cnn'];
+const qa=gunzipSync(read('../../pets/quant/scores.gz'));
+let ptr=0;
+const csv=read('quant/scores.csv').toString().trim().split(/\r?\n/).slice(1);
+assert.equal(csv.length,34);
+for(const [id,m] of Object.entries(quantModels)){
+  assert.equal(group(id),'quant');
+  assert(recipes[m.family]&&quantName(m));
+  for(const s of furPlan(id).sources){
+    assert(read('../sources/'+s.raw).length);
+    assert(read('../sources/'+s.prompt).length);
+  }
+  const bytes=read('quant/'+m.file);
+  const w=decodeQuant(bytes,m,base);
+  assert.throws(()=>decodeQuant(bytes.slice(1),m,base));
+  assert.equal(w.length,425);
+  assert.equal(new Set(w.slice(224,-1)).size,m.levels);
+  assert.equal(w.slice(224,-1).filter(x=>x!==0).length,m.nonzero);
+  const row=csv.shift().split(',');
+  assert.equal(row[0],id);
+  assert.equal(+row[2],m.metrics.plain.correct);
+  assert.equal(+row[5],m.metrics.flip.correct);
+  const a=compute(net,{[id]:w},data)[id];
+  for(const value of a){
+    const archived=qa.readDoubleLE(ptr);
+    assert(Math.abs(value-archived)<1e-10*(1+Math.abs(archived)),id+' '+ptr);
+    assert.equal(value>0,archived>0);ptr+=8;
+  }
+  for(const flip of [true,false])assert.deepEqual(stats(a,data,flip),m.metrics[flip?'flip':'plain']);
+}
+assert.equal(qa.length,ptr);
+assert.equal(csv.length,0);
+console.log('Verified',ptr/8,'quantized scores and packed files');

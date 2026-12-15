@@ -14,13 +14,25 @@
 <main class="wrap">
   <div class="intro">
     <div><div class="eyebrow">CIFAR-10 · 32 × 32 RGB</div><h1>Кошки и собаки</h1></div>
-    <div><strong>32 модели · 2 000 фото</strong><br>По 1 000 кошек и собак. Варианты с обучением отмечены отдельно.</div>
+    <div><strong>66 моделей · 2 000 фото</strong><br>По 1 000 кошек и собак. Варианты с обучением отмечены отдельно.</div>
     <button id="rerun" class="primary" disabled>Проверить заново</button>
   </div>
   <nav class="tabs" aria-label="Серия опытов" id="series"></nav>
   <p id="method" class="muted"></p>
+  <section id="quant" hidden>
+    <div class="row">
+      <label for="quantMethod">Опыт</label>
+      <select id="quantMethod"></select>
+      <a href="quant/scores.csv">Все 34 результата</a><a href="https://github.com/ArtyomZemlyak/img2weight/tree/main/pets/quant">Методика</a>
+    </div>
+    <p id="quantRule"></p>
+  </section>
   <div role="status" id="status">Загружаем выборку…</div>
   <div id="ready" hidden>
+    <div id="quantInfo" hidden>
+      <div class="row"><strong id="quantLevels"></strong><span id="quantBytes"></span><a id="quantDownload" download>Скачать веса</a></div>
+      <div class="muted small" id="quantNote"></div>
+    </div>
     <div id="flow" class="flow-entry"></div>
     <section class="bench">
       <article class="sample">

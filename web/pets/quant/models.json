@@ -1,0 +1,1362 @@
+{
+  "qdrawimagegen1-cnn": {
+    "family": "draw",
+    "provider": "imagegen",
+    "kind": "1",
+    "bank": "common",
+    "levels": 2,
+    "nonzero": 200,
+    "bytes": 25,
+    "file": "qdrawimagegen1-cnn.bin",
+    "metrics": {
+      "plain": {
+        "correct": 1089,
+        "confusion": [
+          [
+            555,
+            445
+          ],
+          [
+            466,
+            534
+          ]
+        ],
+        "ties": 0
+      },
+      "flip": {
+        "correct": 1090,
+        "confusion": [
+          [
+            560,
+            440
+          ],
+          [
+            470,
+            530
+          ]
+        ],
+        "ties": 0
+      }
+    }
+  },
+  "qdrawimagegen4-cnn": {
+    "family": "draw",
+    "provider": "imagegen",
+    "kind": "4",
+    "bank": "common",
+    "levels": 13,
+    "nonzero": 200,
+    "bytes": 100,
+    "file": "qdrawimagegen4-cnn.bin",
+    "metrics": {
+      "plain": {
+        "correct": 1046,
+        "confusion": [
+          [
+            446,
+            554
+          ],
+          [
+            400,
+            600
+          ]
+        ],
+        "ties": 0
+      },
+      "flip": {
+        "correct": 1050,
+        "confusion": [
+          [
+            442,
+            558
+          ],
+          [
+            392,
+            608
+          ]
+        ],
+        "ties": 0
+      }
+    }
+  },
+  "qdrawimagegen8-cnn": {
+    "family": "draw",
+    "provider": "imagegen",
+    "kind": "8",
+    "bank": "common",
+    "levels": 94,
+    "nonzero": 200,
+    "bytes": 200,
+    "file": "qdrawimagegen8-cnn.bin",
+    "metrics": {
+      "plain": {
+        "correct": 1093,
+        "confusion": [
+          [
+            468,
+            532
+          ],
+          [
+            375,
+            625
+          ]
+        ],
+        "ties": 0
+      },
+      "flip": {
+        "correct": 1092,
+        "confusion": [
+          [
+            469,
+            531
+          ],
+          [
+            377,
+            623
+          ]
+        ],
+        "ties": 0
+      }
+    }
+  },
+  "qdrawimagegent-cnn": {
+    "family": "draw",
+    "provider": "imagegen",
+    "kind": "t",
+    "bank": "common",
+    "levels": 3,
+    "nonzero": 38,
+    "bytes": 40,
+    "file": "qdrawimagegent-cnn.bin",
+    "metrics": {
+      "plain": {
+        "correct": 1198,
+        "confusion": [
+          [
+            589,
+            411
+          ],
+          [
+            391,
+            609
+          ]
+        ],
+        "ties": 0
+      },
+      "flip": {
+        "correct": 1204,
+        "confusion": [
+          [
+            569,
+            431
+          ],
+          [
+            365,
+            635
+          ]
+        ],
+        "ties": 0
+      }
+    }
+  },
+  "qdrawnano1-cnn": {
+    "family": "draw",
+    "provider": "nano",
+    "kind": "1",
+    "bank": "common",
+    "levels": 2,
+    "nonzero": 200,
+    "bytes": 25,
+    "file": "qdrawnano1-cnn.bin",
+    "metrics": {
+      "plain": {
+        "correct": 1176,
+        "confusion": [
+          [
+            685,
+            315
+          ],
+          [
+            509,
+            491
+          ]
+        ],
+        "ties": 0
+      },
+      "flip": {
+        "correct": 1173,
+        "confusion": [
+          [
+            692,
+            308
+          ],
+          [
+            519,
+            481
+          ]
+        ],
+        "ties": 0
+      }
+    }
+  },
+  "qdrawnano4-cnn": {
+    "family": "draw",
+    "provider": "nano",
+    "kind": "4",
+    "bank": "common",
+    "levels": 14,
+    "nonzero": 200,
+    "bytes": 100,
+    "file": "qdrawnano4-cnn.bin",
+    "metrics": {
+      "plain": {
+        "correct": 1180,
+        "confusion": [
+          [
+            683,
+            317
+          ],
+          [
+            503,
+            497
+          ]
+        ],
+        "ties": 0
+      },
+      "flip": {
+        "correct": 1189,
+        "confusion": [
+          [
+            683,
+            317
+          ],
+          [
+            494,
+            506
+          ]
+        ],
+        "ties": 0
+      }
+    }
+  },
+  "qdrawnano8-cnn": {
+    "family": "draw",
+    "provider": "nano",
+    "kind": "8",
+    "bank": "common",
+    "levels": 108,
+    "nonzero": 200,
+    "bytes": 200,
+    "file": "qdrawnano8-cnn.bin",
+    "metrics": {
+      "plain": {
+        "correct": 1133,
+        "confusion": [
+          [
+            548,
+            452
+          ],
+          [
+            415,
+            585
+          ]
+        ],
+        "ties": 0
+      },
+      "flip": {
+        "correct": 1136,
+        "confusion": [
+          [
+            548,
+            452
+          ],
+          [
+            412,
+            588
+          ]
+        ],
+        "ties": 0
+      }
+    }
+  },
+  "qdrawnanot-cnn": {
+    "family": "draw",
+    "provider": "nano",
+    "kind": "t",
+    "bank": "common",
+    "levels": 3,
+    "nonzero": 42,
+    "bytes": 40,
+    "file": "qdrawnanot-cnn.bin",
+    "metrics": {
+      "plain": {
+        "correct": 1167,
+        "confusion": [
+          [
+            646,
+            354
+          ],
+          [
+            479,
+            521
+          ]
+        ],
+        "ties": 0
+      },
+      "flip": {
+        "correct": 1167,
+        "confusion": [
+          [
+            646,
+            354
+          ],
+          [
+            479,
+            521
+          ]
+        ],
+        "ties": 0
+      }
+    }
+  },
+  "qroundimagegen1-cnn": {
+    "family": "round",
+    "provider": "imagegen",
+    "kind": "1",
+    "bank": "common",
+    "levels": 2,
+    "nonzero": 200,
+    "bytes": 25,
+    "file": "qroundimagegen1-cnn.bin",
+    "metrics": {
+      "plain": {
+        "correct": 1088,
+        "confusion": [
+          [
+            456,
+            544
+          ],
+          [
+            368,
+            632
+          ]
+        ],
+        "ties": 0
+      },
+      "flip": {
+        "correct": 1118,
+        "confusion": [
+          [
+            483,
+            517
+          ],
+          [
+            365,
+            635
+          ]
+        ],
+        "ties": 0
+      }
+    }
+  },
+  "qroundimagegen4-cnn": {
+    "family": "round",
+    "provider": "imagegen",
+    "kind": "4",
+    "bank": "common",
+    "levels": 13,
+    "nonzero": 200,
+    "bytes": 100,
+    "file": "qroundimagegen4-cnn.bin",
+    "metrics": {
+      "plain": {
+        "correct": 1101,
+        "confusion": [
+          [
+            411,
+            589
+          ],
+          [
+            310,
+            690
+          ]
+        ],
+        "ties": 0
+      },
+      "flip": {
+        "correct": 1132,
+        "confusion": [
+          [
+            436,
+            564
+          ],
+          [
+            304,
+            696
+          ]
+        ],
+        "ties": 0
+      }
+    }
+  },
+  "qroundimagegen8-cnn": {
+    "family": "round",
+    "provider": "imagegen",
+    "kind": "8",
+    "bank": "common",
+    "levels": 79,
+    "nonzero": 200,
+    "bytes": 200,
+    "file": "qroundimagegen8-cnn.bin",
+    "metrics": {
+      "plain": {
+        "correct": 1109,
+        "confusion": [
+          [
+            416,
+            584
+          ],
+          [
+            307,
+            693
+          ]
+        ],
+        "ties": 0
+      },
+      "flip": {
+        "correct": 1140,
+        "confusion": [
+          [
+            443,
+            557
+          ],
+          [
+            303,
+            697
+          ]
+        ],
+        "ties": 0
+      }
+    }
+  },
+  "qroundimagegent-cnn": {
+    "family": "round",
+    "provider": "imagegen",
+    "kind": "t",
+    "bank": "common",
+    "levels": 3,
+    "nonzero": 76,
+    "bytes": 40,
+    "file": "qroundimagegent-cnn.bin",
+    "metrics": {
+      "plain": {
+        "correct": 1128,
+        "confusion": [
+          [
+            484,
+            516
+          ],
+          [
+            356,
+            644
+          ]
+        ],
+        "ties": 0
+      },
+      "flip": {
+        "correct": 1152,
+        "confusion": [
+          [
+            512,
+            488
+          ],
+          [
+            360,
+            640
+          ]
+        ],
+        "ties": 0
+      }
+    }
+  },
+  "qroundnano1-cnn": {
+    "family": "round",
+    "provider": "nano",
+    "kind": "1",
+    "bank": "common",
+    "levels": 2,
+    "nonzero": 200,
+    "bytes": 25,
+    "file": "qroundnano1-cnn.bin",
+    "metrics": {
+      "plain": {
+        "correct": 1146,
+        "confusion": [
+          [
+            662,
+            338
+          ],
+          [
+            516,
+            484
+          ]
+        ],
+        "ties": 0
+      },
+      "flip": {
+        "correct": 1146,
+        "confusion": [
+          [
+            664,
+            336
+          ],
+          [
+            518,
+            482
+          ]
+        ],
+        "ties": 0
+      }
+    }
+  },
+  "qroundnano4-cnn": {
+    "family": "round",
+    "provider": "nano",
+    "kind": "4",
+    "bank": "common",
+    "levels": 14,
+    "nonzero": 200,
+    "bytes": 100,
+    "file": "qroundnano4-cnn.bin",
+    "metrics": {
+      "plain": {
+        "correct": 1217,
+        "confusion": [
+          [
+            682,
+            318
+          ],
+          [
+            465,
+            535
+          ]
+        ],
+        "ties": 0
+      },
+      "flip": {
+        "correct": 1216,
+        "confusion": [
+          [
+            680,
+            320
+          ],
+          [
+            464,
+            536
+          ]
+        ],
+        "ties": 0
+      }
+    }
+  },
+  "qroundnano8-cnn": {
+    "family": "round",
+    "provider": "nano",
+    "kind": "8",
+    "bank": "common",
+    "levels": 80,
+    "nonzero": 200,
+    "bytes": 200,
+    "file": "qroundnano8-cnn.bin",
+    "metrics": {
+      "plain": {
+        "correct": 1212,
+        "confusion": [
+          [
+            681,
+            319
+          ],
+          [
+            469,
+            531
+          ]
+        ],
+        "ties": 0
+      },
+      "flip": {
+        "correct": 1210,
+        "confusion": [
+          [
+            682,
+            318
+          ],
+          [
+            472,
+            528
+          ]
+        ],
+        "ties": 0
+      }
+    }
+  },
+  "qroundnanot-cnn": {
+    "family": "round",
+    "provider": "nano",
+    "kind": "t",
+    "bank": "common",
+    "levels": 3,
+    "nonzero": 22,
+    "bytes": 40,
+    "file": "qroundnanot-cnn.bin",
+    "metrics": {
+      "plain": {
+        "correct": 1158,
+        "confusion": [
+          [
+            685,
+            315
+          ],
+          [
+            527,
+            473
+          ]
+        ],
+        "ties": 0
+      },
+      "flip": {
+        "correct": 1158,
+        "confusion": [
+          [
+            685,
+            315
+          ],
+          [
+            527,
+            473
+          ]
+        ],
+        "ties": 0
+      }
+    }
+  },
+  "qfullimagegen1-cnn": {
+    "family": "full",
+    "provider": "imagegen",
+    "kind": "1",
+    "bank": "1",
+    "levels": 2,
+    "nonzero": 200,
+    "bytes": 34,
+    "file": "qfullimagegen1-cnn.bin",
+    "metrics": {
+      "plain": {
+        "correct": 985,
+        "confusion": [
+          [
+            587,
+            413
+          ],
+          [
+            602,
+            398
+          ]
+        ],
+        "ties": 0
+      },
+      "flip": {
+        "correct": 995,
+        "confusion": [
+          [
+            596,
+            404
+          ],
+          [
+            601,
+            399
+          ]
+        ],
+        "ties": 0
+      }
+    }
+  },
+  "qfullimagegen4-cnn": {
+    "family": "full",
+    "provider": "imagegen",
+    "kind": "4",
+    "bank": "4",
+    "levels": 13,
+    "nonzero": 200,
+    "bytes": 136,
+    "file": "qfullimagegen4-cnn.bin",
+    "metrics": {
+      "plain": {
+        "correct": 1116,
+        "confusion": [
+          [
+            429,
+            571
+          ],
+          [
+            313,
+            687
+          ]
+        ],
+        "ties": 0
+      },
+      "flip": {
+        "correct": 1129,
+        "confusion": [
+          [
+            442,
+            558
+          ],
+          [
+            313,
+            687
+          ]
+        ],
+        "ties": 0
+      }
+    }
+  },
+  "qfullimagegen8-cnn": {
+    "family": "full",
+    "provider": "imagegen",
+    "kind": "8",
+    "bank": "8",
+    "levels": 79,
+    "nonzero": 200,
+    "bytes": 272,
+    "file": "qfullimagegen8-cnn.bin",
+    "metrics": {
+      "plain": {
+        "correct": 1108,
+        "confusion": [
+          [
+            416,
+            584
+          ],
+          [
+            308,
+            692
+          ]
+        ],
+        "ties": 0
+      },
+      "flip": {
+        "correct": 1139,
+        "confusion": [
+          [
+            444,
+            556
+          ],
+          [
+            305,
+            695
+          ]
+        ],
+        "ties": 0
+      }
+    }
+  },
+  "qfullimagegent-cnn": {
+    "family": "full",
+    "provider": "imagegen",
+    "kind": "t",
+    "bank": "t",
+    "levels": 3,
+    "nonzero": 76,
+    "bytes": 55,
+    "file": "qfullimagegent-cnn.bin",
+    "metrics": {
+      "plain": {
+        "correct": 1079,
+        "confusion": [
+          [
+            631,
+            369
+          ],
+          [
+            552,
+            448
+          ]
+        ],
+        "ties": 0
+      },
+      "flip": {
+        "correct": 1082,
+        "confusion": [
+          [
+            634,
+            366
+          ],
+          [
+            552,
+            448
+          ]
+        ],
+        "ties": 0
+      }
+    }
+  },
+  "qfullnano1-cnn": {
+    "family": "full",
+    "provider": "nano",
+    "kind": "1",
+    "bank": "1",
+    "levels": 2,
+    "nonzero": 200,
+    "bytes": 34,
+    "file": "qfullnano1-cnn.bin",
+    "metrics": {
+      "plain": {
+        "correct": 1147,
+        "confusion": [
+          [
+            496,
+            504
+          ],
+          [
+            349,
+            651
+          ]
+        ],
+        "ties": 0
+      },
+      "flip": {
+        "correct": 1148,
+        "confusion": [
+          [
+            499,
+            501
+          ],
+          [
+            351,
+            649
+          ]
+        ],
+        "ties": 0
+      }
+    }
+  },
+  "qfullnano4-cnn": {
+    "family": "full",
+    "provider": "nano",
+    "kind": "4",
+    "bank": "4",
+    "levels": 14,
+    "nonzero": 200,
+    "bytes": 136,
+    "file": "qfullnano4-cnn.bin",
+    "metrics": {
+      "plain": {
+        "correct": 1201,
+        "confusion": [
+          [
+            595,
+            405
+          ],
+          [
+            394,
+            606
+          ]
+        ],
+        "ties": 0
+      },
+      "flip": {
+        "correct": 1201,
+        "confusion": [
+          [
+            595,
+            405
+          ],
+          [
+            394,
+            606
+          ]
+        ],
+        "ties": 0
+      }
+    }
+  },
+  "qfullnano8-cnn": {
+    "family": "full",
+    "provider": "nano",
+    "kind": "8",
+    "bank": "8",
+    "levels": 80,
+    "nonzero": 200,
+    "bytes": 272,
+    "file": "qfullnano8-cnn.bin",
+    "metrics": {
+      "plain": {
+        "correct": 1213,
+        "confusion": [
+          [
+            679,
+            321
+          ],
+          [
+            466,
+            534
+          ]
+        ],
+        "ties": 0
+      },
+      "flip": {
+        "correct": 1210,
+        "confusion": [
+          [
+            677,
+            323
+          ],
+          [
+            467,
+            533
+          ]
+        ],
+        "ties": 0
+      }
+    }
+  },
+  "qfullnanot-cnn": {
+    "family": "full",
+    "provider": "nano",
+    "kind": "t",
+    "bank": "t",
+    "levels": 3,
+    "nonzero": 22,
+    "bytes": 55,
+    "file": "qfullnanot-cnn.bin",
+    "metrics": {
+      "plain": {
+        "correct": 1000,
+        "confusion": [
+          [
+            1000,
+            0
+          ],
+          [
+            1000,
+            0
+          ]
+        ],
+        "ties": 2000
+      },
+      "flip": {
+        "correct": 1000,
+        "confusion": [
+          [
+            1000,
+            0
+          ],
+          [
+            1000,
+            0
+          ]
+        ],
+        "ties": 2000
+      }
+    }
+  },
+  "qfitimagegen1-cnn": {
+    "family": "fit",
+    "provider": "imagegen",
+    "kind": "1",
+    "bank": "common",
+    "levels": 2,
+    "nonzero": 200,
+    "bytes": 25,
+    "file": "qfitimagegen1-cnn.bin",
+    "metrics": {
+      "plain": {
+        "correct": 1089,
+        "confusion": [
+          [
+            426,
+            574
+          ],
+          [
+            337,
+            663
+          ]
+        ],
+        "ties": 0
+      },
+      "flip": {
+        "correct": 1119,
+        "confusion": [
+          [
+            436,
+            564
+          ],
+          [
+            317,
+            683
+          ]
+        ],
+        "ties": 0
+      }
+    }
+  },
+  "qfitnano1-cnn": {
+    "family": "fit",
+    "provider": "nano",
+    "kind": "1",
+    "bank": "common",
+    "levels": 2,
+    "nonzero": 200,
+    "bytes": 25,
+    "file": "qfitnano1-cnn.bin",
+    "metrics": {
+      "plain": {
+        "correct": 1214,
+        "confusion": [
+          [
+            686,
+            314
+          ],
+          [
+            472,
+            528
+          ]
+        ],
+        "ties": 0
+      },
+      "flip": {
+        "correct": 1196,
+        "confusion": [
+          [
+            682,
+            318
+          ],
+          [
+            486,
+            514
+          ]
+        ],
+        "ties": 0
+      }
+    }
+  },
+  "qswapimagegen1-cnn": {
+    "family": "swap",
+    "provider": "imagegen",
+    "kind": "1",
+    "bank": "imagegen1",
+    "levels": 2,
+    "nonzero": 200,
+    "bytes": 34,
+    "file": "qswapimagegen1-cnn.bin",
+    "metrics": {
+      "plain": {
+        "correct": 1038,
+        "confusion": [
+          [
+            747,
+            253
+          ],
+          [
+            709,
+            291
+          ]
+        ],
+        "ties": 0
+      },
+      "flip": {
+        "correct": 1046,
+        "confusion": [
+          [
+            742,
+            258
+          ],
+          [
+            696,
+            304
+          ]
+        ],
+        "ties": 0
+      }
+    }
+  },
+  "qpairimagegen1-cnn": {
+    "family": "pair",
+    "provider": "imagegen",
+    "kind": "1",
+    "bank": "imagegen1",
+    "levels": 2,
+    "nonzero": 200,
+    "bytes": 34,
+    "file": "qpairimagegen1-cnn.bin",
+    "metrics": {
+      "plain": {
+        "correct": 1091,
+        "confusion": [
+          [
+            658,
+            342
+          ],
+          [
+            567,
+            433
+          ]
+        ],
+        "ties": 0
+      },
+      "flip": {
+        "correct": 1102,
+        "confusion": [
+          [
+            668,
+            332
+          ],
+          [
+            566,
+            434
+          ]
+        ],
+        "ties": 0
+      }
+    }
+  },
+  "qswapimagegen4-cnn": {
+    "family": "swap",
+    "provider": "imagegen",
+    "kind": "4",
+    "bank": "imagegen4",
+    "levels": 13,
+    "nonzero": 200,
+    "bytes": 136,
+    "file": "qswapimagegen4-cnn.bin",
+    "metrics": {
+      "plain": {
+        "correct": 1044,
+        "confusion": [
+          [
+            759,
+            241
+          ],
+          [
+            715,
+            285
+          ]
+        ],
+        "ties": 0
+      },
+      "flip": {
+        "correct": 1037,
+        "confusion": [
+          [
+            751,
+            249
+          ],
+          [
+            714,
+            286
+          ]
+        ],
+        "ties": 0
+      }
+    }
+  },
+  "qpairimagegen4-cnn": {
+    "family": "pair",
+    "provider": "imagegen",
+    "kind": "4",
+    "bank": "imagegen4",
+    "levels": 13,
+    "nonzero": 200,
+    "bytes": 136,
+    "file": "qpairimagegen4-cnn.bin",
+    "metrics": {
+      "plain": {
+        "correct": 1085,
+        "confusion": [
+          [
+            595,
+            405
+          ],
+          [
+            510,
+            490
+          ]
+        ],
+        "ties": 0
+      },
+      "flip": {
+        "correct": 1089,
+        "confusion": [
+          [
+            606,
+            394
+          ],
+          [
+            517,
+            483
+          ]
+        ],
+        "ties": 0
+      }
+    }
+  },
+  "qswapnano1-cnn": {
+    "family": "swap",
+    "provider": "nano",
+    "kind": "1",
+    "bank": "nano1",
+    "levels": 2,
+    "nonzero": 200,
+    "bytes": 34,
+    "file": "qswapnano1-cnn.bin",
+    "metrics": {
+      "plain": {
+        "correct": 1065,
+        "confusion": [
+          [
+            604,
+            396
+          ],
+          [
+            539,
+            461
+          ]
+        ],
+        "ties": 0
+      },
+      "flip": {
+        "correct": 1081,
+        "confusion": [
+          [
+            606,
+            394
+          ],
+          [
+            525,
+            475
+          ]
+        ],
+        "ties": 0
+      }
+    }
+  },
+  "qpairnano1-cnn": {
+    "family": "pair",
+    "provider": "nano",
+    "kind": "1",
+    "bank": "nano1",
+    "levels": 2,
+    "nonzero": 200,
+    "bytes": 34,
+    "file": "qpairnano1-cnn.bin",
+    "metrics": {
+      "plain": {
+        "correct": 1204,
+        "confusion": [
+          [
+            644,
+            356
+          ],
+          [
+            440,
+            560
+          ]
+        ],
+        "ties": 0
+      },
+      "flip": {
+        "correct": 1216,
+        "confusion": [
+          [
+            650,
+            350
+          ],
+          [
+            434,
+            566
+          ]
+        ],
+        "ties": 0
+      }
+    }
+  },
+  "qswapnano4-cnn": {
+    "family": "swap",
+    "provider": "nano",
+    "kind": "4",
+    "bank": "nano4",
+    "levels": 14,
+    "nonzero": 200,
+    "bytes": 136,
+    "file": "qswapnano4-cnn.bin",
+    "metrics": {
+      "plain": {
+        "correct": 1172,
+        "confusion": [
+          [
+            684,
+            316
+          ],
+          [
+            512,
+            488
+          ]
+        ],
+        "ties": 0
+      },
+      "flip": {
+        "correct": 1173,
+        "confusion": [
+          [
+            685,
+            315
+          ],
+          [
+            512,
+            488
+          ]
+        ],
+        "ties": 0
+      }
+    }
+  },
+  "qpairnano4-cnn": {
+    "family": "pair",
+    "provider": "nano",
+    "kind": "4",
+    "bank": "nano4",
+    "levels": 14,
+    "nonzero": 200,
+    "bytes": 136,
+    "file": "qpairnano4-cnn.bin",
+    "metrics": {
+      "plain": {
+        "correct": 1191,
+        "confusion": [
+          [
+            710,
+            290
+          ],
+          [
+            519,
+            481
+          ]
+        ],
+        "ties": 0
+      },
+      "flip": {
+        "correct": 1193,
+        "confusion": [
+          [
+            711,
+            289
+          ],
+          [
+            518,
+            482
+          ]
+        ],
+        "ties": 0
+      }
+    }
+  }
+}
