@@ -51,13 +51,30 @@ function nativeLink(item,m,start,bias,rgb){
   return item;
 }
 
-export function networkMaps(net,win,source,bankValues,rgb){
+let vectors;
+function vectorMaps(trace,source,win,m){
+  const layers=[];
+  for(let style=0;style<2;style++){
+    const i=win+10*style, start=((source.provider==='nano'?20:0)+i)*3*784;
+    const field=c=>trace.subarray(start+c*784,start+(c+1)*784);
+    const name='Класс '+win+' · почерк '+(style+1)+' · ';
+    for(const [ch,sign,direction] of [[0,1,'слева'],[0,-1,'справа'],[1,1,'сверху'],[1,-1,'снизу']]){
+      const data=Float32Array.from(field(ch),v=>Math.max(0,sign*v));
+      layers.push(linked(map(name+direction,data,28),tile(i,28,20)));
+    }
+    if(m.feature!=='field')layers.push(map(name+'высота до выравнивания',field(2),28));
+  }
+  return layers;
+}
+
+export function networkMaps(net,win,source,bankValues,rgb,trace){
   const {spec:m,weights:w,h}=net, layers=[];
   const rowLength=length1(m);
   const local=m.kind===4, large=m.kind>=5&&m.kind<=9;
   function row(i,label){
     const item=map(label,w.subarray(i*rowLength,(i+1)*rowLength),m.n,w[rowLength*m.rows+i],m.n*m.n-rowLength);
     if(source.type!=='image'||m.dirty)return item;
+    if(source.role==='kernels'||source.role==='free')return linked(item,cell=>[(i%2*3+cell%3)/6,(Math.floor(i/2)*3+Math.floor(cell/3))/6,1/6,1/6]);
     if(m.native)return nativeLink(item,m,local?9*i:785*i+1,local?36+i:785*i,rgb);
     if(large&&source.bank!=null)return linked(item,tile(i%40,28,40,true));
     if((m.group==='Изображения'||source.format?.startsWith('atlas'))&&!local)return linked(item,tile(i,m.n,m.rows,true));
@@ -69,11 +86,13 @@ export function networkMaps(net,win,source,bankValues,rgb){
     if(source.raw?.includes('-small-source'))return linked(item,cell=>[cell/10,i/5,1/10,1/5]);
     return item;
   }
+  if(trace&&source.role==='normal')layers.push(...vectorMaps(trace,source,win,m));
   if(source.bank!=null && !large)layers.push(...sourceMaps(bankValues,source.bank,win));
   if(local){
     for(let i=0;i<4;i++){
       const n=28/m.pool,offset=i*n*n,v=head(m)+win*hidden(m)+offset;
       const output=map('Выход '+win+' · канал '+(i+1),w.subarray(v,v+n*n),n,w[head(m)+10*hidden(m)+win]);
+      if(!m.dirty&&m.feature==='raw'&&source.role==='activation')output.area=tile(i*10+win,14,40);
       if(!m.dirty&&m.native)nativeLink(output,m,v,2000+win,rgb);
       if(!m.dirty&&source.raw?.includes('out-source'))output.area=tile(i*10+win,14,40);
       layers.push(row(i,'Ядро '+(i+1)+' · 3 × 3'),
@@ -81,7 +100,7 @@ export function networkMaps(net,win,source,bankValues,rgb){
         map('После пулинга · канал '+(i+1),h.subarray(offset,offset+n*n),n),
         output);
     }
-    if(source.raw?.includes('out-source'))layers.unshift(...layers.splice(3,1));
+    if(source.role==='activation'||source.raw?.includes('out-source'))layers.unshift(...layers.splice(3,1));
   }else if(m.kind===3){
     for(let i=0;i<10;i++)layers.push(row(i,'Скрытый нейрон '+i));
     layers.push(map('После ReLU',h,4));
@@ -131,7 +150,9 @@ export function networkRibbon(host,net,x,origin,base){
     pipeline({title:m.source+' · '+m.title,plan,trace:async s=>({
       note,method:inference(m),input,inputName:origin(),output,
       maps:networkMaps(net,win,s,s.bank!=null&&m.kind===0?await getBank():null,
-        m.native&&!m.dirty?(m.rgb??new Uint8Array(await unpack('data/'+m.id+'-rgb.gz'))):null)
+        m.native&&!m.dirty?(m.rgb??new Uint8Array(await unpack('data/'+m.id+'-rgb.gz'))):null,
+        s.role==='normal'&&!['raw','arcs'].includes(m.feature)?
+          await (vectors??=unpack('data/features-vectors.gz').then(data=>new Float32Array(data))):null)
     })});
   });
 }

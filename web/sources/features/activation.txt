@@ -1,0 +1,10 @@
+Use both references as technical input. The first is a normal map of handwriting, the second is a 6x6 texture containing four 3x3 CNN kernels (top-left, top-right, bottom-left, bottom-right). Imagine applying them to bright strokes on black, followed by ReLU. Generate ONLY the resulting hidden activation maps, NOT the normal map or kernels themselves. Exact data layout: portrait 5:8 aspect ratio flat black canvas, invisible grid of 5 equal columns by 8 equal rows, 40 spatial maps, rows touching and no gutters. Use just the first 10 upright characters of the normal map. For each character draw ONLY its indicated edges as isolated bright white curved fragments fading to black, with 1/10 cell stroke thickness. Keep identical spatial positions across all four channels. 
+row 1: LEFT-facing edges of 0 1 2 3 4
+row 2: LEFT-facing edges of 5 6 7 8 9
+row 3: RIGHT-facing edges of 0 1 2 3 4
+row 4: RIGHT-facing edges of 5 6 7 8 9
+row 5: UP-facing edges of 0 1 2 3 4
+row 6: UP-facing edges of 5 6 7 8 9
+row 7: DOWN-facing edges of 0 1 2 3 4
+row 8: DOWN-facing edges of 5 6 7 8 9
+Remember left-facing includes inner contour on the right of a hole. Example for zero: two disconnected crescents for left channel (outer left and inner right). Horizontal edge maps for 1 almost entirely black except small tip or base. Each cell centered. NO complete drawn digits, labels, grid, margins, decorations, color, shading or explanations. This texture will be interpreted as the 40 spatial weight tensors for a classifier. Each character extent is about 72 percent of the corresponding cell height. Match positions exactly.

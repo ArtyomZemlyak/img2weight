@@ -21,7 +21,7 @@
       <div class="eyebrow">img2weight · Руководство</div>
       <h1>Как картинка становится нейросетью</h1>
       <p>Генератор рисует карту или выдаёт числа. Weight Lab превращает их в веса сети и показывает, как каждый слой участвует в распознавании.</p>
-      <a class="launch" href="../?model=imagegen-center">Разобрать пример ImageGen →</a>
+      <a class="launch" href="../?model=imagegen-center">Разобрать пример ImageGen →</a><p><a href="#features">Как работают четыре ядра 3×3 ↓</a></p>
     </div>
     <figure>
       <a href="../sources/layers/imagegen-center-source.png"><img alt="Оригинальная цветная карта ImageGen из 40 фильтров для цифр от 0 до 9" src="../sources/layers/imagegen-center-source.png"></a>
@@ -51,6 +51,53 @@
       </tbody>
     </table>
     <p class="muted">Тестовую выборку использовали многократно. Результаты относятся к конкретным генерациям. Условия опытов различаются.</p>
+  </section>
+  <section id="features">
+    <div class="eyebrow">MNIST · четыре свёртки 3×3</div>
+    <h2>Какие границы видит CNN</h2>
+    <p>Две карты нормалей задают форму штрихов. Красный и зелёный каналы показывают, куда наклонена поверхность. Из них получаем четыре направления границ. На вход сети подаём обычную цифру 28×28.</p>
+    <div class="feature-pics">
+      <figure><a href="../sources/features/imagegen-normal.png"><img alt="Карта нормалей с двумя почерками" src="../sources/features/imagegen-normal.png"></a><figcaption>ImageGen · нормали</figcaption></figure>
+      <figure><a href="../sources/features/nano-normal.jpg"><img alt="Карта нормалей с двумя другими почерками" src="../sources/features/nano-normal.jpg"></a><figcaption>Nano Banana · нормали</figcaption></figure>
+      <figure><a href="../sources/features/imagegen-kernels.png"><img alt="Четыре ядра из сетки 6 на 6" src="../sources/features/imagegen-kernels.png"></a><figcaption>ImageGen · ядра</figcaption></figure>
+    </div>
+    <h3>Проверьте на одной цифре</h3>
+    <p>Выберите цифру и сравните, что произойдёт при перестановке каналов. Можно менять почерк и смотреть вклад каждого фильтра в оценку выбранного класса.</p>
+    <div class="feature-controls">
+      <select id="demo-mode" aria-label="Вариант сети"><option value="direction">Четыре направления</option><option value="swap">Поменять стороны</option><option value="flat">Убрать направления</option><option value="ridge">Выход обучен на синтетике</option></select>
+      <select id="demo-digit" aria-label="Цифра MNIST"></select>
+      <button id="demo-next">Другой пример</button>
+    </div>
+    <div id="demo-state" role="status">Загружаем веса и примеры MNIST…</div>
+    <div id="demo-grid"></div>
+    <p class="muted small">Белый показывает силу отклика. Красный означает положительный вес, синий — отрицательный. Яркость карт нормирована для показа. Сумма вкладов даёт оценку выбранного класса до softmax.</p>
+    <h3>Результаты на 10 000 тестовых цифр</h3>
+    <p>Выберите сеть и нажмите «Показать этапы». В списке карт можно переключаться между направлениями границ, ядрами, откликами ReLU и весами выхода.</p>
+    <table><thead><tr><th>Сеть</th><th>Как получили веса</th><th>Точность</th></tr></thead>
+      <tbody>
+        <tr><td><a href="../?model=features-direction">CNN · направления</a></td><td>Четыре почерка, 90 вариантов каждого, ядра ImageGen</td><td>76,24%</td></tr>
+        <tr><td><a href="../?model=features-plain">Без расширения</a></td><td>Только четыре исходных почерка с выравниванием</td><td>75,08%</td></tr>
+        <tr><td><a href="../?model=features-field">Напрямую из нормалей</a></td><td>Выравнивание по силе градиента</td><td>74,10%</td></tr>
+        <tr><td><a href="../?model=features-height">Линейная 784 → 10</a></td><td>Восстановление высоты и усреднение</td><td>72,15%</td></tr>
+        <tr><td><a href="../?model=features-relief">CNN · высота</a></td><td>Отклики ядер на восстановленной высоте</td><td>76,80%</td></tr>
+        <tr><td><a href="../?model=features-alternate">Ядра Nano Banana</a></td><td>Те же карты направлений, другие ядра</td><td>75,76%</td></tr>
+        <tr><td><a href="../?model=features-one-ig">Только ImageGen</a></td><td>Два почерка и ядра одного генератора</td><td>50,97%</td></tr>
+        <tr><td><a href="../?model=features-one-nb">Только Nano Banana</a></td><td>Два почерка и ядра одного генератора</td><td>65,97%</td></tr>
+        <tr><td><a href="../?model=features-raw">40 откликов</a></td><td>ImageGen рисует отклики по нормалям и ядрам</td><td>37,27%</td></tr>
+        <tr><td><a href="../?model=features-arcs">Отклики с наклонами</a></td><td>Те же 40 карт с выравниванием и нормировкой</td><td>54,24%</td></tr>
+        <tr><td><a href="../?model=features-flat">Без направлений</a></td><td>Усреднение четырёх каналов</td><td>60,86%</td></tr>
+        <tr><td><a href="../?model=features-swap">Смена сторон</a></td><td>Лево ↔ право, верх ↔ низ</td><td>26,14%</td></tr>
+        <tr><td><a href="../?model=features-ridge">Регрессия</a></td><td>Выход обучен на 3 600 синтетических картах направлений</td><td>82,91%</td></tr>
+      </tbody>
+    </table>
+    <p class="muted">Последняя строка включает обучение. Все остальные сети собраны без подгонки коэффициентов. 89 вариантов сравнивали на первых 10 000 примерах MNIST train. Состав таблицы зафиксирован до проверки этой серии на test. В прошлых сериях этот тест уже использовали.</p>
+    <h3>Если генератор сам выбирает назначение ядер</h3>
+    <p>В дополнительной серии убрали из задания подсказку о четырёх сторонах. В обоих случаях вычислили выход по откликам на тех же картах высоты. Для сравнения повторили расчёт с 20 наборами случайных ядер. Средняя точность составила 72,34%, разброс от 66,62% до 75,32%.</p>
+    <table><thead><tr><th>Сеть</th><th>Сгенерированные ядра</th><th>Точность</th></tr></thead><tbody>
+      <tr><td><a href="../?model=features-free-ig">CNN · ImageGen</a></td><td><a href="../sources/features/imagegen-free.png">Открыть PNG</a></td><td>75,23%</td></tr>
+      <tr><td><a href="../?model=features-free-nb">CNN · Nano Banana</a></td><td><a href="../sources/features/nano-free.jpg">Открыть JPEG</a></td><td>57,43%</td></tr>
+    </tbody></table>
+    <p><a href="../sources/features/imagegen-activation.png">40 нарисованных откликов</a> · <a href="https://github.com/ArtyomZemlyak/img2weight/tree/main/mnist-weights/features">Методика, промпты и все результаты</a></p>
   </section>
   <section id="native">
     <h2>Один пиксель на параметр</h2>
@@ -82,4 +129,5 @@
     <a href="https://github.com/ArtyomZemlyak/img2weight/blob/main/VALIDATION.md">Проверка результатов ↗</a>
   </section>
 </main>
+<script type="module" src="features.mjs"></script>
 </body></html>

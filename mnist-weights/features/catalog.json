@@ -1,0 +1,54 @@
+{
+  "both-imagegen-normal-4-mean": [
+    "direction",
+    "CNN · четыре направления"
+  ],
+  "no-warp-mean": [
+    "plain",
+    "CNN · без наклонов и растяжений"
+  ],
+  "no-depth-mean": [
+    "field",
+    "CNN · только нормали"
+  ],
+  "both-linear-mean": [
+    "height",
+    "Линейная · высота"
+  ],
+  "both-imagegen-normal-4-ridge": [
+    "ridge",
+    "CNN · выход обучен на синтетике"
+  ],
+  "both-imagegen-depth-4-mean": [
+    "relief",
+    "CNN · высота"
+  ],
+  "both-nano-normal-4-mean": [
+    "alternate",
+    "CNN · ядра Nano Banana"
+  ],
+  "nano-nano-normal-4-mean": [
+    "one-nb",
+    "CNN · только Nano Banana"
+  ],
+  "imagegen-imagegen-normal-4-mean": [
+    "one-ig",
+    "CNN · только ImageGen"
+  ],
+  "activation-raw": [
+    "raw",
+    "CNN · нарисованные отклики"
+  ],
+  "activation-2-mean": [
+    "arcs",
+    "CNN · отклики с наклонами"
+  ],
+  "swap-mean": [
+    "swap",
+    "Контроль · поменять стороны"
+  ],
+  "isotropic-mean": [
+    "flat",
+    "Контроль · убрать направления"
+  ]
+}

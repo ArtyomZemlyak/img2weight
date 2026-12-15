@@ -47,6 +47,28 @@ for key, result in jsonfile('native/results.json').items():
          [flat], result['correct'], 'Прямое чтение', ref='native', pool=4 if cnn else 0)
     catalog[-1]['native'] = {k:result[k] for k in ('file','format','width','height','cols','rows','strict')}
 
+features = jsonfile('features/results.json')
+choices = jsonfile('features/catalog.json')
+for slug,result in features.items():
+    key = result['key']
+    assert choices[key][0] == slug
+    source = ('ImageGen' if key.startswith(('imagegen-', 'activation-')) else
+              'Nano Banana' if key.startswith('nano-') else 'ImageGen + Nano Banana')
+    shape = (4,3,4) if result['pool'] else (0,28,10)
+    p = np.load(A/'features'/f'{slug}-weights.npy')
+    pack('features-'+slug, choices[key][1], source, *shape, [p], result['correct'],
+         'Карты направлений', ref='features', pool=result['pool'])
+    catalog[-1]['feature'] = slug
+for slug,source in [('free-ig','ImageGen'),('free-nb','Nano Banana')]:
+    p = np.load(A/'features'/f'{slug}-weights.npy')
+    result = jsonfile('features/free-results.json')[slug]
+    pack('features-'+slug,'CNN · свободные ядра '+source,'ImageGen + Nano Banana',
+         4,3,4,[p],result['correct'],'Карты направлений',ref='features',pool=4)
+    catalog[-1]['feature'] = slug
+trace = np.load(A/'features/vectors.npy')
+assert trace.shape == (2,20,3,28,28)
+(DATA/'features-vectors.gz').write_bytes(gzip.compress(trace.tobytes(),mtime=0))
+
 def png(path):
     return signed(read_rgb(A/path)).reshape(-1,785)/255
 

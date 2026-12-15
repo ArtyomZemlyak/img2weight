@@ -21,6 +21,35 @@ export function bankSource(i){
 export function provenance(m){
   if(m.original)return m.original;
   const {id,ref,source}=m;
+  if(m.feature){
+    const f=m.feature;
+    const pass=(p,role,label)=>({...image(provider(p)+' · '+label,'features/'+p+'-'+role+ext(p),'features/'+role+'.txt'),role,provider:p});
+    const free=f.startsWith('free-');
+    const kernel=pass(['one-nb','alternate','free-nb'].includes(f)?'nano':'imagegen',free?'free':'kernels','ядра 3×3');
+    const normal=p=>pass(p,'normal','нормали');
+    if(f==='raw'||f==='arcs'){
+      const activation=pass('imagegen','activation','40 откликов');
+      const process=f==='raw'?'Среднюю яркость блоков 2×2 берём как веса выхода без нормировки.':
+        'Выравниваем карты, строим 90 геометрических вариантов, усредняем по блокам 2×2 и по вариантам с нормировкой.';
+      return {sources:[activation,normal('imagegen'),kernel],
+        rule:'ImageGen получил нормали и четыре ядра. Следующим изображением он выдал 40 карт откликов. '+process};
+    }
+    const sources=['one-ig','one-nb'].includes(f)?[normal(kernel.provider)]:[normal('imagegen'),normal('nano')];
+    if(m.kind===4)sources.push(kernel);
+    const process={
+      height:'Интегрируем поле в высоту и получаем 10 строк весов линейного слоя.',
+      relief:'Интегрируем поле в высоту и пропускаем её через сгенерированные ядра 3×3.',
+      field:'Выравниваем по силе градиента. Направления берём прямо из нормалей.',
+      flat:'Заменяем все четыре канала их средним перед сборкой выхода.',
+      swap:'Меняем местами левый и правый, верхний и нижний каналы выхода.',
+    }[f]||(free?'Назначение ядер генератор выбрал сам. Применяем их к высоте, восстановленной из нормалей.':
+      'Выравниваем по восстановленной высоте. Для весов используем четыре направления границ.');
+    const count=f==='plain'?'Используем исходные почерки без дополнительных наклонов.':'Строим 90 вариантов на каждый почерк.';
+    const method=f==='ridge'?'Обучаем только линейный выход на 3 600 синтетических картах методом гребневой регрессии.':
+      'Нормируем каждый вектор, усредняем по классу и снова нормируем. Без обучения.';
+    return {sources,rule:'R и G задают две компоненты нормали. '+process+' '+count+' '+method+
+      (m.kind===4?' Ядра считываем как среднее (R − B) / 255 в ячейках 6×6.':'')};
+  }
   if(m.native){
     const {file}=m.native;
     const arch=m.kind===4?'cnn':'linear';

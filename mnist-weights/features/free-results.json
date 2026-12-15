@@ -1,0 +1,90 @@
+{
+  "free-ig": {
+    "correct": 7523,
+    "sha256": "6aacf312ebc0fb9190ec40c53fd327baa529beea80213e5a5053e8881613a34f"
+  },
+  "free-nb": {
+    "correct": 5743,
+    "sha256": "6523385abcbb2356bba1e9cfe7a2acb8d28214947d6b75c0a15ac835ed517f80"
+  },
+  "random-00": {
+    "correct": 7248,
+    "sha256": "49ba88eca20e485ac9d0306b22746af9833521cdf286c6b4ab35ec1957de9f8c"
+  },
+  "random-01": {
+    "correct": 7408,
+    "sha256": "ec04baf271f79fd8daee0eccf9c1335b1bb76e81bc324842c274b83c14f68650"
+  },
+  "random-02": {
+    "correct": 7437,
+    "sha256": "11395e6e25ea5ec2f6ce97d3ee1bce9337f2313a8cb336d8aa39379276fb2e79"
+  },
+  "random-03": {
+    "correct": 7263,
+    "sha256": "caea1c70496911b2fc3965bca441c26d0292c092f7723b8d00154fc20d1aa578"
+  },
+  "random-04": {
+    "correct": 6983,
+    "sha256": "e86de40a842aa04a4f352a9c1be5cd12596105e5a56ea7234cbf109cdb4b79d8"
+  },
+  "random-05": {
+    "correct": 6859,
+    "sha256": "201417a19044fab7d2b1236343b5c3d791139ef5f7464e18db0a4698d16f81f0"
+  },
+  "random-06": {
+    "correct": 7532,
+    "sha256": "dbbf5fc4dd8200805b7e0da5813e3a8288cd1efc336bf1ac36dbfb7fca94e557"
+  },
+  "random-07": {
+    "correct": 7035,
+    "sha256": "5551292a21c5bc276a202bf578e9adeb17c1a1e9e44ed0cc7fb65fcd16289de4"
+  },
+  "random-08": {
+    "correct": 7281,
+    "sha256": "49fa455c250724e91b7e37ea842622cb2beabeb708c3ac19e9e020a418311b30"
+  },
+  "random-09": {
+    "correct": 7150,
+    "sha256": "08b8a3c6bb939c1220350d784e096e10a0fce1acfab429b563995ab7b4ecadf3"
+  },
+  "random-10": {
+    "correct": 7407,
+    "sha256": "0125552016f5bbb7ed0abb3621b02818df1e18de472483019a5f66a87bff1dd7"
+  },
+  "random-11": {
+    "correct": 6662,
+    "sha256": "cd5a56bbd2040c4b969f58c38f4d28bc461d9513c21cec0c696563145adcea26"
+  },
+  "random-12": {
+    "correct": 7334,
+    "sha256": "23f20de1a3e26e84463288a48b5d376a05501e222f4c64933f4124a99258ea30"
+  },
+  "random-13": {
+    "correct": 7460,
+    "sha256": "365d98f02aa16d0607e01742e45445eba93afafe83b8ca0d6ff7702d7967049c"
+  },
+  "random-14": {
+    "correct": 7335,
+    "sha256": "f5321409c2b1835877084eda7e9ce90c564790449b6309bbfb677e01fa6db9cc"
+  },
+  "random-15": {
+    "correct": 6969,
+    "sha256": "971775a682d6a3386d66af487b2b0f4d3b74a8fa4d74fdaafc51c8d0a3bd10c1"
+  },
+  "random-16": {
+    "correct": 7322,
+    "sha256": "af67de4340313cb485411d8938cdc2f11b5f5e209ac2b1402d37a99206e34a73"
+  },
+  "random-17": {
+    "correct": 7188,
+    "sha256": "d1126a1919bc79f2ba368a0769cd95b840850864c17c2aaf68818ec39d42560c"
+  },
+  "random-18": {
+    "correct": 7324,
+    "sha256": "f862396c2326382721e6a29aa21fd97889c49e44d0f159cbefce6bedaac0c513"
+  },
+  "random-19": {
+    "correct": 7486,
+    "sha256": "82fd94377121a7585a36f014bdcd4d2d5934aa5675de9d77cb376b4e34eaa306"
+  }
+}

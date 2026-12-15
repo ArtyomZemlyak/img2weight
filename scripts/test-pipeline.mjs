@@ -30,6 +30,8 @@ function checkMaps(maps){
 }
 assert.deepEqual(tile(0,28,40,true)(0),[1/280,0,1/280,1/224]);
 const catalog=JSON.parse(read('data/catalog.json'));
+const vectors=typed('data/features-vectors.gz',Float32Array);
+assert.equal(vectors.length,2*20*3*784);
 const built=average(bank,[0,3,7,9,13],true);
 for(const m of [...catalog,built]){
   const values=m.values||typed('data/'+m.id+'.gz',Float32Array);
@@ -49,8 +51,18 @@ for(const m of [...catalog,built]){
   }
   const {sources}=provenance(m);
   for(const src of sources){
-    const maps=networkMaps(net,win,src,bank);
+    const showTrace=src.role==='normal'&&!['raw','arcs'].includes(m.feature);
+    const maps=networkMaps(net,win,src,bank,null,showTrace?vectors:null);
     checkMaps(maps);
+    if(showTrace){
+      assert(maps[0].name.includes('слева'));
+      assert(maps[0].data.every((v,i)=>v===Math.max(0,vectors[((src.provider==='nano'?20:0)+win)*2352+i])));
+      assert(maps[0].area(0));
+    }
+    if(src.role==='kernels'||src.role==='free'){
+      assert.deepEqual(maps[0].area(0),[0,0,1/6,1/6]);
+      assert.equal(maps.filter(t=>t.area).length,4);
+    }
     if(m.native){
       const rgb=typed('data/'+m.id+'-rgb.gz',Uint8Array);
       const {cols,rows,width,height}=m.native;
