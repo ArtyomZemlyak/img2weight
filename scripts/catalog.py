@@ -47,6 +47,21 @@ for key, result in jsonfile('native/results.json').items():
          [flat], result['correct'], 'Прямое чтение', ref='native', pool=4 if cnn else 0)
     catalog[-1]['native'] = {k:result[k] for k in ('file','format','width','height','cols','rows','strict')}
 
+odd = jsonfile('odd/results.json')
+for key,(mode,title) in jsonfile('odd/catalog.json').items():
+    provider = key.split('-')[0]
+    source = {'imagegen':'ImageGen','nano':'Nano Banana','source':'Контроль',
+              'stencil':'Nano Banana','negative':'Nano Banana'}[provider]
+    if mode=='echo':
+        source='Nano Banana + ImageGen'
+    result=odd[key]
+    p=np.load(A/'odd'/f'{key}-weights.npy')
+    pack('odd-'+key,title,source,4,3,4,[p],result['correct'],'Спектр и цвет',ref='odd',pool=4)
+    catalog[-1]['odd']=dict(provider=provider,mode=mode,codec=result.get('codec'))
+    if 'codec' in result:
+        shutil.copyfile(A/'odd'/f'{key}.bin',DATA/f'odd-{key}.bin')
+shutil.copyfile(A/'odd/kernels.bin',DATA/'odd-kernels.bin')
+
 drawn = jsonfile('drawn/validation.json')
 performance = jsonfile('drawn/results.json')
 titles = dict(styles='Четыре почерка', means='Средние отклики', latent='Без имён классов',

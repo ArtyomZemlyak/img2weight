@@ -18,6 +18,11 @@ web/data/*.txt -text
 web/sources/**/*.txt -text
 web/sources/*.txt -text
 start.cmd text eol=crlf
+*.bin binary
+# Exact pre-test manifest bytes are hashed in odd/freeze.json.
+mnist-weights/odd/catalog.json -text whitespace=cr-at-eol
+mnist-weights/odd/*.txt whitespace=cr-at-eol
+web/sources/odd/*.txt whitespace=cr-at-eol
 mnist-weights/drawn/*.txt whitespace=cr-at-eol
 web/sources/drawn/*.txt whitespace=cr-at-eol
 mnist-weights/features/*.txt whitespace=cr-at-eol

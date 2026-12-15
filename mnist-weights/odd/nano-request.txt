@@ -1,0 +1,1 @@
+Invoke Nano Banana once with the following verbatim prompt, and the ONE local image INPUT_PATH as an image reference via ImagePaths. No other tools or code. Return original image file path only and confirm reference submission.

@@ -156,6 +156,436 @@
     }
   },
   {
+    "id": "odd-nano-phase-pink8-raw-echo-imagegen35",
+    "title": "Фаза и подавление конкурентов",
+    "source": "Nano Banana + ImageGen",
+    "kind": 4,
+    "n": 3,
+    "rows": 4,
+    "length": 2010,
+    "correct": 8010,
+    "group": "Спектр и цвет",
+    "center": 0,
+    "views": 1,
+    "ref": "odd",
+    "pool": 4,
+    "odd": {
+      "provider": "nano",
+      "mode": "echo",
+      "codec": null
+    }
+  },
+  {
+    "id": "odd-source-phase-pink8-raw-echo-source35",
+    "title": "Контроль · исходные карты",
+    "source": "Контроль",
+    "kind": 4,
+    "n": 3,
+    "rows": 4,
+    "length": 2010,
+    "correct": 8035,
+    "group": "Спектр и цвет",
+    "center": 0,
+    "views": 1,
+    "ref": "odd",
+    "pool": 4,
+    "odd": {
+      "provider": "source",
+      "mode": "control",
+      "codec": null
+    }
+  },
+  {
+    "id": "odd-nano-code-8-2-2",
+    "title": "Фаза · 120 байт",
+    "source": "Nano Banana",
+    "kind": 4,
+    "n": 3,
+    "rows": 4,
+    "length": 2010,
+    "correct": 7018,
+    "group": "Спектр и цвет",
+    "center": 0,
+    "views": 1,
+    "ref": "odd",
+    "pool": 4,
+    "odd": {
+      "provider": "nano",
+      "mode": "tiny",
+      "codec": {
+        "radius": 8,
+        "bits": 2,
+        "order": 2,
+        "size": 120
+      }
+    }
+  },
+  {
+    "id": "odd-nano-code-18-6-4",
+    "title": "Фаза · 720 байт",
+    "source": "Nano Banana",
+    "kind": 4,
+    "n": 3,
+    "rows": 4,
+    "length": 2010,
+    "correct": 7988,
+    "group": "Спектр и цвет",
+    "center": 0,
+    "views": 1,
+    "ref": "odd",
+    "pool": 4,
+    "odd": {
+      "provider": "nano",
+      "mode": "compact",
+      "codec": {
+        "radius": 18,
+        "bits": 6,
+        "order": 4,
+        "size": 720
+      }
+    }
+  },
+  {
+    "id": "odd-nano-phase-pink8-raw",
+    "title": "Только фаза · затухание",
+    "source": "Nano Banana",
+    "kind": 4,
+    "n": 3,
+    "rows": 4,
+    "length": 2010,
+    "correct": 7960,
+    "group": "Спектр и цвет",
+    "center": 0,
+    "views": 1,
+    "ref": "odd",
+    "pool": 4,
+    "odd": {
+      "provider": "nano",
+      "mode": "fade",
+      "codec": null
+    }
+  },
+  {
+    "id": "odd-imagegen-phase-pink8-raw",
+    "title": "Только фаза · затухание",
+    "source": "ImageGen",
+    "kind": 4,
+    "n": 3,
+    "rows": 4,
+    "length": 2010,
+    "correct": 7836,
+    "group": "Спектр и цвет",
+    "center": 0,
+    "views": 1,
+    "ref": "odd",
+    "pool": 4,
+    "odd": {
+      "provider": "imagegen",
+      "mode": "fade",
+      "codec": null
+    }
+  },
+  {
+    "id": "odd-nano-phase-flat-raw",
+    "title": "Только фаза · без затухания",
+    "source": "Nano Banana",
+    "kind": 4,
+    "n": 3,
+    "rows": 4,
+    "length": 2010,
+    "correct": 7069,
+    "group": "Спектр и цвет",
+    "center": 0,
+    "views": 1,
+    "ref": "odd",
+    "pool": 4,
+    "odd": {
+      "provider": "nano",
+      "mode": "flat",
+      "codec": null
+    }
+  },
+  {
+    "id": "odd-nano-phase-scramble",
+    "title": "Сдвиг спектра на две ячейки",
+    "source": "Nano Banana",
+    "kind": 4,
+    "n": 3,
+    "rows": 4,
+    "length": 2010,
+    "correct": 1025,
+    "group": "Спектр и цвет",
+    "center": 0,
+    "views": 1,
+    "ref": "odd",
+    "pool": 4,
+    "odd": {
+      "provider": "nano",
+      "mode": "scramble",
+      "codec": null
+    }
+  },
+  {
+    "id": "odd-nano-phase",
+    "title": "Полный спектр",
+    "source": "Nano Banana",
+    "kind": 4,
+    "n": 3,
+    "rows": 4,
+    "length": 2010,
+    "correct": 7630,
+    "group": "Спектр и цвет",
+    "center": 0,
+    "views": 1,
+    "ref": "odd",
+    "pool": 4,
+    "odd": {
+      "provider": "nano",
+      "mode": "phase",
+      "codec": null
+    }
+  },
+  {
+    "id": "odd-imagegen-phase",
+    "title": "Полный спектр",
+    "source": "ImageGen",
+    "kind": 4,
+    "n": 3,
+    "rows": 4,
+    "length": 2010,
+    "correct": 7449,
+    "group": "Спектр и цвет",
+    "center": 0,
+    "views": 1,
+    "ref": "odd",
+    "pool": 4,
+    "odd": {
+      "provider": "imagegen",
+      "mode": "phase",
+      "codec": null
+    }
+  },
+  {
+    "id": "odd-nano-sound",
+    "title": "Спектрограмма",
+    "source": "Nano Banana",
+    "kind": 4,
+    "n": 3,
+    "rows": 4,
+    "length": 2010,
+    "correct": 7560,
+    "group": "Спектр и цвет",
+    "center": 0,
+    "views": 1,
+    "ref": "odd",
+    "pool": 4,
+    "odd": {
+      "provider": "nano",
+      "mode": "sound",
+      "codec": null
+    }
+  },
+  {
+    "id": "odd-imagegen-sound",
+    "title": "Спектрограмма",
+    "source": "ImageGen",
+    "kind": 4,
+    "n": 3,
+    "rows": 4,
+    "length": 2010,
+    "correct": 6945,
+    "group": "Спектр и цвет",
+    "center": 0,
+    "views": 1,
+    "ref": "odd",
+    "pool": 4,
+    "odd": {
+      "provider": "imagegen",
+      "mode": "sound",
+      "codec": null
+    }
+  },
+  {
+    "id": "odd-nano-sound-mute",
+    "title": "Спектрограмма · без фазы",
+    "source": "Nano Banana",
+    "kind": 4,
+    "n": 3,
+    "rows": 4,
+    "length": 2010,
+    "correct": 1857,
+    "group": "Спектр и цвет",
+    "center": 0,
+    "views": 1,
+    "ref": "odd",
+    "pool": 4,
+    "odd": {
+      "provider": "nano",
+      "mode": "mute",
+      "codec": null
+    }
+  },
+  {
+    "id": "odd-nano-chroma",
+    "title": "Четыре направления в RGB",
+    "source": "Nano Banana",
+    "kind": 4,
+    "n": 3,
+    "rows": 4,
+    "length": 2010,
+    "correct": 6674,
+    "group": "Спектр и цвет",
+    "center": 0,
+    "views": 1,
+    "ref": "odd",
+    "pool": 4,
+    "odd": {
+      "provider": "nano",
+      "mode": "chroma",
+      "codec": null
+    }
+  },
+  {
+    "id": "odd-imagegen-chroma",
+    "title": "Четыре направления в RGB",
+    "source": "ImageGen",
+    "kind": 4,
+    "n": 3,
+    "rows": 4,
+    "length": 2010,
+    "correct": 6141,
+    "group": "Спектр и цвет",
+    "center": 0,
+    "views": 1,
+    "ref": "odd",
+    "pool": 4,
+    "odd": {
+      "provider": "imagegen",
+      "mode": "chroma",
+      "codec": null
+    }
+  },
+  {
+    "id": "odd-nano-rivals-mid",
+    "title": "Конкуренция классов",
+    "source": "Nano Banana",
+    "kind": 4,
+    "n": 3,
+    "rows": 4,
+    "length": 2010,
+    "correct": 7762,
+    "group": "Спектр и цвет",
+    "center": 0,
+    "views": 1,
+    "ref": "odd",
+    "pool": 4,
+    "odd": {
+      "provider": "nano",
+      "mode": "rivals",
+      "codec": null
+    }
+  },
+  {
+    "id": "odd-imagegen-rivals-mid",
+    "title": "Конкуренция классов",
+    "source": "ImageGen",
+    "kind": 4,
+    "n": 3,
+    "rows": 4,
+    "length": 2010,
+    "correct": 7826,
+    "group": "Спектр и цвет",
+    "center": 0,
+    "views": 1,
+    "ref": "odd",
+    "pool": 4,
+    "odd": {
+      "provider": "imagegen",
+      "mode": "rivals",
+      "codec": null
+    }
+  },
+  {
+    "id": "odd-nano-phase-lens-nano1",
+    "title": "Фаза и маска 7×7",
+    "source": "Nano Banana",
+    "kind": 4,
+    "n": 3,
+    "rows": 4,
+    "length": 2010,
+    "correct": 7426,
+    "group": "Спектр и цвет",
+    "center": 0,
+    "views": 1,
+    "ref": "odd",
+    "pool": 4,
+    "odd": {
+      "provider": "nano",
+      "mode": "lens",
+      "codec": null
+    }
+  },
+  {
+    "id": "odd-imagegen-phase-lens-imagegen1",
+    "title": "Фаза и маска 7×7",
+    "source": "ImageGen",
+    "kind": 4,
+    "n": 3,
+    "rows": 4,
+    "length": 2010,
+    "correct": 7453,
+    "group": "Спектр и цвет",
+    "center": 0,
+    "views": 1,
+    "ref": "odd",
+    "pool": 4,
+    "odd": {
+      "provider": "imagegen",
+      "mode": "lens",
+      "codec": null
+    }
+  },
+  {
+    "id": "odd-stencil-49",
+    "title": "Трафарет · 49 точек",
+    "source": "Nano Banana",
+    "kind": 4,
+    "n": 3,
+    "rows": 4,
+    "length": 2010,
+    "correct": 7241,
+    "group": "Спектр и цвет",
+    "center": 0,
+    "views": 1,
+    "ref": "odd",
+    "pool": 4,
+    "odd": {
+      "provider": "stencil",
+      "mode": "stencil",
+      "codec": null
+    }
+  },
+  {
+    "id": "odd-negative-49",
+    "title": "Негатив трафарета",
+    "source": "Nano Banana",
+    "kind": 4,
+    "n": 3,
+    "rows": 4,
+    "length": 2010,
+    "correct": 1,
+    "group": "Спектр и цвет",
+    "center": 0,
+    "views": 1,
+    "ref": "odd",
+    "pool": 4,
+    "odd": {
+      "provider": "negative",
+      "mode": "negative",
+      "codec": null
+    }
+  },
+  {
     "id": "drawn-imagegen-styles",
     "title": "Четыре почерка",
     "source": "ImageGen",

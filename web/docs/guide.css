@@ -27,7 +27,20 @@
 #demo-grid{display:grid;grid-template-columns:1.25fr repeat(3,1fr) 1.15fr;align-items:center;justify-items:center;gap:8px;padding:12px;background:var(--back);border-radius:12px;font-size:14px;text-align:center}
 #demo-grid canvas{width:min(100%,76px);border-radius:5px}
 #demo-grid strong{font-family:var(--mono)}
+.guide .spectrum-pics img{height:clamp(115px,21vw,206px);aspect-ratio:auto;background:#111123}
+.bit-lab{display:grid;grid-template-columns:1.55fr 1fr;gap:20px;align-items:center;margin:14px 0}
+#bit-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
+#bit-grid button{padding:4px 0;background:#f0f0f9;font:600 14px var(--mono);border-radius:4px}
+#bit-grid button[aria-pressed=true]{background:#352e61;color:white}
+#bit-grid button.changed{color:#281244;background:#ffd17e;border-color:#c28720}
+#bit-grid button:hover{outline:2px solid var(--accent)}
+.bit-maps{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bit-maps canvas{width:100%;border-radius:8px;aspect-ratio:1/1}
+#bit-state{color:var(--accent);font-weight:600}
 @media(max-width:680px){
+  .bit-lab{grid-template-columns:1fr;gap:10px}
+  .bit-maps{width:min(270px,100%);margin:auto}
+  #bit-grid button{font-size:12px}
   #demo-grid{font-size:11px;gap:5px;padding:8px 4px;overflow-wrap:anywhere}
   .feature-pics{gap:4px}
   .guide{margin-top:24px;font-size:15px}

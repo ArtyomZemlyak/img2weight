@@ -1,4 +1,5 @@
-import {unpack} from './engine.mjs';
+import {unpack,get} from './engine.mjs';
+import {decodePhase} from './phase.mjs';
 
 export const grouped = (list,key)=>[...new Set(list.map(m=>m[key]))];
 export const length1 = m=>m.kind===4 ? 9 : m.n*m.n-(m.kind<4 && !(m.kind===0 && m.n===28 && m.rows===10) ? 1:0);
@@ -15,6 +16,10 @@ export function structure(m){
 }
 export async function weights(m){
   if(m.values) return m.values;
+  if(m.odd?.codec){
+    const [blob,kernels]=await Promise.all([m.id,'odd-kernels'].map(key=>get('data/'+key+'.bin').then(r=>r.arrayBuffer())));
+    return decodePhase(new Uint8Array(blob),m.odd.codec,new Float32Array(kernels));
+  }
   return new Float32Array(await unpack('data/'+m.id+'.gz'));
 }
 function valid(ok,where){

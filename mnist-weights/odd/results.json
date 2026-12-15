@@ -1,0 +1,98 @@
+{
+  "nano-phase-pink8-raw-echo-imagegen35": {
+    "correct": 8010,
+    "validation": 7917
+  },
+  "source-phase-pink8-raw-echo-source35": {
+    "correct": 8035,
+    "validation": 7907
+  },
+  "nano-code-8-2-2": {
+    "correct": 7018,
+    "validation": 7070,
+    "codec": {
+      "radius": 8,
+      "bits": 2,
+      "order": 2,
+      "size": 120
+    }
+  },
+  "nano-code-18-6-4": {
+    "correct": 7988,
+    "validation": 7864,
+    "codec": {
+      "radius": 18,
+      "bits": 6,
+      "order": 4,
+      "size": 720
+    }
+  },
+  "nano-phase-pink8-raw": {
+    "correct": 7960,
+    "validation": 7856
+  },
+  "imagegen-phase-pink8-raw": {
+    "correct": 7836,
+    "validation": 7762
+  },
+  "nano-phase-flat-raw": {
+    "correct": 7069,
+    "validation": 7022
+  },
+  "nano-phase-scramble": {
+    "correct": 1025,
+    "validation": 1068
+  },
+  "nano-phase": {
+    "correct": 7630,
+    "validation": 7624
+  },
+  "imagegen-phase": {
+    "correct": 7449,
+    "validation": 7387
+  },
+  "nano-sound": {
+    "correct": 7560,
+    "validation": 7490
+  },
+  "imagegen-sound": {
+    "correct": 6945,
+    "validation": 6845
+  },
+  "nano-sound-mute": {
+    "correct": 1857,
+    "validation": 1765
+  },
+  "nano-chroma": {
+    "correct": 6674,
+    "validation": 6711
+  },
+  "imagegen-chroma": {
+    "correct": 6141,
+    "validation": 6167
+  },
+  "nano-rivals-mid": {
+    "correct": 7762,
+    "validation": 7634
+  },
+  "imagegen-rivals-mid": {
+    "correct": 7826,
+    "validation": 7715
+  },
+  "nano-phase-lens-nano1": {
+    "correct": 7426,
+    "validation": 7424
+  },
+  "imagegen-phase-lens-imagegen1": {
+    "correct": 7453,
+    "validation": 7435
+  },
+  "stencil-49": {
+    "correct": 7241,
+    "validation": 7068
+  },
+  "negative-49": {
+    "correct": 1,
+    "validation": 4
+  }
+}

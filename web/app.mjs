@@ -89,6 +89,7 @@ $('details').onclick=()=>{
   const m=nets[0].spec;
   const plan=provenance(m);
   const desc={
+    'Спектр и цвет':plan.rule,
     'Нарисованный выход':plan.rule,
     'Карты направлений':plan.rule,
     'Прямое чтение':plan.rule,

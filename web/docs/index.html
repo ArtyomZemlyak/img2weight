@@ -21,7 +21,7 @@
       <div class="eyebrow">img2weight · Руководство</div>
       <h1>Как картинка становится нейросетью</h1>
       <p>Генератор рисует карту или выдаёт числа. Weight Lab превращает их в веса сети и показывает, как каждый слой участвует в распознавании.</p>
-      <a class="launch" href="../?model=imagegen-center">Разобрать пример ImageGen →</a><p><a href="#drawn">Выходной слой из двух картинок ↓</a></p>
+      <a class="launch" href="../?model=imagegen-center">Разобрать пример ImageGen →</a><p><a href="#odd">Перевернуть один бит в выходном слое ↓</a></p>
     </div>
     <figure>
       <a href="../sources/layers/imagegen-center-source.png"><img alt="Оригинальная цветная карта ImageGen из 40 фильтров для цифр от 0 до 9" src="../sources/layers/imagegen-center-source.png"></a>
@@ -51,6 +51,56 @@
       </tbody>
     </table>
     <p class="muted">Тестовую выборку использовали многократно. Результаты относятся к конкретным генерациям. Условия опытов различаются.</p>
+  </section>
+  <section id="odd">
+    <div class="eyebrow">MNIST · эксперименты с фазой</div>
+    <h2>Сколько цифр узнает сеть с выходным слоем на 120 байт?</h2>
+    <p>Из цветной картинки Nano Banana берём только углы спектра. Округляем каждый до одного из четырёх направлений. У одной карты 7×7 остаётся 12 углов по два бита. Все 40 карт помещаются в <strong>120 байт</strong>. Четыре ядра 3×3 занимают ещё 144 байта. Размер программы в эти числа не входит.</p>
+    <div class="feature-pics spectrum-pics">
+      <figure><a href="../sources/odd/phase.png"><img alt="Спектр откликов синтетических почерков" src="../sources/odd/phase.png"></a><figcaption>Спектр откликов</figcaption></figure>
+      <figure><a href="../sources/odd/nano-phase.jpg"><img alt="Веса в виде комплексного спектра" src="../sources/odd/nano-phase.jpg"></a><figcaption>Ответ Nano Banana</figcaption></figure>
+      <figure><a href="../sources/odd/imagegen-rivals.png"><img alt="Симметричная матрица подавления пар классов" src="../sources/odd/imagegen-rivals.png"></a><figcaption>Конкуренты · ImageGen</figcaption></figure>
+    </div>
+    <h3>Переверните один бит</h3>
+    <p>Выберите карту выходного слоя. Нажмите на 0 или 1 и посмотрите, как изменятся её 49 весов. Можно править несколько карт. Кнопка проверки запускает эту копию сети на всех 10 000 примерах MNIST в браузере.</p>
+    <div class="feature-controls">
+      <select id="bit-size" aria-label="Размер выходного слоя"><option value="tiny">120 байт</option><option value="compact">720 байт</option></select>
+      <select id="bit-digit" aria-label="Класс выхода"></select>
+      <select id="bit-channel" aria-label="Канал свёртки"><option>Левая граница</option><option>Правая граница</option><option>Верхняя граница</option><option>Нижняя граница</option></select>
+    </div>
+    <div class="bit-lab">
+      <div id="bit-grid" aria-label="Биты выбранного канала"></div>
+      <div class="bit-maps">
+        <figure><canvas id="bit-original" aria-label="Карта до изменений"></canvas><figcaption>До</figcaption></figure>
+        <figure><canvas id="bit-edited" aria-label="Текущая карта"></canvas><figcaption>После</figcaption></figure>
+      </div>
+    </div>
+    <div class="feature-controls">
+      <button id="bit-check" class="primary" disabled>Проверить сеть</button><button id="bit-reset" disabled>Сбросить биты</button><button id="bit-example" disabled>Пример с битом № 98</button>
+    </div>
+    <p id="bit-state" role="status">Загружаем двоичные файлы…</p>
+    <p>При переборе 960 одиночных изменений на проверочной выборке сильнее всего помешал бит № 98. На тесте из-за него сеть ответила «1» всего один раз вместо 1 448. Точность упала с 70,18% до 61,30%. Кнопка примера сбрасывает правки и запускает проверку с этим битом.</p>
+    <p class="muted small">Смена размера сбрасывает правки. Скачать исходные файлы <a href="../data/odd-nano-code-8-2-2.bin" download>120 байт</a> · <a href="../data/odd-nano-code-18-6-4.bin" download>720 байт</a> · <a href="../data/odd-kernels.bin" download>ядра</a></p>
+    <h3>Что сработало</h3>
+    <p>Лучший по проверочной выборке вариант с перерисованными картами набрал <strong>80,10%</strong> на тесте. Тот же расчёт на исходных картах дал 80,35%. Генераторы сохранили большую часть информации. При этом сама перерисовка преимущества не дала.</p>
+    <table><thead><tr><th>Открыть сеть</th><th>Что изменили</th><th>Точность</th></tr></thead><tbody>
+      <tr><td><a href="../?model=odd-nano-phase-pink8-raw-echo-imagegen35">Фаза и конкуренты</a></td><td>Фаза Nano Banana и взаимное подавление классов ImageGen</td><td>80,10%</td></tr>
+      <tr><td><a href="../?model=odd-source-phase-pink8-raw-echo-source35">Контроль</a></td><td>Обе карты до перерисовки</td><td>80,35%</td></tr>
+      <tr><td><a href="../?model=odd-nano-code-18-6-4">720 байт</a></td><td>Шесть бит на угол, 24 частоты на карту</td><td>79,88%</td></tr>
+      <tr><td><a href="../?model=odd-nano-code-8-2-2">120 байт</a></td><td>Два бита на угол, 12 частот на карту</td><td>70,18%</td></tr>
+      <tr><td><a href="../?model=odd-nano-phase-pink8-raw">Фаза Nano Banana</a></td><td>Одинаковое затухание высоких частот для всех классов</td><td>79,60%</td></tr>
+      <tr><td><a href="../?model=odd-imagegen-phase-pink8-raw">Фаза ImageGen</a></td><td>Та же формула затухания</td><td>78,36%</td></tr>
+      <tr><td><a href="../?model=odd-nano-phase-flat-raw">Без затухания</a></td><td>Все частоты одинаково сильны</td><td>70,69%</td></tr>
+      <tr><td><a href="../?model=odd-nano-phase-scramble">Сдвиг фазы</a></td><td>Переставили частоты на две ячейки</td><td>10,25%</td></tr>
+      <tr><td><a href="../?model=odd-nano-phase-lens-nano1">Две картинки</a></td><td>Фаза и отдельно нарисованная маска 7×7</td><td>74,26%</td></tr>
+      <tr><td><a href="../?model=odd-nano-sound">Спектрограмма</a></td><td>Нарисованные амплитуды, фаза из откликов</td><td>75,60%</td></tr>
+      <tr><td><a href="../?model=odd-nano-sound-mute">Без фазы</a></td><td>Те же амплитуды, нулевые углы</td><td>18,57%</td></tr>
+      <tr><td><a href="../?model=odd-nano-chroma">Карта RGB</a></td><td>Четыре направления в трёх каналах</td><td>66,74%</td></tr>
+      <tr><td><a href="../?model=odd-stencil-49">Трафарет</a></td><td>Из 196 связей класса активны лишь 49 сильнейших</td><td>72,41%</td></tr>
+      <tr><td><a href="../?model=odd-negative-49">Негатив</a></td><td>Поменяли единицы и нули местами</td><td>0,01%</td></tr>
+    </tbody></table>
+    <p class="muted">У генераторов было по пять заданий. 769 вариантов вычисления выходного слоя включают контрольные опыты, перебор настроек и случайные перестановки. Для сравнения использовали первые 10 000 примеров MNIST train. Таблица показывает результаты на 10 000 test после фиксации вариантов. Эти данные уже встречались в прошлых сериях.</p>
+    <a href="https://github.com/ArtyomZemlyak/img2weight/tree/main/mnist-weights/odd">Формулы, оригиналы, промпты и вся таблица →</a>
   </section>
   <section id="drawn">
     <div class="eyebrow">MNIST · выход 196 → 10</div>

@@ -32,4 +32,36 @@ for(let i=0;i<10;i++){
 }
 document.getElementById('try-gain').onclick();
 assert.equal(q('mode').value,'drawn-nano-gain');
+const bit=id=>document.getElementById('bit-'+id);
+for(let i=0;i<200&&!bit('grid').children.length;i++)await new Promise(r=>setTimeout(r,10));
+let frames=[];
+window.requestAnimationFrame=f=>frames.push(f);
+function flush(){while(frames.length)frames.shift()();}
+for(const [size,count,n] of [['tiny',24,7018],['compact',144,7988]]){
+  bit('size').value=size;
+  bit('size').onchange();
+  assert.equal(bit('grid').children.length,count);
+  bit('check').click();
+  assert(bit('check').disabled);
+  bit('grid').children[count-1].click();
+  flush();
+  assert(bit('state').textContent.includes('— 1 '));
+  assert.equal(bit('grid').querySelectorAll('.changed').length,1);
+  bit('channel').selectedIndex=1;bit('channel').onchange();
+  assert.equal(bit('grid').querySelectorAll('.changed').length,0);
+  bit('digit').value='9';bit('digit').onchange();
+  bit('grid').children[0].click();
+  assert(bit('state').textContent.includes('— 2 '));
+  bit('check').click();flush();
+  assert(bit('state').textContent.includes('из 10000'));
+  console.log('edited',size,bit('state').textContent);
+  bit('reset').click();
+  bit('check').click();flush();
+  assert(bit('state').textContent.includes(n+' из 10000'));
+  bit('channel').selectedIndex=0;
+  bit('digit').value='0';
+}
+bit('example').click();flush();
+assert(bit('state').textContent.includes('6130 из 10000'));
+assert.equal(bit('grid').querySelector('.changed').getAttribute('aria-label'),'Бит 98');
 console.log('Verified channel contributions and biases across 10 digits and',q('mode').options.length,'networks');

@@ -1,3 +1,4 @@
+import {bitLab} from './bits.mjs';
 import {Network,get,unpack,argmax,sample} from '../engine.mjs';
 import {el,pixels,$} from '../view.mjs';
 import {fmt,percent} from '../models.mjs';
@@ -19,6 +20,7 @@ async function start(){
     data('t10k-images-idx3-ubyte'),data('t10k-labels-idx1-ubyte')
   ]);
   const images=new Uint8Array(rawX,16),labels=new Uint8Array(rawY,8);
+  bitLab({module,images,labels,models}).catch(e=>{$('bit-state').textContent=e.message;});
   const nets=new Map();
   await Promise.all([...mode.options].map(async opt=>{
     const spec=models.find(m=>m.feature===opt.value||m.id===opt.value);

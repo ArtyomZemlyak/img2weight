@@ -1,0 +1,86 @@
+{
+  "nano-phase-pink8-raw-echo-imagegen35": [
+    "echo",
+    "Фаза и подавление конкурентов"
+  ],
+  "source-phase-pink8-raw-echo-source35": [
+    "control",
+    "Контроль · исходные карты"
+  ],
+  "nano-code-8-2-2": [
+    "tiny",
+    "Фаза · 120 байт"
+  ],
+  "nano-code-18-6-4": [
+    "compact",
+    "Фаза · 720 байт"
+  ],
+  "nano-phase-pink8-raw": [
+    "fade",
+    "Только фаза · затухание"
+  ],
+  "imagegen-phase-pink8-raw": [
+    "fade",
+    "Только фаза · затухание"
+  ],
+  "nano-phase-flat-raw": [
+    "flat",
+    "Только фаза · без затухания"
+  ],
+  "nano-phase-scramble": [
+    "scramble",
+    "Сдвиг спектра на две ячейки"
+  ],
+  "nano-phase": [
+    "phase",
+    "Полный спектр"
+  ],
+  "imagegen-phase": [
+    "phase",
+    "Полный спектр"
+  ],
+  "nano-sound": [
+    "sound",
+    "Спектрограмма"
+  ],
+  "imagegen-sound": [
+    "sound",
+    "Спектрограмма"
+  ],
+  "nano-sound-mute": [
+    "mute",
+    "Спектрограмма · без фазы"
+  ],
+  "nano-chroma": [
+    "chroma",
+    "Четыре направления в RGB"
+  ],
+  "imagegen-chroma": [
+    "chroma",
+    "Четыре направления в RGB"
+  ],
+  "nano-rivals-mid": [
+    "rivals",
+    "Конкуренция классов"
+  ],
+  "imagegen-rivals-mid": [
+    "rivals",
+    "Конкуренция классов"
+  ],
+  "nano-phase-lens-nano1": [
+    "lens",
+    "Фаза и маска 7×7"
+  ],
+  "imagegen-phase-lens-imagegen1": [
+    "lens",
+    "Фаза и маска 7×7"
+  ],
+  "stencil-49": [
+    "stencil",
+    "Трафарет · 49 точек"
+  ],
+  "negative-49": [
+    "negative",
+    "Негатив трафарета"
+  ]
+}

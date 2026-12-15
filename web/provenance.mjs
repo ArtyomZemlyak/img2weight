@@ -21,6 +21,40 @@ export function bankSource(i){
 export function provenance(m){
   if(m.original)return m.original;
   const {id,ref,source}=m;
+  if(m.odd){
+    const {provider:p,mode:f,codec}=m.odd, sources=[];
+    const labels={phase:'Фаза и амплитуда',sound:'Спектрограмма',rivals:'Конкуренция',chroma:'Карта RGB',lens:'Маска 7×7'};
+    const add=(what,who=p)=>{
+      if(who!=='source')sources.push(image(provider(who)+' · '+labels[what],'odd/'+who+'-'+what+ext(who),'odd/'+what+'.txt'));
+      if(what!=='lens')sources.push(image('Вход · '+labels[what],'odd/'+what+'.png','odd/chart.txt'));
+    };
+    if(['rivals','chroma','sound'].includes(f))add(f);
+    else if(f==='mute')add('sound');
+    else if(!['negative','stencil'].includes(f))add('phase');
+    if(f==='echo'||f==='control')add('rivals',f==='echo'?'imagegen':'source');
+    if(f==='lens')add('lens');
+    if(['negative','stencil','rivals','echo','control'].includes(f)){
+      sources.push(image('Nano Banana · базовые веса','drawn/nano-soft.jpg','drawn/soft.txt'),
+                   image('Nano Banana · усиление','drawn/nano-gain.jpg','drawn/gain.txt'));
+    }
+    sources.push({...image('ImageGen · ядра 3×3','features/imagegen-kernels.png','features/kernels.txt'),role:'kernels'});
+    const echo='Фаза задаёт выходные веса с затуханием (1 + r²)⁻². Затем вычитаем 35% взвешенного голоса конкурентов и нормируем строки.';
+    const rule=codec?('В '+codec.size+' байтах хранятся фазы по '+codec.bits+' бит. Из них восстанавливаем 40 карт 7×7 обратным преобразованием Фурье. Ядра занимают ещё 144 байта. Смещения нулевые.'):({
+      echo,control:'Берём исходные карты до перерисовки. '+echo,
+      fade:'Берём только фазу из R и G. Амплитуда (1 + r²)⁻² общая для всех 40 карт. Восстанавливаем веса обратным преобразованием Фурье.',
+      flat:'Амплитуда равна единице на всех частотах. R и G задают фазу. Обратное преобразование Фурье даёт веса.',
+      phase:'R и G задают фазу, B² задаёт амплитуду. После обратного преобразования Фурье нормируем строки.',
+      scramble:'Сдвигаем фазу по двум осям на две ячейки перед обратным преобразованием с фиксированным затуханием.',
+      lens:'Фаза из цветной картинки, амплитуда из общей маски 7×7. Обратное преобразование Фурье даёт веса.',
+      sound:'Красный в квадрате задаёт амплитуду. Сохраняем исходную фазу и выполняем обратное преобразование по вертикали. Нормируем строки.',
+      mute:'Амплитуда из спектрограммы, фаза обнулена. Восстанавливаем карту по вертикали и нормируем строки.',
+      chroma:'R и G задают разности противоположных направлений. B задаёт их общую силу. После восстановления четырёх каналов нормируем строки.',
+      rivals:'Из оценки класса вычитаем половину среднего взвешенного голоса его конкурентов. Связи задаёт симметризованная красная карта без диагонали.',
+      stencil:'Для каждого класса оставляем 49 сильнейших связей с весом 1. Остальные веса и все смещения обнуляем.',
+      negative:'Для каждого класса обнуляем 49 сильнейших связей. Остальные веса равны 1, смещения нулевые.'
+    })[f];
+    return {sources,rule};
+  }
   if(m.drawn){
     const {mode,provider:p,unit,gains}=m.drawn;
     const pass=(who,step,label,role)=>({...image(provider(who)+' · '+label,
