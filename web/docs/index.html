@@ -193,6 +193,13 @@
     <p><a href="../#compare">Сравнение двух сетей →</a> Дайте моделям один рисунок. После совместной проверки откройте «Разные ответы» и найдите пример, где одна сеть ошиблась.</p>
     <p><a href="../#builder">Конструктор →</a> Выберите карты ImageGen и Nano Banana и соберите линейный слой. Попробуйте сначала шесть карт, затем все шестнадцать.</p>
     <p><a href="../pets/">Кошки и собаки →</a> Сравните прогнозы на 2 000 фотографиях CIFAR-10 или откройте своё фото. Сеть получает кадр 32 × 32. Положительная оценка означает собаку, иначе сеть выбирает кошку.</p>
+    <div class="feature-pics spectrum-pics">
+      <figure><a href="../pets/fur/contrast.png"><img loading="lazy" src="../pets/fur/contrast.png" alt="Разность откликов и спектр"></a><figcaption>Отклики</figcaption></figure>
+      <figure><a href="../pets/fur/imagegen-readout.png"><img loading="lazy" src="../pets/fur/imagegen-readout.png" alt="Выходной слой ImageGen"></a><figcaption>ImageGen</figcaption></figure>
+      <figure><a href="../pets/fur/nano-readout.jpg"><img loading="lazy" src="../pets/fur/nano-readout.jpg" alt="Выходной слой Nano Banana"></a><figcaption>Nano Banana</figcaption></figure>
+    </div>
+    <p>В «Синтетике» откройте «Среднее карт». Две модели рисовали выходной слой по откликам восьми фильтров на 96 сгенерированных фотографиях. Среднее карт дало 60,75%. Выберите «Исходные отклики» для сравнения без перерисовки (59,75%).</p>
+    <p>В разделе <a href="../pets/#phase">«Фазы и биты»</a> переключите бит № 20 и посмотрите, сколько решений изменится. В «С метками» отдельно показан обученный контроль. Он дал 69,60% с отражением.</p>
   </section>
   <section>
     <h2>Свои веса и сохранение</h2>

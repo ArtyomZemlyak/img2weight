@@ -61,14 +61,34 @@ async function view(selector,count,kind='text'){
   if(!selector.includes('buildFlow'))assert(q('.flow-result strong').textContent);
   q('.flow-top button').click();assert(!q('.flow-dialog'));
 }
-await view('#flow button',1);
 if(pets){
+  const series=async(id,key)=>{
+    location.hash=id;
+    await wait(()=>q('#flow')?.dataset.model===key&&!q('#ready').hidden);
+  };
+  await view('#flow button',7,'image');
+  await series('direct','imagegen-linear');
+  await view('#flow button',1,'image');
+  await series('phase','synnanophase0-cnn');
+  assert.equal(all('#bits button').length,64);
+  q('#sensitive').click();
+  await wait(()=>q('#bitScore').textContent.includes('47,20%'));
+  assert(q('#bitScore').textContent.includes('338'));
+  q('#resetBits').click();
+  assert(q('#bitScore').textContent.includes('49,90%'));
+  await series('transfer','bankmix-cnn');
+  await view('#flow button',9,'image');
+  await series('real','realnanomap-cnn');
+  await view('#flow button',4,'image');
+  await series('old','astra-cnn');
+  await view('#flow button',1);
   q('#flip').click();
   all('#rows tr')[5].click();
   await view('#flow button',2);
   all('#rows tr')[4].click();
   await view('#flow button',2);
 }else{
+  await view('#flow button',1);
   for(const mode of ['atlas-cnn','packed-cnn','atlas-linear','packed-linear']){
     q('#format').value=mode;
     q('#format').dispatchEvent(new window.Event('change'));

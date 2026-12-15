@@ -1,3 +1,4 @@
+import {group,furPlan} from './fur.mjs';
 import {pipeline,map,ribbon} from '../pipeline.mjs';
 import {modelName,label} from './net.mjs';
 
@@ -32,7 +33,7 @@ export function petRibbon(host,selected,open){
   const sources=ids.map(id=>({name:modelName(id),type:'text',raw:'../pets/'+id.split('-')[0]+'.txt',prompt:'../pets/prompt.txt'}));
   const rule=cnn?'Из K берём восемь RGB-ядер 3 × 3, из a — восемь смещений. V содержит восемь карт по 5 × 5. d — смещение выхода. Всего 425 чисел.':
     'Из W берём три цветовых канала по 8 × 8, из b — смещение. Всего 193 числа. Каждый канал записан по строкам.';
-  const plan={sources,rule:rule+' Оба набора выданы одним ответом для каждой системы.'};
+  const plan=group(selected)!=='old'?furPlan(selected):{sources,rule:rule+' Оба набора выданы одним ответом для каждой системы.'};
   ribbon(host,selected,plan,()=>{
     const {net,weights,rgb,flip,input,inputName,part}=open();
     const results=ids.map(id=>petMaps(net,weights[id],rgb,flip));
@@ -41,7 +42,7 @@ export function petRibbon(host,selected,open){
       (flip?' Берём среднее оригинала и отражения.':'')+
       (ids.length>1?' Среднее двух сетей ('+results.map(r=>r.score.toFixed(5)).join(' + ')+') / 2.':'')+' Оценка выше нуля означает собаку.';
     pipeline({title:modelName(selected),plan,initial:Math.max(0,ids.indexOf(part)),trace:(_,i)=>({
-      method,input,inputName,output:label(total>0)+' · '+total.toFixed(5),maps:results[i].maps
+      method,input,inputName,output:label(total>0)+' · '+total.toFixed(5),maps:results[ids.length===1?0:i].maps
     })});
   });
 }

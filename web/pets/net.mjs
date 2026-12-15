@@ -1,8 +1,9 @@
 export const label = i => i ? 'Собака' : 'Кошка';
 export const animal = (raw,i) => Number(raw[3073*i]===5);
+export const names={};
 export const modelName = id => {
   const [who,kind]=id.split('-');
-  return ({astra:'Astra 6.3',antigravity:'Antigravity',mean:'Среднее'})[who]
+  return (names[id]||({astra:'Astra 6.3',antigravity:'Antigravity',mean:'Среднее'})[who])
     +' · '+(kind==='cnn'?'CNN':'Линейная');
 };
 

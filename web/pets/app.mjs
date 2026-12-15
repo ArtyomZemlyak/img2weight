@@ -1,6 +1,7 @@
 import {petRibbon} from './flow.mjs';
 import {get,unpack} from '../engine.mjs';
-import {Pets,modelName,label,animal,stats,score} from './net.mjs';
+import {group,groups,decodePhase} from './fur.mjs';
+import {Pets,names,modelName,label,animal,stats,score} from './net.mjs';
 
 const $=id=>document.getElementById(id);
 function el(tag,text,cls){
@@ -45,13 +46,13 @@ function choose(id){
 function filter(){
   const mode=$('subset').value;
   if(!$('rerun').disabled)status('');
-  const a=scores['astra-'+kind()],b=scores['antigravity-'+kind()];
+  const all=Object.values(scores);
   list=[];
   for(let i=0;i<2000;i++){
     const dog=!!animal(data,i);
     if(mode==='cat'&&dog||mode==='dog'&&!dog)continue;
     if(mode==='wrong'&&dog===(score(scores[selected],i,flip())>0))continue;
-    if(mode==='split'&&(!a||!b||(score(a,i,flip())>0)===(score(b,i,flip())>0)))continue;
+    if(mode==='split'&&all.every(a=>(score(a,i,flip())>0)===(score(scores[selected],i,flip())>0)))continue;
     list.push(i);
   }
   if(!list.length){$('subset').value='all';filter();status('Нет подходящих фото. Показаны все примеры.');return;}
@@ -182,13 +183,70 @@ function inspect(){
     +' · Смещение выхода '+p.at(-1)+' · Итог сети '+fmt(value);
 }
 
+let active,worker,editWorker;
+const tiny='synnanobits-cnn';
+function editor(blob,report){
+  const copy=blob.slice(),buttons=[];
+  function edit(channel=report.bit>>3){
+    const edited=decodePhase(copy,weights[tiny]);
+    $('editedChannel').textContent='Карта фильтра '+(channel+1);
+    for(const [id,p] of [['before',weights[tiny]],['after',edited]]){
+      const ctx=$(id).getContext('2d');
+      for(let j=0;j<25;j++){
+        const w=p[224+25*channel+j],v=Math.round(Math.abs(w)*255*25/8);
+        ctx.fillStyle=w>0?'rgb('+v+',0,0)':'rgb(0,0,'+v+')';
+        ctx.fillRect(j%5,Math.floor(j/5),1,1);
+      }
+    }
+    buttons.forEach((b,i)=>{
+      const bit=copy[i>>3]>>(i%8)&1;
+      b.textContent=String(bit);
+      b.setAttribute('aria-pressed',String(!!bit));
+    });
+    editWorker?.terminate();
+    editWorker=null;
+    const out=$('bitScore');
+    if(copy.every((b,i)=>b===blob[i])){
+      out.textContent='Исходная точность · '+pct(reference.models[tiny].plain.correct);
+      return;
+    }
+    out.textContent='Пересчитываем…';
+    const current=editWorker=new Worker('worker.mjs',{type:'module'});
+    current.onerror=()=>{if(current===editWorker)out.textContent='Ошибка пересчёта';};
+    current.onmessage=({data:r})=>{
+      if(!r.scores||current!==editWorker)return;
+      const a=r.scores[tiny],m=stats(a,data,false);
+      let changed=0;
+      for(let i=0;i<2000;i++)if((a[i]>0)!==(scores[tiny][i]>0))changed++;
+      out.textContent='Точность · '+pct(m.correct)+' · изменений ответов '+changed+' из 2 000';
+      current.terminate();editWorker=null;
+    };
+    current.postMessage({module,data,weights:{[tiny]:edited}});
+  }
+  for(let i=0;i<64;i++){
+    const b=el('button');
+    b.title='Бит № '+i+' · фильтр '+(1+(i>>3));
+    b.setAttribute('aria-label',b.title);
+    b.onclick=()=>{copy[i>>3]^=1<<(i%8);edit(i>>3);};
+    buttons.push(b);$('bits').append(b);
+  }
+  $('sensitive').textContent='Пример с битом № '+report.bit;
+  $('sensitive').onclick=()=>{copy.set(blob);buttons[report.bit].click();};
+  $('resetBits').onclick=()=>{copy.set(blob);edit();};
+  edit();
+}
+
 function run(){
+  worker?.terminate();
   $('rerun').disabled=true;
-  const worker=new Worker('worker.mjs',{type:'module'});
-  worker.onerror=e=>{worker.terminate();fail(e);};
-  worker.onmessage=({data:r})=>{
+  $('ready').hidden=true;
+  status('Вычисляем прогнозы…');
+  const current=worker=new Worker('worker.mjs',{type:'module'});
+  current.onerror=e=>{current.terminate();if(worker===current)fail(e);};
+  current.onmessage=({data:r})=>{
+    if(current!==worker)return;
     if(!r.scores){status(modelName(r.id)+' · проверено '+r.n+' из 2 000');return;}
-    worker.terminate();
+    current.terminate();
     try{
       scores=r.scores; metrics={};
       for(const [id,arr] of Object.entries(scores)){
@@ -196,15 +254,39 @@ function run(){
         if(JSON.stringify(metrics[id])!==JSON.stringify(reference.models[id]))throw Error('Разница с архивом · '+id);
       }
       $('rerun').disabled=false;$('ready').hidden=false;status('');
-      choose(selected||Object.keys(scores).find(id=>id.endsWith('cnn'))||Object.keys(scores)[0]);
+      const start=active==='old'?'astra-cnn':Object.keys(scores)[0];
+      choose(scores[selected]?selected:start);
     }catch(e){fail(e);}
   };
-  worker.postMessage({module,weights,data});
+  const subset=Object.fromEntries(Object.entries(weights).filter(([id])=>group(id)===active));
+  current.postMessage({module,weights:subset,data});
+}
+function changeGroup(which){
+  active=which;
+  $('resetBits').click();
+  $('phase').hidden=active!=='phase';
+  $('method').textContent=groups[active][1];
+  for(const b of $('series').children)b.setAttribute('aria-pressed',String(b.value===active));
+  run();
 }
 async function boot(){
-  const [wasm,raw,w,r]=await Promise.all([get('../lab.wasm'),unpack('test.gz'),get('weights.json'),get('results.json')]);
+  const [wasm,raw,w,r,f,c,b]=await Promise.all([get('../lab.wasm'),unpack('test.gz'),get('weights.json'),
+    get('results.json'),get('fur/models.json'),get('fur/catalog.json'),get('fur/phase.bin')]);
   module=await WebAssembly.compile(await wasm.arrayBuffer());
-  net=new Pets(module);data=new Uint8Array(raw);weights=await w.json();reference=await r.json();
-  $('rerun').onclick=run;run();
+  const extra=await f.json();
+  Object.assign(names,await c.json());
+  net=new Pets(module);data=new Uint8Array(raw);weights={...await w.json(),...extra.weights};
+  reference=await r.json();Object.assign(reference.models,extra.models);
+  const bytes=new Uint8Array(await b.arrayBuffer());
+  weights[tiny]=decodePhase(bytes,weights[tiny]);
+  editor(bytes,extra.tiny);
+  for(const [id,[title]] of Object.entries(groups)){
+    const tab=el('button',title);tab.value=id;
+    tab.onclick=()=>{if(active!==id)location.hash=id;};
+    $('series').append(tab);
+  }
+  const route=()=>changeGroup(Object.hasOwn(groups,location.hash.slice(1))?location.hash.slice(1):'syn');
+  window.addEventListener('hashchange',route);
+  $('rerun').onclick=run;route();
 }
 boot().catch(fail);

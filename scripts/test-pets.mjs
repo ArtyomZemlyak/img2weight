@@ -26,3 +26,48 @@ for(const [id,arr] of Object.entries(scores)){
   }
 }
 assert.equal(offset,expected.length);
+import {decodePhase,furPlan,group,groups} from '../web/pets/fur.mjs';
+import {petMaps} from '../web/pets/flow.mjs';
+const catalog=JSON.parse(read('fur/catalog.json'));
+const extra=JSON.parse(read('fur/models.json'));
+const tiny='synnanobits-cnn';
+const blob=read('fur/phase.bin');
+const decoded=decodePhase(blob,extra.weights[tiny]);
+assert(decoded.every((v,i)=>Math.abs(v-extra.weights[tiny][i])<1e-12));
+extra.weights[tiny]=decoded;
+assert.deepEqual(Object.keys(extra.weights),Object.keys(catalog));
+assert.deepEqual(read('fur/scores.csv'),read('../../pets/fur/scores.csv'));
+assert.deepEqual(Object.keys(extra.models),Object.keys(catalog));
+const archived=gunzipSync(read('../../pets/fur/scores.gz'));
+let position=0;
+for(const [id,p] of Object.entries(extra.weights)){
+  assert(groups[group(id)]);
+  const plan=furPlan(id);
+  assert(plan.sources.length);
+  for(const s of plan.sources){
+    assert(read('../sources/'+s.raw).length);
+    assert(read('../sources/'+s.prompt).length);
+  }
+  const arr=compute(net,{[id]:p},data)[id];
+  for(const v of arr){
+    const target=archived.readDoubleLE(position);
+    assert(Math.abs(v-target)<1e-10*(1+Math.abs(target)),id+' score differs at '+position);
+    assert.equal(v>0,target>0);
+    position+=8;
+  }
+  for(const flip of [false,true]){
+    assert.deepEqual(stats(arr,data,flip),extra.models[id][flip?'flip':'plain']);
+    const {maps,score}=petMaps(net,p,data.subarray(1,3073),flip);
+    const sum=maps.filter(m=>m.name.endsWith('вклад')).flatMap(m=>Array.from(m.data)).reduce((a,b)=>a+b,p.at(-1));
+    assert(Math.abs(score-sum)<1e-10);
+  }
+  if(id===tiny){
+    const {bit,changes,correct}=extra.tiny;
+    blob[bit>>3]^=1<<(bit%8);
+    const edited=compute(net,{[id]:decodePhase(blob,p)},data)[id];
+    assert.equal(stats(edited,data,false).correct,correct);
+    assert.equal(edited.slice(0,2000).filter((s,i)=>(s>0)!==(arr[i]>0)).length,changes);
+  }
+}
+assert.equal(archived.length,position);
+console.log('Verified',position/8,'pet scores, source links and phase edit');

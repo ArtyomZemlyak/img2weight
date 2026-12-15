@@ -14,9 +14,11 @@
 <main class="wrap">
   <div class="intro">
     <div><div class="eyebrow">CIFAR-10 · 32 × 32 RGB</div><h1>Кошки и собаки</h1></div>
-    <div><strong>Один ответ на две сети</strong><br>По 1 000 фото каждого класса. Без обучения и подбора весов.</div>
+    <div><strong>32 модели · 2 000 фото</strong><br>По 1 000 кошек и собак. Варианты с обучением отмечены отдельно.</div>
     <button id="rerun" class="primary" disabled>Проверить заново</button>
   </div>
+  <nav class="tabs" aria-label="Серия опытов" id="series"></nav>
+  <p id="method" class="muted"></p>
   <div role="status" id="status">Загружаем выборку…</div>
   <div id="ready" hidden>
     <div id="flow" class="flow-entry"></div>
@@ -55,12 +57,24 @@
         <div class="muted small">Красный — плюс, синий — минус. Яркость относительна максимуму карты по модулю. Выберите ячейку, чтобы увидеть число.</div>
       </article>
     </section>
+    <article class="notes" id="phase" hidden>
+      <h2>Выходной слой в восьми байтах</h2>
+      <p>Одна строка на фильтр. Каждая пара битов задаёт фазу одной частоты. Нажмите любой бит, чтобы пересчитать прогнозы на 2 000 исходных фото. Таблица выше сохраняет исходные значения.</p>
+      <div class="phaseEdit"><div id="bits"></div>
+        <div><h3 id="editedChannel"></h3>
+          <div class="row"><figure><canvas id="before" width="5" height="5"></canvas><figcaption>До</figcaption></figure>
+          <figure><canvas id="after" width="5" height="5"></canvas><figcaption>После</figcaption></figure></div>
+        </div>
+      </div>
+      <div class="row"><button id="sensitive">Переключить бит № 20</button><button id="resetBits">Сбросить</button><a href="fur/phase.bin" download>Скачать 8 байт</a></div>
+      <output id="bitScore"></output>
+    </article>
     <article class="notes">
       <h2>Что именно сравниваем</h2>
-      <p>Линейный слой получает средние RGB по блокам 4 × 4. CNN использует восемь цветных фильтров 3 × 3, ReLU и средние по блокам 6 × 6. Оба генератора получили одно и то же задание. Веса и смещения перенесены из ответов напрямую.</p>
-      <p>«Среднее» объединяет оценки двух авторов с одинаковым весом. «С отражением» усредняет оценки оригинала и его зеркальной копии. В режиме «Спорные фото» показаны примеры, на которых авторы разошлись для выбранной архитектуры. Масштаб оценок произвольный, это не вероятности.</p>
-      <p>На тестовой выборке отражение не изменило ни одного ответа. Веса симметричны по горизонтали или образуют зеркальные пары.</p>
-      <div class="row"><a href="prompt.txt" target="_blank" rel="noopener">Задание ↗</a><a href="astra.txt" target="_blank" rel="noopener">Числа Astra ↗</a><a href="antigravity.txt" target="_blank" rel="noopener">Числа Antigravity ↗</a><a href="results.json" target="_blank" rel="noopener">Результаты ↗</a><a href="https://www.cs.toronto.edu/~kriz/cifar.html" target="_blank" rel="noopener">CIFAR-10 ↗</a></div>
+      <p>Линейный слой получает средние RGB по блокам 4 × 4. CNN использует восемь цветных фильтров 3 × 3, ReLU и средние по блокам 6 × 6. В «Синтетике» выход строится по откликам на сгенерированные фото. В разделе «С метками» виден эффект обучения выхода на реальных данных. Нажмите на ленту исходников, чтобы увидеть промпты, картинки и параметры.</p>
+      <p>«Среднее» объединяет оценки двух авторов с одинаковым весом. «С отражением» усредняет оценки оригинала и его зеркальной копии. В режиме «Спорные фото» показаны разногласия моделей текущей серии. Масштаб оценок произвольный, это не вероятности.</p>
+      <p>В «Синтетике» среднее двух нарисованных карт даёт 60,75% без отражения. С обученным линейным выходом и отражением те же ядра достигают 69,60%. Для выбора вариантов использованы 2 000 фото из train. Тестовая часть отделена от них.</p>
+      <div class="row"><a href="fur/scores.csv">120 опытов · CSV</a><a href="https://github.com/ArtyomZemlyak/img2weight/tree/main/pets/fur">Методика</a><a href="prompt.txt" target="_blank" rel="noopener">Задание агентам ↗</a><a href="astra.txt" target="_blank" rel="noopener">Числа Astra ↗</a><a href="antigravity.txt" target="_blank" rel="noopener">Числа Antigravity ↗</a><a href="results.json" target="_blank" rel="noopener">Результаты агентов ↗</a><a href="https://www.cs.toronto.edu/~kriz/cifar.html" target="_blank" rel="noopener">CIFAR-10 ↗</a></div>
     </article>
   </div>
 </main>
