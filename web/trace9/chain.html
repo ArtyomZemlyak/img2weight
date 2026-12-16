@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nano Banana · От бланка к CNN</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#18213a;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1120px,95%);margin:28px auto}a{color:#4436bd}h1{font-size:clamp(28px,5vw,46px);line-height:1.08;letter-spacing:-.04em;margin:24px 0 10px}
+h2{font-size:22px;margin:0 0 12px}p{margin:10px 0}small,.hint,figcaption{font-size:14px;color:#516079}
+section{margin:18px 0;padding:clamp(12px,2.4vw,25px);background:white;border:1px solid #dee4ee;border-radius:20px}
+nav,.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}nav{justify-content:space-between}
+button,select{cursor:pointer;border:1px solid #cdd1e0;border-radius:9px;padding:7px 10px;color:#372987;background:white;font:inherit}
+button:hover,select:hover{border-color:#5948dc}button[aria-pressed=true]{color:white;background:#513cd5}
+#answer{margin:16px 0 6px;font-weight:650;font-size:19px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:12px}
+figure{margin:0;min-width:0}canvas,figure img{width:100%;display:block;border-radius:9px;background:#0b0e19}canvas{image-rendering:pixelated}
+figure img{height:142px;object-fit:contain}figcaption{margin:6px 0 10px}
+#logits{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;text-align:center;margin:10px 0;font-size:clamp(10px,2vw,14px)}
+#logits div{padding:7px 0;border-radius:7px;background:#eceef9}#logits b{display:block;font-size:17px}
+#logits .best{background:#173f39;color:white}table{width:100%;font-size:14px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-bottom:1px solid #e8eaf2;padding:6px}th:first-child,td:first-child{text-align:left}
+tr.active{background:#efedff}td button{text-align:left;font-size:14px;padding:4px 8px}
+.scroll{overflow:auto}#gallery{grid-template-columns:repeat(auto-fit,minmax(min(227px,100%),1fr))}
+@media(max-width:620px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}#logits{grid-template-columns:repeat(5,1fr)}}
+</style></head>
+<body><main>
+<nav><a href="index.html">← Бланки ImageGen и Nano Banana</a><small>WEIGHT LAB &nbsp; / &nbsp; MNIST &nbsp; / &nbsp; 02</small></nav>
+<h1>От одной девятки к десяти цифрам</h1>
+<p>У Nano Banana четыре фильтра 3 × 3. Из их откликов на синтетические цифры модель рисует 1 960 весов выходного слоя и 10 смещений. Программа считывает цвет каждой ячейки и запускает CNN в Rust / WebAssembly.</p>
+<section><h2>Проверить сеть</h2>
+<div class="tools"><select id="variant" aria-label="Вариант сети"></select><select id="channel" aria-label="Канал"></select></div>
+<p id="info" class="hint"></p>
+<div id="digits" class="tools"></div>
+<div aria-live="polite" id="answer"></div>
+<div class="grid" id="trace"></div>
+<div id="logits"></div>
+<small>Оценки классов до softmax. В режиме нескольких входов показан тот вариант изображения, который дал максимальную оценку победителю. Красный обозначает положительный вес, синий — отрицательный. Яркость каждой карты масштабируется отдельно.</small>
+</section>
+<section><h2>Сравнение на 10 000 примерах MNIST</h2>
+<div class="scroll"><table><thead><tr><th>Выбрать сеть</th><th>Точность</th><th>Узнано девяток<br>из 1 009</th><th>ROC AUC<br>для 9</th><th>Девяток<br>в топ-100</th></tr></thead><tbody id="results"></tbody></table></div>
+<p class="hint">Для ранжирования девяток из оценки 9 вычитается максимальная оценка остальных классов. Контроль использует средние отклики фильтров без перерисовки выхода. L2 приводит строки весов к единичной длине. Три выхода объединяются максимумом для каждого класса. Девять входов — три наклона и три масштаба по ширине.</p>
+<p><b>Дополнительная проверка на 59 999 изображениях train.</b> Исключили девятку из бланка. Три выхода Nano с девятью вариантами входа дали 80,69%, такой же контроль — 80,53%. Один выход с множителями Nano дал 75,72%.</p>
+<small>Тест использовался повторно между сериями эксперимента. Его изображения и метки генератору не подавались.</small></section>
+<section><h2>Как Nano Banana исправляла бланк</h2>
+<p>В исходном бланке модель предсказала карты признаков девятки. Мы вернули ей предсказание вместе с результатом свёртки. Она поменяла четвёртое ядро, оставив выходные веса прежними. Ниже можно сравнить новую попытку с вычислением.</p>
+<div id="compare" class="grid"></div><p class="hint" id="nine"></p></section>
+<section><h2>Входы, оригиналы и запросы</h2>
+<p class="hint">Нажмите на изображение, чтобы открыть его в исходном разрешении. Серые карты подготовлены программой. Ссылки на запросы расположены под ответами Nano Banana.</p>
+<div id="gallery" class="grid"></div></section>
+</main><script src="chain-data.js"></script><script src="runtime.js"></script><script src="chain.js"></script>
+</body></html>

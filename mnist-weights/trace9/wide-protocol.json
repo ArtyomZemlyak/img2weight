@@ -1,0 +1,40 @@
+{
+  "weights": {
+    "old": "0f708bb3901ff5307dec2c528a6039a38a450a52bf86534d0864e27c4a071a2d",
+    "revised": "9baf6ede103595ca76fdd58072e4027f156f24a51e5ab7cdc2e8f0e237d0c61d",
+    "ten_raw": "3bbcd9f77cbfdaf118e04a505c613ddb2411f31c6d00dc95907ba82c98d68e9e",
+    "ten_gain": "6ab28f9dada3bd249d06b12a2867c3487d570532ddf5fff061f59bdc0d84d003",
+    "ten_unit": "cc75195bc2507045d006476a33745ca364fefe16d74f4e6e5566888fe11a5ade",
+    "ten_source": "2ed1af9cfb133a237e430c10ebc8cd14b1ccf25f64162ee80114fa15f5f2f753",
+    "ten_wide": "f06ab86f053c51a0d718068ca7f219d3fe8dbd1700fb9cb01c61ca8f63f57bb6",
+    "ten_balanced": "9380ddbd88ba720911823f3d94ac182f29cc6205c06b5a218b8f899a1ef1901e",
+    "ten_normalized": "c406fbf982b582d60c0780602289449eed909a8e6a1c59df7121a9057fe4e95d",
+    "ten_control": "77a0d08344fa884fa8852f394ebe1ac91403fdfd0d6f78a4323d4ad1e2f2d88b",
+    "nine_before": "5b4ac0f7e40864c23eaee5ae2ac6d746116c37692a92c0ec7c81d8764b931e0d",
+    "nine_revised": "62372c96bb04f14f992088f5d90aa2a63858c997c4d232cb32a0043fd23189fd",
+    "nine_direct": "6422a1ab2dcb8e98099463d3a654907bb80f24210e23896aa2fae332c2294668",
+    "nine_source": "e3488cea9853591e7f68aaa104d4661f213eb6fdff328130acb539cdcc8fb766"
+  },
+  "files": {
+    "difference.png": "e12dba4082a0674ba57a613110581c27477aaf86f15138358cccb53c35fc379e",
+    "expanded.png": "f64492f2bf88d8d26c096a3e20be9a55894b999ed1668b2c2d681b3de43ef40d",
+    "feedback.png": "d7e64ad8d97087bef4c28a60ac44f19e025f27bd4e01830a540cbc875792a7f3",
+    "form.png": "28e32d23f618d90e13597255cbe604d000f97bf6eb6bf9382b1215dbd17ad4ce",
+    "imagegen-grid.png": "aa91b09ffdf0a1655666a08138a17d52f90b180350173fb98702f32108eebaab",
+    "imagegen-math.png": "1bd27a89b434e590af4c71c70f01a6496e3d9e2fa18a32dbd0f98a00be77ea37",
+    "imagegen-trace.png": "57f8480ae621bb009f3605767436935c2a46c08c9af827081fe8121a129333d5",
+    "input.png": "d3fa63e6c356a1295024972eb4fa161c871d5c22cc2f00cc2a67e409c422fa88",
+    "nano-balance.jpg": "65d9f242ba370ae9282aaad945f235fcf724852b258e0685e2418110d5261d4c",
+    "nano-grid.jpg": "420a0a3a4b1db1f5071d4dcab73107c7c7a728f5f6dab2b97e77f2266a527af1",
+    "nano-math.jpg": "32eddb0f3bb8b6f86f053992d96146aacfec59a8d958e2028caf9f2d6d5f9fcd",
+    "nano-nine.jpg": "e6bc9338b207279b9c1eb6fcfb8aeee03fc5869b82d290e97aba2ecc548994ab",
+    "nano-revise.jpg": "ce18874cb0626cbcfdd9f0a8a317172183961254323a57c8e37835e9161f053e",
+    "nano-scale.jpg": "4179c10c0491f86d30653110e907c4552a87a71911c3ed636850400d2e61eebd",
+    "nano-ten.jpg": "768ea0dc32da58117640d231a0799ab86a0c91d66eb012d49dc7694de7328e77",
+    "nano-trace.jpg": "6c090af706e7adc093f884e6bdfad8fa09a6acaf0adcf7fb14b5e0e169f75f93",
+    "nano-wide.jpg": "18f38415b104aab75b0e4453848868b97a4df6735afa5f7818309ee22bb8faaf",
+    "responses.png": "b7011e2161287b84f443e4d4f228a13430b22611d5abb57d252571b15001e8dc"
+  },
+  "rule": "Argmax for ten classes. Rank 9 with score_9 minus max of scores 0 to 8. Also report raw score_9.",
+  "views": "max over 9 shears and widths for the balanced network only"
+}

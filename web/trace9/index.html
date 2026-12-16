@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как сеть видит девятку · Weight Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1b1b2b;background:#f5f6fa;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1120px,94%);margin:32px auto}h1{font-size:clamp(23px,4vw,36px);line-height:1.15;margin:6px 0 12px}
+h2{font-size:20px;margin:0 0 10px}p{margin:8px 0 15px}a{color:#533bc9}small,label{color:#5c6175}
+section{padding:clamp(12px,2.4vw,26px);margin:18px 0;background:white;border-radius:20px;border:1px solid #e1e2eb}
+header,nav,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header img{width:90px;border-radius:12px;image-rendering:pixelated}header div{flex:1}
+button{color:#423471;background:white;border:1px solid #cbc7e3;padding:10px 15px;font:inherit;border-radius:12px;cursor:pointer}
+button[aria-pressed=true]{color:white;background:#6046e8;border-color:#6046e8}
+nav a{font-size:14px}nav a:first-of-type{margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}
+figure{margin:0}figcaption{font-size:14px;margin:6px 0}canvas{display:block;width:100%;height:auto;image-rendering:pixelated;border-radius:9px;background:#000}
+output{display:block;font-variant-numeric:tabular-nums;background:#f3f1ff;padding:12px;border-radius:12px;margin:10px 0;color:#413184}
+table{width:100%;text-align:right;font-size:15px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:10px;border-bottom:1px solid #e4e6f0}td:first-child,th:first-child{text-align:left}
+tr.active{background:#f3f1ff}td button{font-size:14px;padding:4px 10px}
+#note{margin-bottom:0} .over{overflow:auto}#kernel{max-width:380px;text-align:right;font:14px ui-monospace,monospace}
+#kernel td{padding:7px;text-align:right}
+@media(max-width:680px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}nav a:first-of-type{margin-left:0}td,th{padding:6px;font-size:13px}header img{width:66px}}
+#modes{margin:18px 0}
+#sheet{display:block;width:100%;height:auto;border-radius:10px}
+#sheet.square{max-width:530px;margin:auto}
+#check{border:1px solid #dfe3ed;border-radius:12px;padding:14px;margin:18px 0}
+#check td{font-variant-numeric:tabular-nums}
+.ok{color:#05765e;font-weight:bold}.miss{color:#af2939;font-weight:bold}
+#scores tr:not(:first-child):not(:last-child){cursor:pointer}
+#scores tr:not(:first-child):not(:last-child):hover{background:#eef1ff}
+#scores button{white-space:nowrap}#check small{display:block;margin-top:8px}
+</style></head>
+<body><main>
+<header><a href="input.png"><img alt="Девятка из MNIST" src="input.png"></a><div>
+<small>WEIGHT LAB　 /　 MNIST TRAIN № 4</small>
+<h1>Как сеть видит девятку</h1>
+Один вход, четыре признака, четыре ядра и одна оценка для класса 9.</div></header>
+<p><a href="chain.html">Продолжение с Nano Banana · от бланка к CNN для десяти цифр →</a></p>
+<section>
+<nav><button id="ig">ImageGen</button><button id="nb">Nano Banana</button><a id="raw" target="_blank" rel="noopener">Оригинал генерации ↗</a><a href="form.png">Пустой бланк</a><a id="task" href="trace.txt">Задание</a></nav>
+<div class="tools" id="modes">
+<button id="trace">Без бланка</button><button id="grid">Бланк</button><button id="math">Бланк с расчётами</button></div>
+<a id="sheetLink" target="_blank" rel="noopener"><img id="sheet" alt="Оригинал ответа"></a>
+<p id="about"></p>
+<div id="check" hidden>
+<h2>Сходятся ли формулы?</h2>
+<p id="count"></p>
+<div class="over"><table id="probes"></table></div>
+<small>В тесте A складываются два левых столбца ядра, в B — две верхние строки. Каждая ячейка показывает ответ модели и результат проверки до ReLU. Числа с правой стороны бланка переписаны вручную. Для работы сети читаются только цветные поля слева.</small>
+</div>
+<h2>Проверка откликов</h2>
+<div class="tools" id="channels">Канал</div>
+<div class="grid" id="plots"></div>
+<output id="note" aria-live="polite"></output>
+<p id="tail"></p>
+<h2>Числа в ядре 3 × 3</h2><table id="kernel"></table>
+<p><small>Красный означает положительный вес, синий — отрицательный. Светлые участки показывают сильный отклик. Яркость каждой карты нормирована отдельно для просмотра. На бланках разность красного и синего каналов округляется до −1, 0 или +1. В первом опыте без бланка веса дробные.</small></p>
+</section>
+<section>
+<h2>Что будет, если поменять ядра местами?</h2>
+<p>По строкам идут нарисованные отклики, по столбцам — результаты свёртки. Выберите строку, чтобы увидеть её карты. Числа показывают корреляцию Пирсона по 784 пикселям без сдвига или выравнивания.</p>
+<div class="over"><table id="match"></table></div><p id="mean"></p>
+<small>Копирование означает сравнение с самой входной картинкой. При перестановке каждому рисунку назначается чужое ядро. Усреднены все девять таких перестановок.</small>
+</section>
+<section>
+<h2>Найдёт ли эта сеть другие девятки?</h2>
+<p>Считаем оценку каждого из 10 000 тестовых изображений. Девяток среди них 1 009. Чем выше оценка, тем раньше картинка попадает в список. Для контроля сравниваем с простым скалярным произведением входа и исходной девятки.</p>
+<div class="over"><table id="scores"></table></div>
+<p id="registered" class="muted"></p><p><small>На каждую пару модели и режима приходится по одной генерации. ROC AUC показывает, как часто случайная девятка оказывается выше случайной другой цифры. При равном счёте начисляется половина. Случайное ранжирование даёт 0,5. Здесь нет выбора между десятью классами.</small></p>
+</section>
+</main><script src="data.js"></script><script src="viewer.js"></script></body></html>

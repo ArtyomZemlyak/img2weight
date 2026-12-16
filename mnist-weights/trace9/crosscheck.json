@@ -1,0 +1,12 @@
+{
+  "split": "train",
+  "excluded": 4,
+  "total": 59999,
+  "correct": {
+    "slantViews": 48415,
+    "controlSlantViews": 48317,
+    "balanced": 45429
+  },
+  "nanoOnly": 1721,
+  "controlOnly": 1623
+}
